@@ -1,0 +1,28 @@
+[project]
+name = "robo-tsa"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Hannah Himelright", email = "68519075+buddyhannah@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "clingo>=5.8.2",
+    "dotenv>=0.9.9",
+    "langchain>=1.4.7",
+    "langchain-mistralai>=1.1.6",
+    "langchain-ollama>=1.1.0",
+    "langchain-openai>=1.7.3",
+    "pint>=0.26.1",
+    "pydantic>=2.14.2",
+    "requests>=2.34.2",
+    "tqdm>=4.70.1",
+]
+
+[project.scripts]
+robo-tsa = "robo_tsa:main"
+
+[build-system]
+requires = ["uv_build>=0.12.7,<0.13.0"]
+build-backend = "uv_build"

@@ -1,0 +1,2529 @@
+{
+ "items": {
+  "aerosol_insecticide": "Aerosol Insecticide",
+  "air_mattress_with_built_in_pump": "Air Mattress with Built-in Pump",
+  "airbrush_make_up_machine": "Airbrush Make-up Machine",
+  "alcoholic_beverages": "Alcoholic beverages",
+  "alcoholic_beverages_over_140_proof": "Alcoholic beverages over 140 proof",
+  "ammunition": "Ammunition",
+  "antlers": "Antlers",
+  "artificial_skeleton_bones": "Artificial Skeleton Bones",
+  "axes_and_hatchets": "Axes and Hatchets",
+  "baby_carrier": "Baby Carrier",
+  "baby_food": "Baby Food",
+  "baby_formula": "Baby Formula",
+  "baby_powder": "Baby Powder",
+  "baby_wipes": "Baby Wipes",
+  "balloons_not_inflated": "Balloons (not inflated)",
+  "bang_snaps": "Bang Snaps",
+  "baseball_bats": "Baseball Bats",
+  "basketballs_baseballs_footballs_soccer_balls": "Basketballs/Baseballs/Footballs/Soccer Balls",
+  "battery_powered_wheel_chairs_and_mobility_devices": "Battery powered wheel chairs and mobility devices",
+  "bb_guns": "BB Guns",
+  "bear_bangers": "Bear Bangers",
+  "bear_spray": "Bear spray",
+  "belts_clothes_and_shoes": "Belts, Clothes and Shoes",
+  "bicycle_chains": "Bicycle Chains",
+  "bicycle_pumps": "Bicycle Pumps",
+  "bicycles": "Bicycles",
+  "billy_clubs": "Billy Clubs",
+  "binoculars": "Binoculars",
+  "biological_specimens_non_infectious_in_preservative_solutions": "Biological specimens, non-infectious, in preservative solutions",
+  "black_jacks_self_defense_weapons": "Black Jacks (Self-Defense Weapons)",
+  "blankets": "Blankets",
+  "blasting_caps": "Blasting Caps",
+  "blender": "Blender",
+  "blood_sugar_test_kit": "Blood Sugar Test Kit",
+  "bobby_pins": "Bobby Pins",
+  "bocce_balls": "Bocce Balls",
+  "body_armor": "Body Armor",
+  "books": "Books",
+  "bottle_opener": "Bottle Opener",
+  "bottled_water": "Bottled Water",
+  "bowling_balls": "Bowling Balls",
+  "bowling_pins": "Bowling Pins",
+  "bows_and_arrows": "Bows and Arrows",
+  "box_cutters": "Box Cutters",
+  "boxing_gloves": "Boxing Gloves",
+  "brass_instruments": "Brass Instruments",
+  "brass_knuckles": "Brass Knuckles",
+  "bread": "Bread",
+  "bread_machine": "Bread Machine",
+  "breast_milk": "Breast Milk",
+  "breast_pump": "Breast Pump",
+  "bug_repellent": "Bug Repellent",
+  "butane": "Butane",
+  "butane_curling_irons_cordless": "Butane Curling Irons (cordless)",
+  "camera_monopod": "Camera Monopod",
+  "camp_stoves": "Camp stoves",
+  "candy": "Candy",
+  "canes": "Canes",
+  "canned_foods": "Canned Foods",
+  "canoe_kayak_paddles": "Canoe/Kayak Paddles",
+  "cap_guns": "Cap Guns",
+  "car_parts": "Car Parts",
+  "cast_iron_cookware": "Cast Iron Cookware",
+  "casts": "Casts",
+  "cattle_prods": "Cattle Prods",
+  "cell_phones": "Cell Phones",
+  "cereal": "Cereal",
+  "chapsticks": "Chapsticks",
+  "cheese_creamy": "Cheese (Creamy)",
+  "cheese_solid": "Cheese (Solid)",
+  "child_car_seat": "Child Car Seat",
+  "chlorine_for_pools_and_spas": "Chlorine for Pools and Spas",
+  "chocolate_liquid": "Chocolate (liquid)",
+  "chocolate_solid": "Chocolate (Solid)",
+  "chopsticks": "Chopsticks",
+  "christmas_lights": "Christmas Lights",
+  "cigar_cutters": "Cigar Cutters",
+  "cigarettes": "Cigarettes",
+  "cigars": "Cigars",
+  "clock": "Clock",
+  "co2_cartridge": "CO2 Cartridge",
+  "co2_cartridge_for_life_vest": "CO2 Cartridge for Life Vest",
+  "coat_hangers": "Coat Hangers",
+  "coffee_beans_or_ground": "Coffee (Beans or Ground)",
+  "coffee_liquid": "Coffee (Liquid)",
+  "coffee_thermos_empty": "Coffee Thermos (empty)",
+  "coffee_espresso_maker": "Coffee/Espresso Maker",
+  "cologne": "Cologne",
+  "comic_books": "Comic Books",
+  "compressed_air_guns": "Compressed Air Guns",
+  "concealer": "Concealer",
+  "conditioner": "Conditioner",
+  "contact_lens_solution": "Contact Lens Solution",
+  "contact_lenses": "Contact Lenses",
+  "cooked_meat_seafood_and_vegetable_no_liquid": "Cooked Meat, Seafood and Vegetable (No Liquid)",
+  "cookies": "Cookies",
+  "cooking_spray": "Cooking spray",
+  "cooler_empty": "Cooler (empty)",
+  "corkscrews_with_blade": "Corkscrews (with blade)",
+  "corkscrews_with_no_blade": "Corkscrews (with no blade)",
+  "cowboy_spurs": "Cowboy Spurs",
+  "crackers": "Crackers",
+  "crampons": "Crampons",
+  "cream": "Cream",
+  "creamy_dips_and_spreads": "Creamy Dips and Spreads",
+  "cremated_remains": "Cremated Remains",
+  "cricket_bats": "Cricket Bats",
+  "crochet_hooks": "Crochet Hooks",
+  "crowbars": "Crowbars",
+  "crutches": "Crutches",
+  "curling_iron_cordless": "Curling Iron (cordless)",
+  "curling_iron_with_cord": "Curling Iron (with cord)",
+  "cutting_boards": "Cutting Boards",
+  "cymbals": "Cymbals",
+  "darts": "Darts",
+  "deodorant_aerosol": "Deodorant (aerosol)",
+  "deodorant_liquid": "Deodorant (liquid)",
+  "deodorant_solid": "Deodorant (Solid)",
+  "desktop_computers": "Desktop Computers",
+  "detergent_liquid": "Detergent (liquid)",
+  "detergent_powder_or_pellet": "Detergent (powder or pellet)",
+  "digital_cameras": "Digital Cameras",
+  "disassembled_computer_computer_parts_external_hard_drives": "Disassembled computer/computer parts/external hard drives",
+  "disinfecting_wipes": "Disinfecting Wipes",
+  "disposable_razor": "Disposable Razor",
+  "divot_tools": "Divot Tools",
+  "dried_fruits": "Dried Fruits",
+  "drills_and_drill_bits": "Drills and Drill Bits",
+  "drones_unmanned_aircraft_systems_uas": "Drones, Unmanned Aircraft Systems (UAS)",
+  "drum_sticks_instrument_drum_set": "Drum Sticks (instrument drum set)",
+  "drumsticks": "Drumsticks",
+  "dry_batteries_aa_aaa_c_and_d": "Dry batteries (AA, AAA, C, and D)",
+  "dry_ice": "Dry Ice",
+  "dry_shampoo_aerosol": "Dry Shampoo (aerosol)",
+  "duct_tape": "Duct Tape",
+  "dvd_players": "DVD Players",
+  "dynamite": "Dynamite",
+  "e_liquids": "E-liquids",
+  "e_z_pass_transponders": "E-Z Pass Transponders",
+  "electric_blankets": "Electric Blankets",
+  "electric_fans": "Electric Fans",
+  "electric_razors": "Electric Razors",
+  "electronic_cigarettes_and_vaping_devices": "Electronic Cigarettes and Vaping Devices",
+  "electronic_toothbrush": "Electronic Toothbrush",
+  "emergency_position_indicating_radiobeacons_epirb": "Emergency Position-Indicating Radiobeacons (EPIRB)",
+  "empty_beverage_container": "Empty beverage container",
+  "empty_water_bottle": "Empty Water Bottle",
+  "engine_powered_equipment_completely_purged_of_fuel": "Engine-powered Equipment Completely Purged of Fuel",
+  "engine_powered_equipment_with_residual_fuel": "Engine-powered Equipment with Residual Fuel",
+  "engines_and_engine_powered_equipment_completely_purged_of_fuel": "Engines and Engine-powered Equipment Completely Purged of Fuel",
+  "engines_and_engine_powered_equipment_with_residual_fuel": "Engines and Engine-powered Equipment with Residual Fuel",
+  "english_christmas_crackers": "English Christmas Crackers",
+  "epipens": "EpiPens",
+  "extension_cord": "Extension Cord",
+  "external_medical_devices": "External Medical Devices",
+  "eye_drops": "Eye Drops",
+  "eye_liners_liquid": "Eye Liners (liquid)",
+  "fertilizer": "Fertilizer",
+  "fidget_spinners": "Fidget Spinners",
+  "film": "Film",
+  "fire_extinguishers_and_other_compressed_gas_cylinders": "Fire Extinguishers and Other Compressed Gas Cylinders",
+  "firearms_firearm_silencers_suppressors": "Firearms, Firearm Silencers/Suppressors",
+  "firecracker": "Firecracker",
+  "fireworks": "Fireworks",
+  "fishing_pole": "Fishing pole",
+  "flammable_liquid_gel_or_aerosol_paint": "Flammable Liquid, Gel, or Aerosol Paint",
+  "flammable_paints": "Flammable Paints",
+  "flare_guns": "Flare Guns",
+  "flares": "Flares",
+  "flashlights": "Flashlights",
+  "flowers": "Flowers",
+  "foam_toy_sword": "Foam Toy Sword",
+  "foam_yoga_blocks": "Foam Yoga Blocks",
+  "football_helmets": "Football Helmets",
+  "fork": "Fork",
+  "formaldehyde_solution_less_than_10_percent": "Formaldehyde solution, less than 10 percent",
+  "foundation": "Foundation",
+  "freezer_packs": "Freezer packs",
+  "fresh_eggs": "Fresh Eggs",
+  "fresh_fruits_and_vegetables": "Fresh Fruits and Vegetables",
+  "fresh_meat_and_seafood": "Fresh Meat and Seafood",
+  "frozen_food": "Frozen Food",
+  "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_gases_or_water_reactive_material": "Fuel Cells Used to Power Portable Electronic Devices and Spare Fuel Cell Cartridges (Flammable Gases or Water-Reactive Material)",
+  "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_liquid_corrosive_material": "Fuel Cells Used to Power Portable Electronic Devices and Spare Fuel Cell Cartridges (Flammable Liquid/Corrosive Material)",
+  "fuels": "Fuels",
+  "full_sized_video_game_consoles": "Full Sized Video Game Consoles",
+  "gas_torches": "Gas Torches",
+  "gasoline": "Gasoline",
+  "geiger_counters": "Geiger Counters",
+  "gel_ice_packs": "Gel Ice Packs",
+  "gel_filled_toys": "Gel-Filled Toys",
+  "gel_type_candles": "Gel-Type Candles",
+  "glass": "Glass",
+  "glass_picture_frame": "Glass Picture Frame",
+  "glass_vase_empty": "Glass Vase (empty)",
+  "glow_sticks": "Glow Sticks",
+  "golf_balls": "Golf Balls",
+  "golf_clubs": "Golf Clubs",
+  "golf_tees": "Golf Tees",
+  "grater": "Grater",
+  "gravy": "Gravy",
+  "guitar": "Guitar",
+  "gum": "Gum",
+  "gun_powder": "Gun Powder",
+  "hair_clippers": "Hair Clippers",
+  "hair_dryers": "Hair Dryers",
+  "hair_gel": "Hair Gel",
+  "hair_spray": "Hair Spray",
+  "hair_straightener_flat_iron_cordless": "Hair Straightener, flat iron (cordless)",
+  "hair_straightener_flat_iron_with_cord": "Hair Straightener, flat iron (with cord)",
+  "hair_texturizer_aerosol": "Hair Texturizer (aerosol)",
+  "hammers": "Hammers",
+  "hand_grenades": "Hand Grenades",
+  "hand_sanitizers": "Hand Sanitizers",
+  "hand_warmers": "Hand Warmers",
+  "handcuffs": "Handcuffs",
+  "harry_potter_wand": "Harry Potter wand",
+  "headphones": "Headphones",
+  "heated_jackets_sweaters": "Heated Jackets / Sweaters",
+  "heating_pad_gel": "Heating Pad (Gel)",
+  "heating_pads_electric": "Heating Pads (Electric)",
+  "helmets": "Helmets",
+  "hiking_poles": "Hiking Poles",
+  "hockey_sticks": "Hockey Sticks",
+  "holiday_lights": "Holiday lights",
+  "holsters": "Holsters",
+  "honey": "Honey",
+  "hookahs": "Hookahs",
+  "hot_plate": "Hot Plate",
+  "hoverboards": "Hoverboards",
+  "hummus": "Hummus",
+  "ice": "Ice",
+  "ice_axes_ice_picks": "Ice Axes/Ice Picks",
+  "ice_cream": "Ice cream",
+  "inhalers": "Inhalers",
+  "instant_hot_cold_packs": "Instant Hot/Cold Packs",
+  "insulin": "Insulin",
+  "insulin_pumps_and_glucose_monitors": "Insulin Pumps and Glucose Monitors",
+  "insulin_supplies": "Insulin Supplies",
+  "ipod": "iPod",
+  "jam_and_jelly": "Jam and Jelly",
+  "jewelry": "Jewelry",
+  "juice_for_babies": "Juice for Babies",
+  "juices": "Juices",
+  "kirpans": "Kirpans",
+  "knitting_needles": "Knitting Needles",
+  "knives": "Knives",
+  "kubatons": "Kubatons",
+  "lacrosse_sticks": "Lacrosse Sticks",
+  "laptops": "Laptops",
+  "laser_hair_remover": "Laser Hair Remover",
+  "laser_pointers": "Laser Pointers",
+  "led_lights": "LED lights",
+  "license_plate": "License plate",
+  "life_vest": "Life Vest",
+  "light_bulbs": "Light Bulbs",
+  "light_saber": "Light Saber",
+  "lighter_fluid": "Lighter (Fluid)",
+  "lighters_arc_lighters_electronic_lighters_e_lighters": "Lighters (Arc Lighters, Electronic Lighters, E-Lighters)",
+  "lighters_disposable_and_zippo": "Lighters (Disposable and Zippo)",
+  "lighters_gun": "Lighters (Gun)",
+  "lighters_lithium_battery_powered": "Lighters (Lithium Battery Powered)",
+  "lighters_torch": "Lighters (Torch)",
+  "lipsticks": "Lipsticks",
+  "liquid_bleach": "Liquid Bleach",
+  "liquid_medications": "Liquid Medications",
+  "liquid_nitrogen_in_a_dry_shipper": "Liquid nitrogen in a dry shipper",
+  "liquid_vitamins": "Liquid Vitamins",
+  "lithium_batteries_with_100_watt_hours_or_less_in_a_device": "Lithium batteries with 100 watt hours or less in a device",
+  "lithium_batteries_with_more_than_100_watt_hours": "Lithium batteries with more than 100 watt hours",
+  "live_coral": "Live Coral",
+  "live_fish": "Live Fish",
+  "live_lobster": "Live Lobster",
+  "lock_picks": "Lock Picks",
+  "longboards": "Longboards",
+  "lotion": "Lotion",
+  "luggage_protection_covers": "Luggage Protection Covers",
+  "magic_8_ball": "Magic 8 Ball",
+  "magnets": "Magnets",
+  "makeup_remover": "Makeup Remover",
+  "makeup_wipes": "Makeup Wipes",
+  "mallets": "Mallets",
+  "maple_syrup": "Maple Syrup",
+  "martial_arts_weapons": "Martial Arts Weapons",
+  "mascara": "Mascara",
+  "massagers": "Massagers",
+  "matches_safety_matches": "Matches (Safety Matches)",
+  "matches_strike_anywhere_matches": "Matches (Strike-anywhere Matches)",
+  "meat_cleavers": "Meat Cleavers",
+  "medical_devices": "Medical Devices",
+  "medical_marijuana": "Medical Marijuana",
+  "medical_masks": "Medical Masks",
+  "medical_clinical_thermometer_mercury": "Medical-Clinical Thermometer (Mercury)",
+  "medically_necessary_personal_oxygen": "Medically Necessary Personal Oxygen",
+  "medications_liquid": "Medications (Liquid)",
+  "medications_pills": "Medications (Pills)",
+  "metal_detector": "Metal Detector",
+  "microwave": "Microwave",
+  "mirrors": "Mirrors",
+  "mixer": "Mixer",
+  "mres": "MREs",
+  "multi_tool_without_blades": "Multi-tool without Blades",
+  "multi_tools": "Multi-tools",
+  "nail_clippers": "Nail Clippers",
+  "nail_file_metal": "Nail File (metal)",
+  "nail_guns": "Nail Guns",
+  "nail_polish": "Nail Polish",
+  "nail_polish_remover": "Nail Polish Remover",
+  "navigation_gps": "Navigation GPS",
+  "nebulizers_cpaps_bipaps_and_apaps": "Nebulizers, CPAPs, BiPAPs, and APAPs",
+  "night_sticks": "Night Sticks",
+  "night_vision_goggles": "Night Vision Goggles",
+  "nitroglycerine_pills": "Nitroglycerine Pills",
+  "non_spillable_wet_batteries": "Non-Spillable Wet Batteries",
+  "nunchucks": "Nunchucks",
+  "nuts": "Nuts",
+  "oils_and_vinegars": "Oils and Vinegars",
+  "paintings": "Paintings",
+  "parachutes": "Parachutes",
+  "parts_of_guns_and_firearms": "Parts of Guns and Firearms",
+  "party_poppers": "Party Poppers",
+  "peanut_butter": "Peanut Butter",
+  "pellet_guns": "Pellet Guns",
+  "pen": "Pen",
+  "pencil_sharpeners": "Pencil Sharpeners",
+  "pepper_spray": "Pepper Spray",
+  "perfume": "Perfume",
+  "permeation_devices_for_calibrating_air_quality": "Permeation devices for calibrating air quality",
+  "pet_food_solid": "Pet food (solid)",
+  "pet_food_wet": "Pet food (wet)",
+  "phone_chargers": "Phone Chargers",
+  "pickleball_paddle": "Pickleball Paddle",
+  "pies_and_cakes": "Pies and Cakes",
+  "pill_cutter": "Pill Cutter",
+  "pillows": "Pillows",
+  "pizza": "Pizza",
+  "planting_seeds": "Planting seeds",
+  "plants": "Plants",
+  "play_doh": "Play-doh",
+  "playstation": "Playstation",
+  "pocket_knife": "Pocket Knife",
+  "pool_cues": "Pool Cues",
+  "portable_oxygen_concentrators": "Portable Oxygen Concentrators",
+  "pots_and_pans": "Pots and Pans",
+  "powder_makeup": "Powder Makeup",
+  "power_banks": "Power Banks",
+  "power_charger": "Power Charger",
+  "power_inverters": "Power Inverters",
+  "power_tools": "Power Tools",
+  "prescription_wet_pet_food": "Prescription Wet Pet Food",
+  "printer": "Printer",
+  "printer_ink": "Printer Ink",
+  "projectors": "Projectors",
+  "propane": "Propane",
+  "prosthetics": "Prosthetics",
+  "protein_or_energy_powders": "Protein or Energy Powders",
+  "putty_balls": "Putty Balls",
+  "radio": "Radio",
+  "rainbow_flame_crystals": "Rainbow Flame Crystals",
+  "razor_type_blades": "Razor-Type Blades",
+  "realistic_replicas_of_explosives": "Realistic Replicas of Explosives",
+  "realistic_replicas_of_firearms": "Realistic Replicas of Firearms",
+  "realistic_replicas_of_incendiaries": "Realistic Replicas of Incendiaries",
+  "recreational_oxygen": "Recreational Oxygen",
+  "remote_controlled_cars": "Remote Controlled Cars",
+  "rifle_scope_scope_only": "Rifle Scope (Scope Only)",
+  "rifles": "Rifles",
+  "rocket_launcher": "Rocket Launcher",
+  "rocks": "Rocks",
+  "rope": "Rope",
+  "sabers": "Sabers",
+  "safety_pin": "Safety pin",
+  "safety_razor_with_blades_allowed_without_blade": "Safety Razor With Blades (allowed without blade)",
+  "salad_dressing": "Salad Dressing",
+  "salsa_and_sauces": "Salsa and Sauces",
+  "salt": "Salt",
+  "samsung_galaxy_note_7": "Samsung Galaxy Note 7",
+  "sand": "Sand",
+  "sandwiches": "Sandwiches",
+  "saws": "Saws",
+  "scissors": "Scissors",
+  "screwdriver_longer_than_7_inches": "Screwdriver (longer than 7 inches)",
+  "screwdrivers_shorter_than_7_inches": "Screwdrivers (shorter than 7 inches)",
+  "sea_shells": "Sea Shells",
+  "segways": "Segways",
+  "self_defense_sprays": "Self-Defense Sprays",
+  "selfie_stick": "Selfie Stick",
+  "sewing_machine": "Sewing Machine",
+  "sewing_needles": "Sewing Needles",
+  "shampoo": "Shampoo",
+  "shaving_cream_aerosol": "Shaving Cream (aerosol)",
+  "shell_casings": "Shell Casings",
+  "shock_collars": "Shock collars",
+  "shoe_horn": "Shoe Horn",
+  "shoe_inserts": "Shoe Inserts",
+  "shoe_tree": "Shoe Tree",
+  "shoe_snow_spikes": "Shoe/Snow Spikes",
+  "skateboards": "Skateboards",
+  "skates": "Skates",
+  "ski_poles": "Ski Poles",
+  "sleeping_bag": "Sleeping Bag",
+  "slingshots": "Slingshots",
+  "small_compressed_gas_cartridges": "Small Compressed Gas Cartridges",
+  "small_fishing_lures": "Small Fishing Lures",
+  "small_pets": "Small Pets",
+  "small_toy_cars": "Small Toy Cars",
+  "smart_luggage": "Smart Luggage",
+  "snack_bar": "Snack Bar",
+  "snacks": "Snacks",
+  "snow_cleats": "Snow Cleats",
+  "snow_globes": "Snow Globes",
+  "snowboards": "Snowboards",
+  "snowshoes": "Snowshoes",
+  "soap_bar": "Soap (Bar)",
+  "soap_liquid": "Soap (Liquid)",
+  "soda": "Soda",
+  "solar_panels": "Solar Panels",
+  "solid_candles": "Solid Candles",
+  "solid_foods": "Solid Foods",
+  "solid_makeup": "Solid Makeup",
+  "soups": "Soups",
+  "sparklers": "Sparklers",
+  "speakers": "Speakers",
+  "spear_guns": "Spear Guns",
+  "spices_dry": "Spices (dry)",
+  "spillable_batteries": "Spillable Batteries",
+  "sports_cleats": "Sports Cleats",
+  "spray_paint": "Spray Paint",
+  "spray_starch": "Spray Starch",
+  "staplers": "Staplers",
+  "starter_pistols": "Starter Pistols",
+  "steel_toe_boots": "Steel Toe Boots",
+  "stick_pins": "Stick Pins",
+  "stuffed_animals": "Stuffed Animals",
+  "stun_guns_shocking_devices": "Stun Guns/Shocking Devices",
+  "sunscreen": "Sunscreen",
+  "supplements": "Supplements",
+  "support_braces_knee_ankle_wrist_back": "Support Braces (Knee, Ankle, Wrist, Back)",
+  "surge_protector": "Surge Protector",
+  "swiss_army_knife": "Swiss Army Knife",
+  "swords": "Swords",
+  "tablets": "Tablets",
+  "tactical_pen": "Tactical Pen",
+  "tamales": "Tamales",
+  "tampons": "Tampons",
+  "tape_measures": "Tape Measures",
+  "tattoo_guns": "Tattoo Guns",
+  "tattoo_inks": "Tattoo Inks",
+  "tea_dry_tea_bags_or_loose_tea_leaves": "Tea (dry tea bags or loose tea leaves)",
+  "tea_kettle": "Tea Kettle",
+  "tear_gas": "Tear Gas",
+  "television": "Television",
+  "tennis_rackets": "Tennis Rackets",
+  "tens_unit": "TENS unit",
+  "tent": "Tent",
+  "tent_poles": "Tent Poles",
+  "tent_spikes": "Tent Spikes",
+  "throwing_stars": "Throwing Stars",
+  "tobacco": "Tobacco",
+  "tobacco_pipes": "Tobacco Pipes",
+  "tools": "Tools",
+  "toothbrush": "Toothbrush",
+  "toothpaste": "Toothpaste",
+  "tortilla_press": "Tortilla Press",
+  "toy_guns_and_weapons": "Toy Guns and Weapons",
+  "toy_robots": "Toy Robots",
+  "toys_adult": "Toys (Adult)",
+  "tripods": "Tripods",
+  "trophy": "Trophy",
+  "turpentine_and_paint_thinner": "Turpentine and Paint Thinner",
+  "tweezers": "Tweezers",
+  "umbrellas": "Umbrellas",
+  "unused_syringes": "Unused Syringes",
+  "used_syringes": "Used Syringes",
+  "utensils": "Utensils",
+  "utility_knives_knife": "Utility Knives/Knife",
+  "vacuum_robots": "Vacuum Robots",
+  "vacuum_sealed_bags": "Vacuum-sealed bags",
+  "vehicle_airbags": "Vehicle Airbags",
+  "violins": "Violins",
+  "virtual_reality_unit": "Virtual Reality Unit",
+  "vitamins": "Vitamins",
+  "waffle_iron": "Waffle Iron",
+  "walkers": "Walkers",
+  "walking_sticks": "Walking Sticks",
+  "wallet_chains": "Wallet Chains",
+  "water_for_babies": "Water for Babies",
+  "weather_barometer_or_thermometer_mercury": "Weather Barometer or Thermometer (Mercury)",
+  "wedding_dress": "Wedding Dress",
+  "wet_wipes": "Wet Wipes",
+  "wheelchairs": "Wheelchairs",
+  "wine_bottle": "Wine bottle",
+  "wrenches_pliers": "Wrenches/Pliers",
+  "xbox": "Xbox",
+  "yoga_mat": "Yoga Mat",
+  "yogurt": "Yogurt"
+ },
+ "sentences": [
+  {
+   "id": "s001",
+   "text": "Aerosol insecticides are not allowed in carry-on; however they are allowed in checked bags as long as they are not labeled as hazardous material (HAZMAT).",
+   "count": 1,
+   "items": [
+    "aerosol_insecticide"
+   ]
+  },
+  {
+   "id": "s002",
+   "text": "Air mattresses with built-in pump are allowed in carry-on bags.",
+   "count": 1,
+   "items": [
+    "air_mattress_with_built_in_pump"
+   ]
+  },
+  {
+   "id": "s003",
+   "text": "Please check with your airline for any size or weight restrictions.",
+   "count": 5,
+   "items": [
+    "air_mattress_with_built_in_pump",
+    "mixer",
+    "skateboards",
+    "snowboards",
+    "umbrellas"
+   ]
+  },
+  {
+   "id": "s004",
+   "text": "Devices containing lithium metal or lithium ion batteries should be carried in carry-on baggage.",
+   "count": 6,
+   "items": [
+    "airbrush_make_up_machine",
+    "electronic_toothbrush",
+    "insulin_pumps_and_glucose_monitors",
+    "nebulizers_cpaps_bipaps_and_apaps",
+    "tattoo_guns",
+    "tens_unit"
+   ]
+  },
+  {
+   "id": "s005",
+   "text": "Most other consumer devices containing batteries are allowed in carry-on and checked baggage.",
+   "count": 3,
+   "items": [
+    "airbrush_make_up_machine",
+    "electronic_toothbrush",
+    "tattoo_guns"
+   ]
+  },
+  {
+   "id": "s006",
+   "text": "For more information to portable electronic devices, see the FAA regulations.",
+   "count": 15,
+   "items": [
+    "airbrush_make_up_machine",
+    "curling_iron_cordless",
+    "hair_straightener_flat_iron_cordless",
+    "insulin_pumps_and_glucose_monitors",
+    "nebulizers_cpaps_bipaps_and_apaps",
+    "shock_collars",
+    "smart_luggage",
+    "speakers",
+    "spillable_batteries",
+    "tablets",
+    "tattoo_guns",
+    "tools",
+    "toys_adult",
+    "vacuum_robots",
+    "vehicle_airbags"
+   ]
+  },
+  {
+   "id": "s007",
+   "text": "Alcoholic beverages with more than 24% but not more than 70% alcohol are limited in checked bags to 5 liters (1.3 gallons) per passenger and must be in unopened retail packaging. Alcoholic beverages with 24% alcohol or less are not subject to limitations in checked bags. Mini bottles of alcohol in carry-on must be able to comfortably fit into a single quart-sized bag. Check with your airline before bringing any alcohol beverages on board. FAA regulations prohibit travelers from consuming alcohol on board an aircraft unless served by a flight attendant. Additionally, Flight Attendants are not permitted to serve a passenger who is intoxicated.",
+   "count": 2,
+   "items": [
+    "alcoholic_beverages",
+    "wine_bottle"
+   ]
+  },
+  {
+   "id": "s008",
+   "text": "For more information, see FAA regulation: 49 CFR 175.10(a)(4).",
+   "count": 3,
+   "items": [
+    "alcoholic_beverages",
+    "alcoholic_beverages_over_140_proof",
+    "wine_bottle"
+   ]
+  },
+  {
+   "id": "s009",
+   "text": "Alcoholic beverages with more than 70% alcohol (over 140 proof), including grain alcohol and 151 proof rum.",
+   "count": 1,
+   "items": [
+    "alcoholic_beverages_over_140_proof"
+   ]
+  },
+  {
+   "id": "s010",
+   "text": "Check with your airline if ammunition is allowed in checked bags. Small arms ammunitions must be securely packed in fiber, wood or metal boxes or other packaging specifically designed to carry small amounts of ammunition. Ask the airline about limitations or fees.",
+   "count": 1,
+   "items": [
+    "ammunition"
+   ]
+  },
+  {
+   "id": "s011",
+   "text": "Read the guidelines for traveling with firearms.",
+   "count": 9,
+   "items": [
+    "ammunition",
+    "bb_guns",
+    "firearms_firearm_silencers_suppressors",
+    "holsters",
+    "parts_of_guns_and_firearms",
+    "pellet_guns",
+    "realistic_replicas_of_firearms",
+    "rifles",
+    "starter_pistols"
+   ]
+  },
+  {
+   "id": "s012",
+   "text": "When traveling, be sure to comply with the laws concerning possession of firearms as they vary by local, state and international government.",
+   "count": 7,
+   "items": [
+    "ammunition",
+    "bb_guns",
+    "firearms_firearm_silencers_suppressors",
+    "parts_of_guns_and_firearms",
+    "pellet_guns",
+    "rifles",
+    "starter_pistols"
+   ]
+  },
+  {
+   "id": "s013",
+   "text": "You may transport this item in carry-on or checked bags.",
+   "count": 8,
+   "items": [
+    "antlers",
+    "baby_carrier",
+    "bread_machine",
+    "camera_monopod",
+    "child_car_seat",
+    "cooked_meat_seafood_and_vegetable_no_liquid",
+    "radio",
+    "tent"
+   ]
+  },
+  {
+   "id": "s014",
+   "text": "For items you wish to carry on, you should check with the airline to ensure that the item will fit in the overhead bin or underneath the seat of the airplane.",
+   "count": 23,
+   "items": [
+    "antlers",
+    "baby_carrier",
+    "bread_machine",
+    "camera_monopod",
+    "car_parts",
+    "child_car_seat",
+    "cooked_meat_seafood_and_vegetable_no_liquid",
+    "digital_cameras",
+    "dvd_players",
+    "electric_fans",
+    "playstation",
+    "radio",
+    "sewing_machine",
+    "solar_panels",
+    "speakers",
+    "stuffed_animals",
+    "tea_kettle",
+    "television",
+    "tent",
+    "toy_robots",
+    "virtual_reality_unit",
+    "waffle_iron",
+    "xbox"
+   ]
+  },
+  {
+   "id": "s015",
+   "text": "Baby food is allowed in reasonable quantities in carry-on bags. Remove these items from your carry-on bag to be screened separately from the rest of your belongings.",
+   "count": 1,
+   "items": [
+    "baby_food"
+   ]
+  },
+  {
+   "id": "s016",
+   "text": "Please see traveling with children for more information.",
+   "count": 5,
+   "items": [
+    "baby_food",
+    "baby_formula",
+    "breast_milk",
+    "juice_for_babies",
+    "water_for_babies"
+   ]
+  },
+  {
+   "id": "s017",
+   "text": "Formula, breast milk, toddler drinks, and baby/toddler food (to include puree pouches) in quantities greater than 3.4 ounces or 100 milliliters are allowed in carry-on baggage and do not need to fit within a quart-sized bag. Formula, breast milk, toddler drinks, and baby/toddler food (to include puree pouches) are considered medically necessary liquids. This also applies to breast milk and formula cooling accessories, such as ice packs, freezer packs, and gel packs (regardless of presence of breast milk). Your child or infant does not need to be present or traveling with you to bring breast milk, formula and/or related supplies. Inform the TSA officer at the beginning of the screening process that you are carrying formula, breast milk, toddler drinks, and baby/toddler food (to include puree pouches) in excess of 3.4 ounces. Remove these items from your carry-on bag to be screened separately from your other belongings. TSA officers may need to test the liquids for explosives or concealed prohibited items. Although not required, to expedite the screening process, it is recommended that formula and breast milk be transported in clear, translucent bottles and not plastic bags or pouches. Liquids in plastic bags or pouches may not be able to be screened by Bottle Liquid Scanners, and you may be asked to open them (if feasible) for alternate screening such as Explosive Trace Detection and Vapor Analysis for the presence of liquid explosives. Screening will never include placing anything into the medically necessary liquid. TSA X-ray machines do not adversely affect food or medicines. However, if you do not want the formula, breast milk, toddler drinks, and baby/toddler food (to include puree pouches) to be X-rayed or opened, please inform the TSA officer. Additional steps will be taken to clear the liquid and you or the traveling guardian will undergo additional screening procedures, to include Advanced Imaging Technology screening and additional/enhanced screening of other carry-on property. Ice packs, freezer packs, frozen gel packs and other accessories required to cool formula, breast milk, toddler drinks, and baby/toddler food (to include puree pouches) \u2013 regardless of the presence of breast milk \u2013 are also allowed in carry-ons, along with liquid-filled teethers. If these items are partially frozen or slushy, they are subject to the same screening as described above. Travelers requiring special accommodations or concerned about the security screening process at the airport may request assistance by contacting TSA Cares online at http://www.tsa.gov/contact-center/form/cares or by phone at (855) 787-2227 or federal relay 711.",
+   "count": 3,
+   "items": [
+    "baby_formula",
+    "breast_milk",
+    "juice_for_babies"
+   ]
+  },
+  {
+   "id": "s018",
+   "text": "Powder-like substances greater than 12 oz. / 350 mL must be placed in a separate bin for X-ray screening. They may require additional screening and containers may need to be opened. For your convenience, we encourage you to place non-essential powders greater than 12 oz. in checked bags.",
+   "count": 5,
+   "items": [
+    "baby_powder",
+    "detergent_powder_or_pellet",
+    "powder_makeup",
+    "protein_or_energy_powders",
+    "solid_makeup"
+   ]
+  },
+  {
+   "id": "s019",
+   "text": "Sports equipment that can be used as a bludgeon (such as bats and clubs) is prohibited in the cabin of the plane and must be transported in your checked baggage.",
+   "count": 5,
+   "items": [
+    "baseball_bats",
+    "bowling_pins",
+    "shoe_snow_spikes",
+    "snow_cleats",
+    "sports_cleats"
+   ]
+  },
+  {
+   "id": "s020",
+   "text": "Spillable batteries are allowed in wheelchairs and mobility devices, where the battery may remain installed if it is securely attached to the mobility device and the battery housing provides protection from damage, the terminals are protected from short circuit, and the battery remains in an upright position when stowed on the aircraft. Non-spillable batteries may require additional measures based on battery type. See FAA regulations. Lithium metal (non-rechargeable lithium) batteries are forbidden with these devices. Lithium ion batteries must be removed from this type of mobility device and battery terminals protected from short circuit. The battery must be protected from damage (e.g. by placing each battery in a protective pouch). The lithium ion batteries must be carried in carry-on baggage only. The passenger must advise the airline of the battery location. The airline must notify the Pilot-in-command of the battery location in the cabin. For complete passenger instructions contact your airline. Advance arrangements and extra check-in time may be necessary. The airline may need to remove the battery and package it separately if the wheelchair cannot be stowed upright in the cargo compartment. Wheelchairs and other mobility devices are permitted through the checkpoint but not permitted into the cabin of the aircraft.",
+   "count": 1,
+   "items": [
+    "battery_powered_wheel_chairs_and_mobility_devices"
+   ]
+  },
+  {
+   "id": "s021",
+   "text": "See FAA regulations",
+   "count": 2,
+   "items": [
+    "battery_powered_wheel_chairs_and_mobility_devices",
+    "weather_barometer_or_thermometer_mercury"
+   ]
+  },
+  {
+   "id": "s022",
+   "text": "Check with your airline to see if they allow firearms in checked bags.",
+   "count": 6,
+   "items": [
+    "bb_guns",
+    "firearms_firearm_silencers_suppressors",
+    "parts_of_guns_and_firearms",
+    "pellet_guns",
+    "rifles",
+    "starter_pistols"
+   ]
+  },
+  {
+   "id": "s023",
+   "text": "If you have questions regarding regulations, please see the FAA website.",
+   "count": 30,
+   "items": [
+    "bear_bangers",
+    "butane",
+    "cattle_prods",
+    "cell_phones",
+    "chlorine_for_pools_and_spas",
+    "cooking_spray",
+    "digital_cameras",
+    "dynamite",
+    "electric_fans",
+    "electric_razors",
+    "fertilizer",
+    "fire_extinguishers_and_other_compressed_gas_cylinders",
+    "flashlights",
+    "geiger_counters",
+    "gun_powder",
+    "hair_clippers",
+    "hand_grenades",
+    "headphones",
+    "ipod",
+    "laptops",
+    "laser_hair_remover",
+    "laser_pointers",
+    "led_lights",
+    "lighters_disposable_and_zippo",
+    "liquid_bleach",
+    "massagers",
+    "medically_necessary_personal_oxygen",
+    "navigation_gps",
+    "radio",
+    "remote_controlled_cars"
+   ]
+  },
+  {
+   "id": "s024",
+   "text": "To help TSA officers get a clear look at your bag and reduce the need for additional screening, we suggest you pack your bag in neat layers.",
+   "count": 1,
+   "items": [
+    "belts_clothes_and_shoes"
+   ]
+  },
+  {
+   "id": "s025",
+   "text": "The FAA has limits on preservative solution in checked baggage. No more than 30 ml of free liquid solution in each inner packaging and no more than one liter in the entire outer package.",
+   "count": 1,
+   "items": [
+    "biological_specimens_non_infectious_in_preservative_solutions"
+   ]
+  },
+  {
+   "id": "s026",
+   "text": "See FAA Regulations for more information.",
+   "count": 3,
+   "items": [
+    "biological_specimens_non_infectious_in_preservative_solutions",
+    "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_gases_or_water_reactive_material",
+    "lighters_arc_lighters_electronic_lighters_e_lighters"
+   ]
+  },
+  {
+   "id": "s027",
+   "text": "Blenders are allowed in carry-on bags if the blade has been removed.",
+   "count": 1,
+   "items": [
+    "blender"
+   ]
+  },
+  {
+   "id": "s028",
+   "text": "Any sharp objects in checked bags should be sheathed or securely wrapped to prevent injury to baggage handlers and inspectors.",
+   "count": 19,
+   "items": [
+    "blender",
+    "box_cutters",
+    "cigar_cutters",
+    "corkscrews_with_blade",
+    "crochet_hooks",
+    "darts",
+    "disposable_razor",
+    "ice_axes_ice_picks",
+    "knitting_needles",
+    "knives",
+    "lock_picks",
+    "meat_cleavers",
+    "multi_tools",
+    "nail_clippers",
+    "nail_file_metal",
+    "razor_type_blades",
+    "scissors",
+    "swiss_army_knife",
+    "utility_knives_knife"
+   ]
+  },
+  {
+   "id": "s029",
+   "text": "Please notify the TSA officer that you have diabetes and are carrying your supplies with you. Insulin pumps and supplies must be accompanied by insulin, and insulin in any form or dispenser must be clearly identified.",
+   "count": 2,
+   "items": [
+    "blood_sugar_test_kit",
+    "insulin_pumps_and_glucose_monitors"
+   ]
+  },
+  {
+   "id": "s030",
+   "text": "Learn more about transporting medication on your next flight.",
+   "count": 13,
+   "items": [
+    "blood_sugar_test_kit",
+    "contact_lenses",
+    "epipens",
+    "gel_ice_packs",
+    "inhalers",
+    "insulin",
+    "insulin_supplies",
+    "liquid_vitamins",
+    "medications_liquid",
+    "medications_pills",
+    "nitroglycerine_pills",
+    "unused_syringes",
+    "used_syringes"
+   ]
+  },
+  {
+   "id": "s031",
+   "text": "Generally, body armor is allowed in carry-on or checked bags.",
+   "count": 1,
+   "items": [
+    "body_armor"
+   ]
+  },
+  {
+   "id": "s032",
+   "text": "Please note however that even if an item is generally allowed, our officers make the final decision on whether an item is allowed through the checkpoint.",
+   "count": 2,
+   "items": [
+    "body_armor",
+    "tent_poles"
+   ]
+  },
+  {
+   "id": "s033",
+   "text": "Books often require additional screening. The TSA officer may ask you to remove them from your carrying case to conduct a physical inspection.",
+   "count": 2,
+   "items": [
+    "books",
+    "comic_books"
+   ]
+  },
+  {
+   "id": "s034",
+   "text": "Sports equipment that can be used as a bludgeon (such as bats and clubs) is prohibited in the cabin of the plane and must be transported in your checked bags.",
+   "count": 1,
+   "items": [
+    "bowling_balls"
+   ]
+  },
+  {
+   "id": "s035",
+   "text": "These items are required to be placed in checked bags with or without blades.",
+   "count": 2,
+   "items": [
+    "box_cutters",
+    "utility_knives_knife"
+   ]
+  },
+  {
+   "id": "s036",
+   "text": "Although these items can be placed in your checked baggage, they are still illegal in some states. Should the bag need to be opened for some reason and there is an illegal item in the bag, TSA will be required to report it to local law enforcement.",
+   "count": 1,
+   "items": [
+    "brass_knuckles"
+   ]
+  },
+  {
+   "id": "s037",
+   "text": "Solid food items (not liquids or gels) can be transported in either your carry-on or checked bags.",
+   "count": 7,
+   "items": [
+    "bread",
+    "candy",
+    "chocolate_liquid",
+    "chocolate_solid",
+    "mres",
+    "spices_dry",
+    "tea_dry_tea_bags_or_loose_tea_leaves"
+   ]
+  },
+  {
+   "id": "s038",
+   "text": "Liquid or gel food items larger than 3.4 oz are not allowed in carry-on bags and should be placed in your checked bags if possible.",
+   "count": 8,
+   "items": [
+    "bread",
+    "candy",
+    "chocolate_liquid",
+    "chocolate_solid",
+    "fresh_fruits_and_vegetables",
+    "mres",
+    "spices_dry",
+    "tea_dry_tea_bags_or_loose_tea_leaves"
+   ]
+  },
+  {
+   "id": "s039",
+   "text": "TSA officers may instruct travelers to separate items from carry-on bags such as foods, powders, and any materials that can clutter bags and obstruct clear images on the X-ray machine. Travelers are encouraged to organize their carry-on bags and keep them uncluttered to ease the screening process and keep the lines moving.",
+   "count": 32,
+   "items": [
+    "bread",
+    "candy",
+    "cheese_creamy",
+    "cheese_solid",
+    "chocolate_solid",
+    "coffee_beans_or_ground",
+    "cooked_meat_seafood_and_vegetable_no_liquid",
+    "cookies",
+    "crackers",
+    "creamy_dips_and_spreads",
+    "dried_fruits",
+    "fresh_eggs",
+    "ice_cream",
+    "jam_and_jelly",
+    "maple_syrup",
+    "nuts",
+    "oils_and_vinegars",
+    "peanut_butter",
+    "pet_food_solid",
+    "pet_food_wet",
+    "pies_and_cakes",
+    "pizza",
+    "salad_dressing",
+    "salsa_and_sauces",
+    "sandwiches",
+    "snacks",
+    "soda",
+    "solid_foods",
+    "soups",
+    "spices_dry",
+    "tea_dry_tea_bags_or_loose_tea_leaves",
+    "yogurt"
+   ]
+  },
+  {
+   "id": "s040",
+   "text": "The FAA limits the total amount of restricted medicinal and toiletry articles, including aerosols, in checked baggage.",
+   "count": 11,
+   "items": [
+    "bug_repellent",
+    "cologne",
+    "deodorant_aerosol",
+    "deodorant_liquid",
+    "dry_shampoo_aerosol",
+    "hair_spray",
+    "hair_texturizer_aerosol",
+    "hand_sanitizers",
+    "perfume",
+    "shaving_cream_aerosol",
+    "sunscreen"
+   ]
+  },
+  {
+   "id": "s041",
+   "text": "The total aggregate quantity per person cannot exceed 2 kg (70 ounces) or 2 L (68 fluid ounces). The capacity of each container must not exceed 0.5 kg (18 ounces) or 500 ml (17 fluid ounces).",
+   "count": 13,
+   "items": [
+    "bug_repellent",
+    "cologne",
+    "deodorant_aerosol",
+    "deodorant_liquid",
+    "dry_shampoo_aerosol",
+    "hair_texturizer_aerosol",
+    "hand_sanitizers",
+    "makeup_remover",
+    "nail_polish",
+    "nail_polish_remover",
+    "perfume",
+    "shaving_cream_aerosol",
+    "sunscreen"
+   ]
+  },
+  {
+   "id": "s042",
+   "text": "See the FAA regulations for more information.",
+   "count": 15,
+   "items": [
+    "bug_repellent",
+    "cologne",
+    "deodorant_aerosol",
+    "deodorant_liquid",
+    "dry_shampoo_aerosol",
+    "hair_spray",
+    "hair_texturizer_aerosol",
+    "hand_sanitizers",
+    "liquid_nitrogen_in_a_dry_shipper",
+    "makeup_remover",
+    "nail_polish",
+    "nail_polish_remover",
+    "perfume",
+    "shaving_cream_aerosol",
+    "sunscreen"
+   ]
+  },
+  {
+   "id": "s043",
+   "text": "Note that only bug repellants to be applied to the skin are accepted. Insect repellents or insecticides designed to be sprayed in the air or at the insect are not permitted in either carry on or checked baggage. Permitted aerosol release devices (button/nozzle) must be protected with a cap or other means to protect against accidental release.",
+   "count": 1,
+   "items": [
+    "bug_repellent"
+   ]
+  },
+  {
+   "id": "s044",
+   "text": "Cordless curling irons containing a gas cartridge and butane fueled curling irons are allowed in carry-on bags only. Gas refills (spare cartridges) are not allowed in either checked or carry-on bags.",
+   "count": 1,
+   "items": [
+    "butane_curling_irons_cordless"
+   ]
+  },
+  {
+   "id": "s045",
+   "text": "A safety cover must be securely fitted over the heating element. The device must be protected from accidental activation.",
+   "count": 3,
+   "items": [
+    "butane_curling_irons_cordless",
+    "curling_iron_cordless",
+    "hair_straightener_flat_iron_cordless"
+   ]
+  },
+  {
+   "id": "s046",
+   "text": "Camp stoves are allowed in carry-on or checked bags only if they are empty of all fuel and cleaned so that no fuel vapors or residue remain. Please wrap cords and layer items in bags so officers can get a clear view of the items.",
+   "count": 1,
+   "items": [
+    "camp_stoves"
+   ]
+  },
+  {
+   "id": "s047",
+   "text": "Please visit our special procedures page for information on traveling through the checkpoint with a cane.",
+   "count": 1,
+   "items": [
+    "canes"
+   ]
+  },
+  {
+   "id": "s048",
+   "text": "There are some items that are not on the prohibited items list, but because of how they appear on the X-ray, security concerns, or impact of the 3-1-1 rules for liquids, gels and aerosols, they could require additional screening that might result in the item not being allowed through the checkpoint. We suggest that you pack this item in your checked bag, ship it to your destination or leave it at home.",
+   "count": 1,
+   "items": [
+    "canned_foods"
+   ]
+  },
+  {
+   "id": "s049",
+   "text": "Car engine parts and other car parts without fuel or traces of fuel are allowed in carry-on or checked bags. Car engine parts may be placed in checked bags only if the parts are packed in their original box and free of gasoline and oil. If you have questions regarding hazardous materials regulations, please see the FAA website.",
+   "count": 1,
+   "items": [
+    "car_parts"
+   ]
+  },
+  {
+   "id": "s050",
+   "text": "While cigar cutters are generally permitted, we recommend that you pack them in your checked baggage.",
+   "count": 1,
+   "items": [
+    "cigar_cutters"
+   ]
+  },
+  {
+   "id": "s051",
+   "text": "TSA officers have the discretion to prohibit any item through the screening checkpoint if they believe it poses a security threat.",
+   "count": 2,
+   "items": [
+    "cigar_cutters",
+    "toy_guns_and_weapons"
+   ]
+  },
+  {
+   "id": "s052",
+   "text": "Except for personal medical oxygen cylinders, you can only carry an EMPTY compressed gas cylinder onboard a plane. To be permitted (in either carry-on or checked baggage), it must be clearly visible to the TSA officer that the cylinder is empty.",
+   "count": 2,
+   "items": [
+    "co2_cartridge",
+    "small_compressed_gas_cartridges"
+   ]
+  },
+  {
+   "id": "s053",
+   "text": "You may bring a life vest with up to two CO 2 cartridges inside, plus two spare cartridges in your carry-on or checked bag. You may not transport CO2 cartridges without the associated lifejacket.",
+   "count": 2,
+   "items": [
+    "co2_cartridge_for_life_vest",
+    "life_vest"
+   ]
+  },
+  {
+   "id": "s054",
+   "text": "Even if an item is generally permitted, it may be subject to additional screening or not allowed through the checkpoint if it triggers an alarm during the screening process, appears to have been tampered with, or poses other security concerns. The final decision rests with TSA on whether to allow any items on the plane.",
+   "count": 1,
+   "items": [
+    "co2_cartridge_for_life_vest"
+   ]
+  },
+  {
+   "id": "s055",
+   "text": "You may take empty drink containers through the checkpoint and fill them afterward.",
+   "count": 1,
+   "items": [
+    "coffee_thermos_empty"
+   ]
+  },
+  {
+   "id": "s056",
+   "text": "Please carefully pack your electronics items and make sure all cords are wrapped.",
+   "count": 6,
+   "items": [
+    "coffee_espresso_maker",
+    "playstation",
+    "remote_controlled_cars",
+    "television",
+    "virtual_reality_unit",
+    "xbox"
+   ]
+  },
+  {
+   "id": "s057",
+   "text": "While you can pack expensive, fragile electronics items in checked or carry-on bags, we recommend packing them in your carry-on.",
+   "count": 7,
+   "items": [
+    "coffee_espresso_maker",
+    "extension_cord",
+    "playstation",
+    "remote_controlled_cars",
+    "television",
+    "virtual_reality_unit",
+    "xbox"
+   ]
+  },
+  {
+   "id": "s058",
+   "text": "Permitted aerosol release devices (button/nozzle) must be protected by caps or other suitable means to prevent accidental release.",
+   "count": 10,
+   "items": [
+    "cologne",
+    "deodorant_aerosol",
+    "deodorant_liquid",
+    "dry_shampoo_aerosol",
+    "hair_spray",
+    "hair_texturizer_aerosol",
+    "hand_sanitizers",
+    "perfume",
+    "shaving_cream_aerosol",
+    "sunscreen"
+   ]
+  },
+  {
+   "id": "s059",
+   "text": "Including paintball markers, may be carried in checked baggage without compressed air cylinder attached.",
+   "count": 1,
+   "items": [
+    "compressed_air_guns"
+   ]
+  },
+  {
+   "id": "s060",
+   "text": "TSA allows larger amounts of medically necessary liquids, gels, and aerosols in reasonable quantities for your trip, but you must declare them to security officers at the checkpoint for inspection.",
+   "count": 3,
+   "items": [
+    "contact_lens_solution",
+    "contact_lenses",
+    "liquid_medications"
+   ]
+  },
+  {
+   "id": "s061",
+   "text": "Any oversized medically-necessary liquids that alarm during screening, testing positive for certain chemicals, may not be allowed through the screening checkpoint. We recommend placing contact lens solutions over 3.4 ounces in your checked baggage.",
+   "count": 2,
+   "items": [
+    "contact_lens_solution",
+    "contact_lenses"
+   ]
+  },
+  {
+   "id": "s062",
+   "text": "Some contact lens solutions contain chemicals that typically alarm and may not permitted through the checkpoint.",
+   "count": 1,
+   "items": [
+    "contact_lens_solution"
+   ]
+  },
+  {
+   "id": "s063",
+   "text": "Some contact lens solutions contain chemicals that typically alarm and may not be permitted through the checkpoint.",
+   "count": 1,
+   "items": [
+    "contact_lenses"
+   ]
+  },
+  {
+   "id": "s064",
+   "text": "Crampons are generally permitted in carry-on bags. However, TSA officers have the discretion to prohibit an item if they feel it may pose a security threat.",
+   "count": 1,
+   "items": [
+    "crampons"
+   ]
+  },
+  {
+   "id": "s065",
+   "text": "We understand how painful losing a loved one is and we treat crematory remains with respect. Some airlines do not allow cremated remains in checked bags, so please check with your airline to learn more about possible restrictions. To facilitate screening, we suggest that you purchase a temporary or permanent crematory container made of a lighter weight material, such as wood or plastic. If the container is made of a material that generates an opaque image, TSA officers will not be able to clearly determine what is inside the container and the container will not be allowed. Out of respect for the deceased, TSA officers will not open a container, even if requested by the passenger.",
+   "count": 1,
+   "items": [
+    "cremated_remains"
+   ]
+  },
+  {
+   "id": "s066",
+   "text": "Cordless curling irons that contain lithium metal or lithium ion batteries or are gas or butane fueled are only allowed in carry-on bags.",
+   "count": 1,
+   "items": [
+    "curling_iron_cordless"
+   ]
+  },
+  {
+   "id": "s067",
+   "text": "Gas refills (spare cartridges) are not permitted.",
+   "count": 2,
+   "items": [
+    "curling_iron_cordless",
+    "hair_straightener_flat_iron_cordless"
+   ]
+  },
+  {
+   "id": "s068",
+   "text": "Electric curling irons and hair straighteners with cords are not restricted.",
+   "count": 1,
+   "items": [
+    "curling_iron_with_cord"
+   ]
+  },
+  {
+   "id": "s069",
+   "text": "Generally, plastic and small wood cutting boards are allowed. However, the final decision rests with our checkpoint officers.",
+   "count": 1,
+   "items": [
+    "cutting_boards"
+   ]
+  },
+  {
+   "id": "s070",
+   "text": "Check with your airline prior to your flight to ensure your instrument meets the aircraft size requirements.",
+   "count": 2,
+   "items": [
+    "cymbals",
+    "violins"
+   ]
+  },
+  {
+   "id": "s071",
+   "text": "Musical instruments must undergo screening when transported as carry-on or in checked bags. Pack brass instruments in your checked bags.",
+   "count": 3,
+   "items": [
+    "cymbals",
+    "drumsticks",
+    "guitar"
+   ]
+  },
+  {
+   "id": "s072",
+   "text": "Musical instruments transported as carry-on require a physical inspection at the security checkpoint. Inform the TSA officer if your instrument requires special care and handling.",
+   "count": 4,
+   "items": [
+    "cymbals",
+    "drumsticks",
+    "guitar",
+    "violins"
+   ]
+  },
+  {
+   "id": "s073",
+   "text": "Please remove the computer from your carry-on bag and place it in a separate bin for X-ray screening.",
+   "count": 1,
+   "items": [
+    "desktop_computers"
+   ]
+  },
+  {
+   "id": "s074",
+   "text": "Drones are allowed through the checkpoint. Drones containing lithium batteries, fuel cells, and components of certain parachute systems may be prohibited in baggage. For more information, see the FAA regulations.",
+   "count": 1,
+   "items": [
+    "drones_unmanned_aircraft_systems_uas"
+   ]
+  },
+  {
+   "id": "s075",
+   "text": "Please check with your airline prior to traveling for their policy.",
+   "count": 2,
+   "items": [
+    "drones_unmanned_aircraft_systems_uas",
+    "engines_and_engine_powered_equipment_completely_purged_of_fuel"
+   ]
+  },
+  {
+   "id": "s076",
+   "text": "This entry applies to typical non-lithium dry batteries (alkaline, nickel metal hydride, nickel cadmium, etc.) in the most common sizes: AA, AAA, C, D, button cell, 9-volt, etc. Batteries must be protected from damage and creating sparks or a dangerous evolution of heat.",
+   "count": 1,
+   "items": [
+    "dry_batteries_aa_aaa_c_and_d"
+   ]
+  },
+  {
+   "id": "s077",
+   "text": "For more information, see the FAA regulations on batteries.",
+   "count": 5,
+   "items": [
+    "dry_batteries_aa_aaa_c_and_d",
+    "external_medical_devices",
+    "lithium_batteries_with_100_watt_hours_or_less_in_a_device",
+    "lithium_batteries_with_more_than_100_watt_hours",
+    "stun_guns_shocking_devices"
+   ]
+  },
+  {
+   "id": "s078",
+   "text": "The FAA limits you to 5.5 pounds of dry ice that is properly packaged (the package is vented) and marked. Airline approval is required. For more information, visit the FAA website.",
+   "count": 1,
+   "items": [
+    "dry_ice"
+   ]
+  },
+  {
+   "id": "s079",
+   "text": "You may transport this item in carry-on or checked baggage.",
+   "count": 2,
+   "items": [
+    "electric_fans",
+    "waffle_iron"
+   ]
+  },
+  {
+   "id": "s080",
+   "text": "Electronic smoking devices are allowed only in carry-on baggage. Passengers are required to take effective measures for preventing accidental activation of the heating element of the device when transporting the devices. See the FAA regulations for examples of effective measures. Check with your airline on any limitations on the number of devices that can be carried for personal use by a passenger.",
+   "count": 1,
+   "items": [
+    "electronic_cigarettes_and_vaping_devices"
+   ]
+  },
+  {
+   "id": "s081",
+   "text": "Each lithium ion battery must not exceed a Watt-hour (Wh) rating of 100 Wh; or for lithium metal batteries, a lithium content of 2 grams.",
+   "count": 2,
+   "items": [
+    "electronic_cigarettes_and_vaping_devices",
+    "lighters_arc_lighters_electronic_lighters_e_lighters"
+   ]
+  },
+  {
+   "id": "s082",
+   "text": "For more information on portable electronic devices, see the FAA regulations.",
+   "count": 1,
+   "items": [
+    "electronic_toothbrush"
+   ]
+  },
+  {
+   "id": "s083",
+   "text": "No amount of fuel may remain in the engine, including residual vapors.",
+   "count": 2,
+   "items": [
+    "engine_powered_equipment_completely_purged_of_fuel",
+    "engine_powered_equipment_with_residual_fuel"
+   ]
+  },
+  {
+   "id": "s084",
+   "text": "Even if completely purged, some airlines may refuse to allow engine powered equipment in carry-on if it has ever contained fuel.",
+   "count": 1,
+   "items": [
+    "engine_powered_equipment_completely_purged_of_fuel"
+   ]
+  },
+  {
+   "id": "s085",
+   "text": "Engine-powered equipment with residual fuel (e.g., chainsaws, generators, trimmers, etc.) is not allowed in carry-on or checked bags. Even if completely purged, some airlines may refuse to allow engine powered equipment in bags if it has ever contained fuel.",
+   "count": 1,
+   "items": [
+    "engine_powered_equipment_with_residual_fuel"
+   ]
+  },
+  {
+   "id": "s086",
+   "text": "Engines must be completely purged of all liquid or gaseous fuel, including residue and vapors, to be allowed in checked baggage. Even if completely purged, some airlines may refuse to allow engine powered equipment in baggage if it has ever contained fuel.",
+   "count": 1,
+   "items": [
+    "engines_and_engine_powered_equipment_completely_purged_of_fuel"
+   ]
+  },
+  {
+   "id": "s087",
+   "text": "For battery powered equipment, see separate entry.",
+   "count": 2,
+   "items": [
+    "engines_and_engine_powered_equipment_completely_purged_of_fuel",
+    "engines_and_engine_powered_equipment_with_residual_fuel"
+   ]
+  },
+  {
+   "id": "s088",
+   "text": "Though allowed in checked baggage by international regulations, engines using fuels, internal combustion engines, or fuel cell engines are not allowed in baggage in the United States. Engines and engine-powered equipment that are totally purged of fuel and vapors may be carried as checked baggage (see separate entry).",
+   "count": 1,
+   "items": [
+    "engines_and_engine_powered_equipment_with_residual_fuel"
+   ]
+  },
+  {
+   "id": "s089",
+   "text": "TSA allows larger amounts of medically necessary liquids, gels, and aerosols in reasonable quantities for your trip, but you must declare them to TSA officers at the checkpoint for inspection.",
+   "count": 3,
+   "items": [
+    "epipens",
+    "inhalers",
+    "medications_liquid"
+   ]
+  },
+  {
+   "id": "s090",
+   "text": "Please carefully pack your electronics items, making sure all cords are wrapped and any DVDs, CDs, or cassettes are removed from their devices.",
+   "count": 1,
+   "items": [
+    "extension_cord"
+   ]
+  },
+  {
+   "id": "s091",
+   "text": "Inform the TSA officer if you have a bone growth stimulator, spinal stimulator, neurostimulator, port, feeding tube, insulin pump, ostomy or other medical device attached to your body and where it is located before the screening process begins. You may provide the officer with the TSA notification card or other medical documentation to describe your condition. Submit the device for X-ray screening if you can safely disconnect. Consult with the manufacturer of the device to determine whether it can pass through the X-ray, metal detector or advanced imaging technology for screening. If you cannot disconnect from the device, it may require additional screening and those in sensitive areas are subject to careful and gentle inspection. Devices containing lithium metal or lithium ion batteries must be carried in carry-on baggage.",
+   "count": 1,
+   "items": [
+    "external_medical_devices"
+   ]
+  },
+  {
+   "id": "s092",
+   "text": "For more information, see TSA special procedures. Most other consumer electronic devices containing batteries are allowed in carry-on and checked baggage.",
+   "count": 4,
+   "items": [
+    "external_medical_devices",
+    "insulin_pumps_and_glucose_monitors",
+    "nebulizers_cpaps_bipaps_and_apaps",
+    "tens_unit"
+   ]
+  },
+  {
+   "id": "s093",
+   "text": "If you need assistance with screening, you may ask for a Passenger Support Specialist or a Supervisory TSA Officer.",
+   "count": 2,
+   "items": [
+    "external_medical_devices",
+    "insulin_pumps_and_glucose_monitors"
+   ]
+  },
+  {
+   "id": "s094",
+   "text": "We recommend that you put undeveloped film and cameras containing undeveloped film in your carry-on bags or take undeveloped film with you to the checkpoint and ask for a hand inspection.",
+   "count": 1,
+   "items": [
+    "film"
+   ]
+  },
+  {
+   "id": "s095",
+   "text": "Firearms carried in checked bags must be unloaded, packed in a locked hard-sided container, and declared to the airline at check-in.",
+   "count": 2,
+   "items": [
+    "firearms_firearm_silencers_suppressors",
+    "rifles"
+   ]
+  },
+  {
+   "id": "s096",
+   "text": "Fishing rods are permitted in carry-on and checked bags; however, passengers should check with the airline to confirm that the fishing rod fits within size limitations for carry-on items. Sharp fishing tackle that may be considered dangerous, such as large fish hooks, should be sheathed, securely wrapped, and packed in your checked bags. Like other high-value objects, you may wish to pack expensive reels or fragile tackle that does not pose a security threat (small flies) in your carry-on bags.",
+   "count": 1,
+   "items": [
+    "fishing_pole"
+   ]
+  },
+  {
+   "id": "s097",
+   "text": "Fresh flowers are allowed through the checkpoint without water.",
+   "count": 1,
+   "items": [
+    "flowers"
+   ]
+  },
+  {
+   "id": "s098",
+   "text": "Formaldehyde solutions of less than 10% are not restricted as hazardous materials. Leak-proof packaging with absorbent material is still strongly encouraged. For formaldehyde solutions containing more than 10% formaldehyde, see separate entry for \"Biological specimens in preservative solutions.\" Tip: Full-strength \"Formalin\" is typically 35%-40% formaldehyde by volume. So a solution that is less than 25% Formalin would be less than 10% formaldehyde and not restricted.",
+   "count": 1,
+   "items": [
+    "formaldehyde_solution_less_than_10_percent"
+   ]
+  },
+  {
+   "id": "s099",
+   "text": "Frozen liquid items and gel packs are allowed through the checkpoint as long as they are frozen solid when presented for screening.",
+   "count": 1,
+   "items": [
+    "freezer_packs"
+   ]
+  },
+  {
+   "id": "s100",
+   "text": "If frozen liquid items are partially melted, slushy, or have any liquid at the bottom of the container, they must meet 3-1-1 liquids requirements.",
+   "count": 3,
+   "items": [
+    "freezer_packs",
+    "gel_ice_packs",
+    "ice"
+   ]
+  },
+  {
+   "id": "s101",
+   "text": "Solid food items (not liquids or gels) can be transported in either your carry-on or checked bags within the continental United States. Passengers flying from Hawaii, Puerto Rico, or the U.S. Virgin Islands to the U.S. mainland cannot take most fresh fruits and vegetables due to the risk of spreading invasive plant pests.",
+   "count": 1,
+   "items": [
+    "fresh_fruits_and_vegetables"
+   ]
+  },
+  {
+   "id": "s102",
+   "text": "Meat, seafood and other non-liquid food items are permitted in both carry-on and checked bags. You also can pack frozen perishables in your carry-on or checked bags in dry ice. The FAA limits you to five pounds of dry ice that is properly packaged (the package is vented) and marked.",
+   "count": 1,
+   "items": [
+    "fresh_meat_and_seafood"
+   ]
+  },
+  {
+   "id": "s103",
+   "text": "If the food is packed with ice or ice packs in a cooler or other container, the ice or ice packs must be completely frozen when brought through screening. If the ice or ice packs are partially melted and have any liquid at the bottom of the container, they will not be permitted.",
+   "count": 2,
+   "items": [
+    "fresh_meat_and_seafood",
+    "frozen_food"
+   ]
+  },
+  {
+   "id": "s104",
+   "text": "Meat, seafood, vegetables and other non-liquid food items are permitted in both carry-on and checked bags.",
+   "count": 1,
+   "items": [
+    "frozen_food"
+   ]
+  },
+  {
+   "id": "s105",
+   "text": "Two spare fuel cell cartridges may be carried in carry-on baggage only. Each fuel cell must be marked by the manufacturer \"Approved for carriage in aircraft cabin only\". Each fuel cell cartridge (not the electronic device) must be marked with the maximum quantity and type of fuel in the cartridge. Though allowed in both carry-on and checked baggage according to international regulations, spare fuel cell cartridges containing flammable gases and water reactive substances are only allowed in carry-on baggage by U.S. regulations.",
+   "count": 1,
+   "items": [
+    "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_gases_or_water_reactive_material"
+   ]
+  },
+  {
+   "id": "s106",
+   "text": "Two spare fuel cell cartridges may be carried. See the FAA Regulations for more information on quantity limits. For international flights check with your airline as international regulations may vary from domestic regulations.",
+   "count": 1,
+   "items": [
+    "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_liquid_corrosive_material"
+   ]
+  },
+  {
+   "id": "s107",
+   "text": "Any flammable liquid fuel, such as cooking fuel, is prohibited.",
+   "count": 1,
+   "items": [
+    "fuels"
+   ]
+  },
+  {
+   "id": "s108",
+   "text": "Please place the console in a separate bin for X-ray screening.",
+   "count": 2,
+   "items": [
+    "full_sized_video_game_consoles",
+    "projectors"
+   ]
+  },
+  {
+   "id": "s109",
+   "text": "Frozen liquid items are allowed through the checkpoint as long as they are frozen solid when presented for screening.",
+   "count": 2,
+   "items": [
+    "gel_ice_packs",
+    "ice"
+   ]
+  },
+  {
+   "id": "s110",
+   "text": "Note that medically necessary gel ice packs in reasonable quantities are allowed regardless of their physical state of matter (e.g., melted or slushy) with or without the presence of breast milk. Please notify the TSA officer at the checkpoint for inspection.",
+   "count": 1,
+   "items": [
+    "gel_ice_packs"
+   ]
+  },
+  {
+   "id": "s111",
+   "text": "Gel-filled toys that appear to have less than 3.4 ounces of gel or liquid and meet 3-1-1 requirements are permitted in your carry-on bag and must comply with TSA policy for liquids, gels, and aerosols. They must fit in a quart-size resealable bag, with your other liquids, gels, and aerosols. Larger gel-filled toys should be placed in your checked luggage.",
+   "count": 1,
+   "items": [
+    "gel_filled_toys"
+   ]
+  },
+  {
+   "id": "s112",
+   "text": "Glow sticks must follow the 3-1-1 liquids rule for carry-on bags. Please place them in a single, quart-size bag with other liquids, gels and aerosols.",
+   "count": 1,
+   "items": [
+    "glow_sticks"
+   ]
+  },
+  {
+   "id": "s113",
+   "text": "Please check with your airline for their policy.",
+   "count": 5,
+   "items": [
+    "guitar",
+    "hoverboards",
+    "microwave",
+    "segways",
+    "small_pets"
+   ]
+  },
+  {
+   "id": "s114",
+   "text": "Including black powder and percussion caps.",
+   "count": 1,
+   "items": [
+    "gun_powder"
+   ]
+  },
+  {
+   "id": "s115",
+   "text": "Cordless hair straighteners that contain lithium metal or lithium ion batteries or are gas or butane fueled are only allowed in carry-on bags.",
+   "count": 1,
+   "items": [
+    "hair_straightener_flat_iron_cordless"
+   ]
+  },
+  {
+   "id": "s116",
+   "text": "Electric curling irons and hair straighteners with cords are not restricted unless they also include batteries or gas/fuel cartridges See Hair Straightener (cordless) for more information.",
+   "count": 1,
+   "items": [
+    "hair_straightener_flat_iron_with_cord"
+   ]
+  },
+  {
+   "id": "s117",
+   "text": "TSA allows hand sanitizer in a passenger carry-on bag under the 3-1-1 liquids rule. These are limited to travel-size hand sanitizer containers that are 3.4 ounces (100 milliliters) or less per item.",
+   "count": 1,
+   "items": [
+    "hand_sanitizers"
+   ]
+  },
+  {
+   "id": "s118",
+   "text": "See the FAA regulations on batteries.",
+   "count": 1,
+   "items": [
+    "heated_jackets_sweaters"
+   ]
+  },
+  {
+   "id": "s119",
+   "text": "Blunt-tipped hiking poles are allowed in carry-on or checked bags and must be screened like other property. Sharp-tipped hiking poles are not allowed carry-on items. Check with your airline to see if they allow hiking poles as carry-on items.",
+   "count": 1,
+   "items": [
+    "hiking_poles"
+   ]
+  },
+  {
+   "id": "s120",
+   "text": "Please note that even if an item is generally allowed, our officers make the final decision on whether an item is allowed through the checkpoint.",
+   "count": 2,
+   "items": [
+    "hiking_poles",
+    "walking_sticks"
+   ]
+  },
+  {
+   "id": "s121",
+   "text": "Hoverboards are allowed through the checkpoint.",
+   "count": 1,
+   "items": [
+    "hoverboards"
+   ]
+  },
+  {
+   "id": "s122",
+   "text": "We recommend, but do not require, that your medications be labeled to facilitate the security process.",
+   "count": 2,
+   "items": [
+    "inhalers",
+    "unused_syringes"
+   ]
+  },
+  {
+   "id": "s123",
+   "text": "Please let our officers know you have medically necessary liquids and place them in a bin separately for x-ray screening.",
+   "count": 1,
+   "items": [
+    "insulin"
+   ]
+  },
+  {
+   "id": "s124",
+   "text": "Please let our officers know you have medically necessary supplies and if you have an insulin pump, glucose monitor or other medical device attached to your body. You'll find helpful information here.",
+   "count": 1,
+   "items": [
+    "insulin_supplies"
+   ]
+  },
+  {
+   "id": "s125",
+   "text": "If you are travelling with valuable items such as jewelry, please keep those items with you at all times (do not put them in checked baggage). You can ask the TSA officer to screen you and your valuables in private to maintain your security.",
+   "count": 1,
+   "items": [
+    "jewelry"
+   ]
+  },
+  {
+   "id": "s126",
+   "text": "Cutting or thrusting weapons, including fencing foils.",
+   "count": 2,
+   "items": [
+    "kirpans",
+    "swords"
+   ]
+  },
+  {
+   "id": "s127",
+   "text": "Any sharp objects in checked baggage should be sheathed or securely wrapped to prevent injury to baggage handlers and inspectors.",
+   "count": 8,
+   "items": [
+    "kirpans",
+    "sabers",
+    "safety_razor_with_blades_allowed_without_blade",
+    "saws",
+    "swords",
+    "tent_spikes",
+    "throwing_stars",
+    "tweezers"
+   ]
+  },
+  {
+   "id": "s128",
+   "text": "Except knives with rounded-blades, blunt edges without serration/teeth such as butter knives, or plastic cutlery.",
+   "count": 1,
+   "items": [
+    "knives"
+   ]
+  },
+  {
+   "id": "s129",
+   "text": "Please remove the laptops from your bag and place it in a separate bin for X-ray screening.",
+   "count": 1,
+   "items": [
+    "laptops"
+   ]
+  },
+  {
+   "id": "s130",
+   "text": "TSA PreCheck\u00ae travelers do not need to remove shoes, laptops, 3-1-1 liquids, belts or light jackets. Please see TSA PreCheck\u00ae for more information.",
+   "count": 2,
+   "items": [
+    "laptops",
+    "steel_toe_boots"
+   ]
+  },
+  {
+   "id": "s131",
+   "text": "Sadly, the technology doesn't currently exist to create a real lightsaber. However, you can pack a toy lightsaber in your carry-on or checked bag. May the force be with you.",
+   "count": 1,
+   "items": [
+    "light_saber"
+   ]
+  },
+  {
+   "id": "s132",
+   "text": "Measures must be taken to prevent unintentional activation of the heating element while on board the aircraft. Examples of effective measures to prevent unintentional activation include, but are not limited to: removing the battery from the lighter; placing the lighter into a protective case; and/or using a protective cover, safety latch, or locking device on the lighter's activation button. Recharging of the devices and/or the batteries on board the aircraft is not permitted.",
+   "count": 1,
+   "items": [
+    "lighters_arc_lighters_electronic_lighters_e_lighters"
+   ]
+  },
+  {
+   "id": "s133",
+   "text": "Disposable and Zippo lighters without fuel are allowed in checked bags. Lighters with fuel are prohibited in checked bags, unless they adhere to the Department of Transportation exemption, which allows up to two fueled lighters if properly enclosed in a DOT approved case.",
+   "count": 1,
+   "items": [
+    "lighters_disposable_and_zippo"
+   ]
+  },
+  {
+   "id": "s134",
+   "text": "Torch lighters create a thin, needle-like flame that is hotter (reaching 2,500 F) and more intense than those from common lighters. Torch lighters are often used for pipes and cigars, and maintain a consistent stream of air-propelled fire regardless of the angle at which it is held.",
+   "count": 1,
+   "items": [
+    "lighters_torch"
+   ]
+  },
+  {
+   "id": "s135",
+   "text": "The FAA requires that liquid nitrogen be packaged in a dry shipper when transported in checked baggage.",
+   "count": 1,
+   "items": [
+    "liquid_nitrogen_in_a_dry_shipper"
+   ]
+  },
+  {
+   "id": "s136",
+   "text": "Spare (uninstalled) lithium ion and lithium metal batteries, including power banks and cell phone battery charging cases, must be carried in carry-on baggage only. This instruction covers spare lithium metal and spare rechargeable lithium ion batteries for personal electronics such as cameras, cell phones, laptop computers, tablets, watches, calculators, etc. This instruction also includes external battery chargers (portable rechargers and power banks) containing a lithium ion battery.",
+   "count": 2,
+   "items": [
+    "lithium_batteries_with_100_watt_hours_or_less_in_a_device",
+    "lithium_batteries_with_more_than_100_watt_hours"
+   ]
+  },
+  {
+   "id": "s137",
+   "text": "Lithium metal (non-rechargeable) batteries are limited to 2 grams of lithium per battery. Lithium ion (rechargeable) batteries are limited to a rating of 100 watt hours (Wh) per battery. These limits allow for nearly all types of lithium batteries used by the average person in their electronic devices. For lithium batteries that are installed in a device (laptop, cell phone, camera, etc.), see FAA regulations for \"portable electronic devices, containing batteries\".",
+   "count": 1,
+   "items": [
+    "lithium_batteries_with_100_watt_hours_or_less_in_a_device"
+   ]
+  },
+  {
+   "id": "s138",
+   "text": "With airline approval, passengers may also carry up to two spare larger lithium ion batteries (101\u2013160 Wh) or lithium metal batteries (2-8 grams). This size covers the larger after-market extended-life laptop computer batteries and some larger batteries used in professional audio/visual equipment. There is a limit of two spare batteries per person for the larger lithium ion batteries described above (101\u2013160 watt hours per battery. For lithium batteries that are installed in a device (laptop, cell phone, camera, etc.), see FAA regulations for \"portable electronic devices, containing batteries.\"",
+   "count": 1,
+   "items": [
+    "lithium_batteries_with_more_than_100_watt_hours"
+   ]
+  },
+  {
+   "id": "s139",
+   "text": "Live corals in water and a clear transparent container are allowed after inspection by the TSA officer.",
+   "count": 1,
+   "items": [
+    "live_coral"
+   ]
+  },
+  {
+   "id": "s140",
+   "text": "Live fish in water and a clear transparent container are allowed after inspection by the TSA officer.",
+   "count": 1,
+   "items": [
+    "live_fish"
+   ]
+  },
+  {
+   "id": "s141",
+   "text": "A live lobster is allowed through security and must be transported in a clear, plastic, spill proof container. A TSA officer will visually inspect your lobster at the checkpoint. We recommend that you contact your airline to determine your airline's policy on traveling with your lobster before arriving at the airport.",
+   "count": 1,
+   "items": [
+    "live_lobster"
+   ]
+  },
+  {
+   "id": "s142",
+   "text": "Tools that are 7 inches or less in length are allowed in carry-on bags. Please check with local law enforcement regarding traveling with this item.",
+   "count": 1,
+   "items": [
+    "lock_picks"
+   ]
+  },
+  {
+   "id": "s143",
+   "text": "if your bag requires additional screening, our officers will need to open the covers. Our officers will make every attempt to repack items the way they were when presented for screening.",
+   "count": 1,
+   "items": [
+    "luggage_protection_covers"
+   ]
+  },
+  {
+   "id": "s144",
+   "text": "For Carry-on bags: We asked the Magic 8 Ball and it told us\u2026Outlook not so good! For Checked bags: We asked the Magic 8 Ball and it told us\u2026It is certain!",
+   "count": 1,
+   "items": [
+    "magic_8_ball"
+   ]
+  },
+  {
+   "id": "s145",
+   "text": "The FAA limits the total amount of restricted medicinal and toiletry articles in checked baggage.",
+   "count": 3,
+   "items": [
+    "makeup_remover",
+    "nail_polish",
+    "nail_polish_remover"
+   ]
+  },
+  {
+   "id": "s146",
+   "text": "One book of safety (non-strike anywhere) matches are permitted as carry-on items, but all matches are prohibited in checked baggage.",
+   "count": 1,
+   "items": [
+    "matches_safety_matches"
+   ]
+  },
+  {
+   "id": "s147",
+   "text": "Medical Devices Containing Radioactive Material, implanted, ingested, injected, or fitted externally as a result of a medical treatment",
+   "count": 1,
+   "items": [
+    "medical_devices"
+   ]
+  },
+  {
+   "id": "s148",
+   "text": "TSA\u2019s screening procedures are focused on security and are designed to detect potential threats to aviation and passengers. Accordingly, TSA security officers do not search for illegal drugs, but if any illegal substance or evidence of criminal activity is discovered during security screening, TSA will refer the matter to a law enforcement officer.",
+   "count": 1,
+   "items": [
+    "medical_marijuana"
+   ]
+  },
+  {
+   "id": "s149",
+   "text": "The FAA allows one small Medical-Clinical Thermometer (Mercury) per passenger for personal use in checked bag only. The thermometer must be in a protective case. Tip: Thermometers with a red line instead of silver are not mercury and not restricted. Digital thermometers are also not restricted, unless powered by lithium batteries. See FAA regulations for more information on quantity limits.",
+   "count": 1,
+   "items": [
+    "medical_clinical_thermometer_mercury"
+   ]
+  },
+  {
+   "id": "s150",
+   "text": "You may bring personal medical oxygen cylinders through the screening checkpoint and into the gate area. However, personal medical oxygen cylinders are not permitted in the aircraft cabin as they are considered hazardous materials by the Federal Aviation Administration. Please contact your airline for instructions on arranging oxygen service. Airlines are not required to provide oxygen service and many do not.",
+   "count": 1,
+   "items": [
+    "medically_necessary_personal_oxygen"
+   ]
+  },
+  {
+   "id": "s151",
+   "text": "Because of the size limitations of overhead bins and space under seats, this item should be transported in checked bags. Due to airline polices on weight and size of checked bags, you should check with your airline for any potential guidelines for certain checked items.",
+   "count": 1,
+   "items": [
+    "metal_detector"
+   ]
+  },
+  {
+   "id": "s152",
+   "text": "Microwave is allowed through the checkpoint.",
+   "count": 1,
+   "items": [
+    "microwave"
+   ]
+  },
+  {
+   "id": "s153",
+   "text": "Mixer is allowed in carry-on bags.",
+   "count": 1,
+   "items": [
+    "mixer"
+   ]
+  },
+  {
+   "id": "s154",
+   "text": "Please note some airlines do not allow MREs in carry-on bags due to the self-heating element. We recommend that you reach out to your airline to determine their policy.",
+   "count": 1,
+   "items": [
+    "mres"
+   ]
+  },
+  {
+   "id": "s155",
+   "text": "In general, you are prohibited from traveling with sharp objects in your carry-on bags. Multi-tools (multipurpose tools) with knives of any length are prohibited. Please pack these items in your checked bags. Multi-tools (multipurpose tools) with scissors less than 4 inches may be placed in carry-on bags.",
+   "count": 1,
+   "items": [
+    "multi_tools"
+   ]
+  },
+  {
+   "id": "s156",
+   "text": "Standard screening Nebulizers, CPAPs, BiPAPs, and APAPs Nebulizers, CPAPs, BiPAPs and APAPs as well as facemasks and tubing may remain in their carrying case for X-ray screening, but may be required to be removed from the carry-on. Precheck screening Nebulizers, CPAPs, BiPAPs and APAPs as well as facemasks and tubing may remain in their carrying case, and in the carry-on, for X-ray screening Liquids associated with nebulizers are exempt from the 3-1-1 liquids rule, in reasonable quantities.",
+   "count": 1,
+   "items": [
+    "nebulizers_cpaps_bipaps_and_apaps"
+   ]
+  },
+  {
+   "id": "s157",
+   "text": "The information in this entry is limited to non-spillable batteries with absorbed electrolyte (gel cell, absorbed glass mat, etc.) used in portable electronic devices. It does not cover large vehicle batteries. For battery-powered wheelchairs and mobility devices, see separate entry. The battery voltage must not exceed 12 volts and the battery watt hour rating must not exceed 100 watt hours. Battery-powered equipment must be protected against accidental activation and the evolution of heat, and damage to the terminal posts. See FAA regulations for full packaging requirements. No more than two spare (not installed in device/equipment) batteries may be carried.",
+   "count": 1,
+   "items": [
+    "non_spillable_wet_batteries"
+   ]
+  },
+  {
+   "id": "s158",
+   "text": "You may transport parachutes, either with or without Automatic Activation Devices, in carry-on or checked bags. Parachutes should always be packed separately from other baggage. If a TSA officer determines that a bag must be opened to inspect the parachute, you must be present to assist in the inspection. If you are not within the screening area, you will be paged using the airport intercom system; if you are not present to assist with screening the parachute, the parachute will not be allowed on the plane. For this reason, passengers with parachutes are encouraged to add 30 minutes to the airlines' recommended arrival window. TSA is not responsible for repacking parachutes. All parachutes should be thoroughly inspected at their end destination to make sure that the equipment is still safe to use.",
+   "count": 1,
+   "items": [
+    "parachutes"
+   ]
+  },
+  {
+   "id": "s159",
+   "text": "Firearm parts, including frames, receivers, magazines, clips, bolts and firing pins, are prohibited in carry-on, but may be transported in checked bags.",
+   "count": 1,
+   "items": [
+    "parts_of_guns_and_firearms"
+   ]
+  },
+  {
+   "id": "s160",
+   "text": "One 4 fl. oz. (118 ml) container of mace or pepper spray is permitted in checked baggage provided it is equipped with a safety mechanism to prevent accidental discharge. Self-defense sprays containing more than 2 percent by mass of tear gas (CS or CN) are prohibited in checked baggage. For more information, visit faa.gov. We recommend checking with your airline as some may not allow this item in checked bags.",
+   "count": 2,
+   "items": [
+    "pepper_spray",
+    "self_defense_sprays"
+   ]
+  },
+  {
+   "id": "s161",
+   "text": "The FAA limits the total quantity of hazardous materials in the device to 2 ml (0.07 oz.). The device and its packaging cannot weigh more than 30 kg (66 pounds). Please see FAA regulations for information on how the device must be constructed and packaged.",
+   "count": 1,
+   "items": [
+    "permeation_devices_for_calibrating_air_quality"
+   ]
+  },
+  {
+   "id": "s162",
+   "text": "Dry or \"moist\" pet food is considered solid food.",
+   "count": 1,
+   "items": [
+    "pet_food_solid"
+   ]
+  },
+  {
+   "id": "s163",
+   "text": "Wet food must follow the 3-1-1 liquids rule for carry-on bags. There is no medical exemption for prescription pet food, even for service animals.",
+   "count": 1,
+   "items": [
+    "pet_food_wet"
+   ]
+  },
+  {
+   "id": "s164",
+   "text": "Portable chargers or power banks containing a lithium ion battery must be packed in carry-on bags. For more information, see the FAA guidance on portable rechargers.",
+   "count": 3,
+   "items": [
+    "phone_chargers",
+    "power_banks",
+    "power_charger"
+   ]
+  },
+  {
+   "id": "s165",
+   "text": "Spare lithium batteries, which include both power banks and phone chargers, are prohibited in checked luggage.",
+   "count": 2,
+   "items": [
+    "phone_chargers",
+    "power_banks"
+   ]
+  },
+  {
+   "id": "s166",
+   "text": "Check with the airline to ensure that the item will fit in the overhead bin or underneath the seat of the airplane.",
+   "count": 1,
+   "items": [
+    "plants"
+   ]
+  },
+  {
+   "id": "s167",
+   "text": "In general, you are prohibited from traveling with sharp objects in your carry-on baggage; please pack these items in your checked baggage.",
+   "count": 1,
+   "items": [
+    "pocket_knife"
+   ]
+  },
+  {
+   "id": "s168",
+   "text": "Per the Federal Aviation Administration, certain portable oxygen concentrators are permitted onboard the aircraft, including Inogen One, Sequal Eclipse, Airsep Lifestyle. Acceptance criteria for Portable Oxygen Concentrators can be found here.",
+   "count": 1,
+   "items": [
+    "portable_oxygen_concentrators"
+   ]
+  },
+  {
+   "id": "s169",
+   "text": "Pots and pans are generally allowed in both carry-on and checked bags. However, cast iron skillets are prohibited in carry-on bags and must be placed in checked baggage.",
+   "count": 1,
+   "items": [
+    "pots_and_pans"
+   ]
+  },
+  {
+   "id": "s170",
+   "text": "Power tools must be packed in checked bags, including drills and drill bits. Power tools with installed batteries must be packed in checked bags. Batteries installed in devices must be protected from accidental activation. External battery chargers that don\u2019t require electricity and spare, uninstalled lithium batteries must be packed in a carry-on bag. For tools powered by lithium batteries, see FAA regulations.",
+   "count": 1,
+   "items": [
+    "power_tools"
+   ]
+  },
+  {
+   "id": "s171",
+   "text": "Prescription Wet Pet Food Medically necessary wet pet food in quantities larger than 3.4 ounces is allowed but may require additional screening.",
+   "count": 1,
+   "items": [
+    "prescription_wet_pet_food"
+   ]
+  },
+  {
+   "id": "s172",
+   "text": "Please remove the printer from your bag and place it in a separate bin for X-ray screening",
+   "count": 1,
+   "items": [
+    "printer"
+   ]
+  },
+  {
+   "id": "s173",
+   "text": "Many flame crystals contain HAZMAT. Passengers may bring flame crystals but only in checked baggage luggage. Even if an item is generally permitted, it may be subject to additional screening or not allowed through checked baggage if it triggers an alarm during the screening process, appears to have been tampered with, or poses other security concerns. The final decision rests with the TSA officer on whether to allow any item on the plane. Passengers should check the product label for indications of flammable contents or other hazards.",
+   "count": 1,
+   "items": [
+    "rainbow_flame_crystals"
+   ]
+  },
+  {
+   "id": "s174",
+   "text": "Box cutters, razor blades not in a cartridge are prohibited in carry-on.",
+   "count": 1,
+   "items": [
+    "razor_type_blades"
+   ]
+  },
+  {
+   "id": "s175",
+   "text": "Non-medically required, flavored or canned oxygen containers are prohibited.",
+   "count": 1,
+   "items": [
+    "recreational_oxygen"
+   ]
+  },
+  {
+   "id": "s176",
+   "text": "Firearms carried as checked baggage MUST be unloaded, packed in a locked hard-sided container, and declared to the airline at check-in. Read the guidelines. Check with your airline or travel agent to see if firearms are permitted in checked baggage on the airline you are flying. Ask about limitations or fees, if any, that apply.",
+   "count": 1,
+   "items": [
+    "rifle_scope_scope_only"
+   ]
+  },
+  {
+   "id": "s177",
+   "text": "A Safety Razor is allowed through the screening checkpoint without the blade. The blade must be removed prior to entering the screening checkpoint. TSA officers are not authorized to remove the blades from the holder.",
+   "count": 1,
+   "items": [
+    "safety_razor_with_blades_allowed_without_blade"
+   ]
+  },
+  {
+   "id": "s178",
+   "text": "The U.S. Department of Transportation, with the Federal Aviation Administration and the Pipeline and Hazardous Materials Safety Administration, have issued an emergency order to ban all Samsung Galaxy Note7 smartphone devices from air transportation in the United States. Individuals who own or possess a Samsung Galaxy Note7 device may not transport the device on their person, in carry-on baggage, or in checked baggage on flights to, from, or within the United States.",
+   "count": 1,
+   "items": [
+    "samsung_galaxy_note_7"
+   ]
+  },
+  {
+   "id": "s179",
+   "text": "Including cordless portable power saws.",
+   "count": 1,
+   "items": [
+    "saws"
+   ]
+  },
+  {
+   "id": "s180",
+   "text": "If packed in carry-on, they must be less than 4 inches from the pivot point.",
+   "count": 1,
+   "items": [
+    "scissors"
+   ]
+  },
+  {
+   "id": "s181",
+   "text": "Tools longer than 7 inches (measured from end to end when assembled) are prohibited in carry-on baggage; these items must be packed in your checked baggage.",
+   "count": 1,
+   "items": [
+    "screwdriver_longer_than_7_inches"
+   ]
+  },
+  {
+   "id": "s182",
+   "text": "Tools 7 inches or shorter (measured from end to end when assembled) are allowed in carry-on baggage.",
+   "count": 1,
+   "items": [
+    "screwdrivers_shorter_than_7_inches"
+   ]
+  },
+  {
+   "id": "s183",
+   "text": "Segways are allowed through the checkpoint.",
+   "count": 1,
+   "items": [
+    "segways"
+   ]
+  },
+  {
+   "id": "s184",
+   "text": "In general, you may place your knitting needles and needlepoint tools in carry-on or checked baggage. Circular thread cutters or any other cutter or needlepoint tools that contain blades must be placed in checked baggage. You are permitted to keep scissors smaller than 4 inches in your carry-on baggage.",
+   "count": 1,
+   "items": [
+    "sewing_needles"
+   ]
+  },
+  {
+   "id": "s185",
+   "text": "Empty shell casings are allowed in carry-on bag as long as the projectile is no longer intact. They are allowed only if the primer has been removed or has been discharged. If the projectile is attached & the powder has been drilled out, it is considered a replica and not allowed in carry-on.",
+   "count": 1,
+   "items": [
+    "shell_casings"
+   ]
+  },
+  {
+   "id": "s186",
+   "text": "Skateboards are allowed in carry-on bags.",
+   "count": 1,
+   "items": [
+    "skateboards"
+   ]
+  },
+  {
+   "id": "s187",
+   "text": "Including ice skates and rollerblades.",
+   "count": 1,
+   "items": [
+    "skates"
+   ]
+  },
+  {
+   "id": "s188",
+   "text": "Personal oxygen is permitted if the regulatory valve has not been tampered with or removed. Unless being used for personal medical oxygen, the gas cylinder regulator valve must be completely disconnected from the cylinder (in other words, the cylinder has an open end that allows the TSA officer to visually inspect the cylinder). TSA officers will NOT remove the seal or regulator valve from the cylinder. If the gas cylinder is sealed (i.e., the regulator valve is still attached) and not required for personal medical oxygen, the gas cylinder is prohibited, regardless of the reading on the pressure gauge indicator.",
+   "count": 1,
+   "items": [
+    "small_compressed_gas_cartridges"
+   ]
+  },
+  {
+   "id": "s189",
+   "text": "Sharp fishing tackle that may be considered dangerous, such as large fish hooks, should be sheathed, securely wrapped, and packed in your checked luggage. Like other high-value objects, you may wish to pack expensive reels or fragile tackle that does not pose a security threat (small flies) in your carry-on baggage.",
+   "count": 1,
+   "items": [
+    "small_fishing_lures"
+   ]
+  },
+  {
+   "id": "s190",
+   "text": "Small pets are allowed through the checkpoint. Please remove your pet from the carrying case and place the case through the X-ray machine. You should maintain control of your pet with a leash and remember to remove the leash when carrying your pet through the metal detector. Animal carriers will undergo a visual and/or physical inspection.",
+   "count": 1,
+   "items": [
+    "small_pets"
+   ]
+  },
+  {
+   "id": "s191",
+   "text": "Solid food items (not liquids or gels) can be transported in either your carry-on or checked baggage.",
+   "count": 2,
+   "items": [
+    "snacks",
+    "solid_foods"
+   ]
+  },
+  {
+   "id": "s192",
+   "text": "Snow globes that appear to contain less than 3.4 ounces of liquid (approximately tennis ball size) can be packed in your carry-on bag ONLY if the entire snow globe, including the base, is able to fit into your one quart-sized, resealable plastic bag. Each passenger can only bring one quart-sized bag with 3.4 oz or smaller containers. Larger snow globes must be packed in checked baggage.",
+   "count": 1,
+   "items": [
+    "snow_globes"
+   ]
+  },
+  {
+   "id": "s193",
+   "text": "Except those in wheelchairs.",
+   "count": 1,
+   "items": [
+    "spillable_batteries"
+   ]
+  },
+  {
+   "id": "s194",
+   "text": "Starter pistols carried in checked bags must be unloaded, packed in a locked hard-sided container, and declared to the airline at check-in.",
+   "count": 1,
+   "items": [
+    "starter_pistols"
+   ]
+  },
+  {
+   "id": "s195",
+   "text": "To help officers get a clear look at your bag and reduce the need for additional screening, we suggest you pack your bag in neat layers.",
+   "count": 1,
+   "items": [
+    "steel_toe_boots"
+   ]
+  },
+  {
+   "id": "s196",
+   "text": "Tasers, Stun Guns, and Electro-Shock Weapons (Conducted Electrical Weapons) must be transported in a manner that renders the device inoperable from accidental discharge. Some of these devices are manufactured with lithium batteries.",
+   "count": 1,
+   "items": [
+    "stun_guns_shocking_devices"
+   ]
+  },
+  {
+   "id": "s197",
+   "text": "Except for plastic or round bladed butter knives.",
+   "count": 1,
+   "items": [
+    "swiss_army_knife"
+   ]
+  },
+  {
+   "id": "s198",
+   "text": "Self-defense sprays containing more than 2% by mass of Tear Gas are prohibited in both carry-on and checked baggage.",
+   "count": 1,
+   "items": [
+    "tear_gas"
+   ]
+  },
+  {
+   "id": "s199",
+   "text": "TENS (Transcutaneous electrical nerve stimulation) units are allowed in both carry-on and checked bags. If your doctor has told you that your specific TENS unit shouldn't go through an X-ray, you should notify the TSA officer so they can conduct alternate screening. To help you get through security more efficiently, remove your TENS unit from your carry-on bag and put it in the screening bin so the TSA officer can get a clear view of it. For more information to portable electronic devices, see the FAA regulations",
+   "count": 1,
+   "items": [
+    "tens_unit"
+   ]
+  },
+  {
+   "id": "s200",
+   "text": "Tent stakes must be packed in checked bags.",
+   "count": 1,
+   "items": [
+    "tent"
+   ]
+  },
+  {
+   "id": "s201",
+   "text": "Generally, tent poles are allowed in carry-on or checked bags.",
+   "count": 1,
+   "items": [
+    "tent_poles"
+   ]
+  },
+  {
+   "id": "s202",
+   "text": "Tools 7 inches or shorter may be allowed in carry-on baggage. Power tools and all other tools greater than 7 inches must be packed in your checked baggage.",
+   "count": 1,
+   "items": [
+    "tools"
+   ]
+  },
+  {
+   "id": "s203",
+   "text": "While these types of toys are generally permitted, we recommend that you pack them in your checked baggage. Squirt guns, Nerf guns, toy swords, or other items that resemble realistic firearms or weapons are prohibited. We recommend emptying water guns, which must follow the 3-1-1 Liquids Rule. Replicas of explosives, such as hand grenades, are prohibited in checked and carry-on baggage.",
+   "count": 1,
+   "items": [
+    "toy_guns_and_weapons"
+   ]
+  },
+  {
+   "id": "s204",
+   "text": "Umbrellas are allowed in carry-on bags.",
+   "count": 1,
+   "items": [
+    "umbrellas"
+   ]
+  },
+  {
+   "id": "s205",
+   "text": "Unused syringes are allowed when accompanied by injectable medication. You must declare these items to security officers at the checkpoint for inspection.",
+   "count": 1,
+   "items": [
+    "unused_syringes"
+   ]
+  },
+  {
+   "id": "s206",
+   "text": "Used syringes are allowed when transported in Sharps disposal container or other similar hard-surface container.",
+   "count": 1,
+   "items": [
+    "used_syringes"
+   ]
+  },
+  {
+   "id": "s207",
+   "text": "Knives, except for plastic or round-bladed butter knives, are not allowed in carry-on bags.",
+   "count": 1,
+   "items": [
+    "utensils"
+   ]
+  },
+  {
+   "id": "s208",
+   "text": "Vacuum-sealed clothes bags are allowed but not encouraged. If they alarm, the TSA officer may need to open them for inspection.",
+   "count": 1,
+   "items": [
+    "vacuum_sealed_bags"
+   ]
+  },
+  {
+   "id": "s209",
+   "text": "Musical instruments must undergo screening when transported as carry-on or in checked baggage. Pack brass instruments in your checked baggage.",
+   "count": 1,
+   "items": [
+    "violins"
+   ]
+  },
+  {
+   "id": "s210",
+   "text": "Blunt-tipped walking sticks are allowed in carry-on or checked bags and must be screened like other property. Sharp-tipped walking sticks are not allowed carry-on items. Check with your airline to see if they allow walking sticks as carry-on items.",
+   "count": 1,
+   "items": [
+    "walking_sticks"
+   ]
+  },
+  {
+   "id": "s211",
+   "text": "Water for babies is allowed in reasonable quantities in carry-on bags. Remove this item from your carry-on bag to be screened separately from the rest of your belongings.",
+   "count": 1,
+   "items": [
+    "water_for_babies"
+   ]
+  },
+  {
+   "id": "s212",
+   "text": "Weather Barometer or Thermometer (Mercury) These devices contain more mercury than consumer devices and may only be carried by a representative of a government weather bureau or similar agency in carry-on baggage. The individual must advise the airline of the presence of the mercury barometer or thermometer in the carry-on baggage. The thermometer must be transported in strong outer packaging having a sealed inner liner or bag constructed of strong, leak-proof and puncture-resistant material that is impervious to mercury and will prevent the escape of mercury from the package in any position.",
+   "count": 1,
+   "items": [
+    "weather_barometer_or_thermometer_mercury"
+   ]
+  },
+  {
+   "id": "s213",
+   "text": "You can bring a wedding dress through the security checkpoint for screening, but we strongly recommend that it is packed safely in a garment-style bag or other packaging to protect it during the screening process. We also recommend that you contact your airline to determine their policy for bringing and stowing the dress on the airplane, as well as how it fits into their carry-on bag limitations. If for some reason your dress cannot fit through the checkpoint x-ray machine for screening, alternate screening procedures will be taken to clear the dress and your garment bag will need to be opened.",
+   "count": 1,
+   "items": [
+    "wedding_dress"
+   ]
+  },
+  {
+   "id": "s214",
+   "text": "Tools longer than 7 inches (measured from end to end when assembled) are prohibited in carry-on baggage; these items must be packed in your checked bags.",
+   "count": 1,
+   "items": [
+    "wrenches_pliers"
+   ]
+  }
+ ]
+}
