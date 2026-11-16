@@ -1,0 +1,2090 @@
+{
+  "rules": [
+    {
+      "id": "r0001",
+      "action": "forbid",
+      "items": [
+        "alcoholic_beverages",
+        "bottled_water",
+        "bug_repellent",
+        "cheese_creamy",
+        "chocolate_liquid",
+        "coffee_liquid",
+        "cologne",
+        "concealer",
+        "conditioner",
+        "cream",
+        "creamy_dips_and_spreads",
+        "deodorant_aerosol",
+        "deodorant_liquid",
+        "detergent_liquid",
+        "dry_shampoo_aerosol",
+        "e_liquids",
+        "eye_drops",
+        "eye_liners_liquid",
+        "formaldehyde_solution_less_than_10_percent",
+        "foundation",
+        "gel_filled_toys",
+        "glow_sticks",
+        "gravy",
+        "hair_gel",
+        "hair_spray",
+        "hair_texturizer_aerosol",
+        "hand_sanitizers",
+        "honey",
+        "hummus",
+        "ice_cream",
+        "jam_and_jelly",
+        "juices",
+        "liquid_vitamins",
+        "lotion",
+        "makeup_remover",
+        "maple_syrup",
+        "mascara",
+        "nail_polish",
+        "nail_polish_remover",
+        "oils_and_vinegars",
+        "peanut_butter",
+        "perfume",
+        "pet_food_wet",
+        "salad_dressing",
+        "salsa_and_sauces",
+        "shampoo",
+        "shaving_cream_aerosol",
+        "snow_globes",
+        "soap_liquid",
+        "soda",
+        "soups",
+        "sunscreen",
+        "tattoo_inks",
+        "toothpaste",
+        "wine_bottle",
+        "yogurt"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "scope": "item",
+          "ref": "liquid_limit_violation"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s007",
+        "s038",
+        "s111",
+        "s112",
+        "s117",
+        "s163",
+        "s192"
+      ]
+    },
+    {
+      "id": "r0002",
+      "action": "forbid",
+      "items": [
+        "baby_food",
+        "baby_formula",
+        "breast_milk",
+        "contact_lens_solution",
+        "insulin",
+        "juice_for_babies",
+        "liquid_medications",
+        "medications_liquid",
+        "prescription_wet_pet_food",
+        "water_for_babies"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "scope": "item",
+          "ref": "liquid_limit_violation"
+        },
+        {
+          "scope": "item",
+          "ref": "medical_liquid_exempt",
+          "negate": true
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s015",
+        "s017",
+        "s060",
+        "s061",
+        "s089",
+        "s171",
+        "s211"
+      ]
+    },
+    {
+      "id": "r0003",
+      "action": "forbid",
+      "items": [
+        "freezer_packs",
+        "ice"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "physical_state",
+          "op": "!=",
+          "value": "frozen_solid",
+          "scope": "item"
+        },
+        {
+          "scope": "item",
+          "ref": "liquid_limit_violation"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s099",
+        "s100",
+        "s109"
+      ]
+    },
+    {
+      "id": "r0004",
+      "action": "forbid",
+      "items": [
+        "gel_ice_packs"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "physical_state",
+          "op": "!=",
+          "value": "frozen_solid",
+          "scope": "item"
+        },
+        {
+          "scope": "item",
+          "ref": "liquid_limit_violation"
+        },
+        {
+          "scope": "item",
+          "ref": "medical_liquid_exempt",
+          "negate": true
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s100",
+        "s109",
+        "s110"
+      ]
+    },
+    {
+      "id": "r0005",
+      "action": "forbid",
+      "items": [
+        "alcoholic_beverages",
+        "wine_bottle"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "abv",
+          "op": ">",
+          "value": 70,
+          "unit": "percent",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s007",
+        "s009"
+      ]
+    },
+    {
+      "id": "r0006",
+      "action": "forbid",
+      "items": [
+        "alcoholic_beverages",
+        "wine_bottle"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "abv",
+          "op": ">",
+          "value": 24,
+          "unit": "percent",
+          "scope": "item"
+        },
+        {
+          "attr": "abv",
+          "op": "<=",
+          "value": 70,
+          "unit": "percent",
+          "scope": "item"
+        },
+        {
+          "attr": "net_volume",
+          "op": ">",
+          "value": 5,
+          "unit": "liters",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s007"
+      ]
+    },
+    {
+      "id": "r0007",
+      "action": "forbid",
+      "items": [
+        "alcoholic_beverages",
+        "wine_bottle"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "abv",
+          "op": ">",
+          "value": 24,
+          "unit": "percent",
+          "scope": "item"
+        },
+        {
+          "attr": "abv",
+          "op": "<=",
+          "value": 70,
+          "unit": "percent",
+          "scope": "item"
+        },
+        {
+          "attr": "retail_packaging",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s007"
+      ]
+    },
+    {
+      "id": "r0008",
+      "action": "forbid",
+      "items": [
+        "bug_repellent",
+        "cologne",
+        "deodorant_aerosol",
+        "deodorant_liquid",
+        "dry_shampoo_aerosol",
+        "hair_spray",
+        "hair_texturizer_aerosol",
+        "hand_sanitizers",
+        "makeup_remover",
+        "nail_polish",
+        "nail_polish_remover",
+        "perfume",
+        "shaving_cream_aerosol",
+        "sunscreen"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "net_volume",
+          "op": ">",
+          "value": 2,
+          "unit": "liters",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s041",
+        "s145"
+      ]
+    },
+    {
+      "id": "r0009",
+      "action": "forbid",
+      "items": [
+        "bug_repellent",
+        "cologne",
+        "deodorant_aerosol",
+        "deodorant_liquid",
+        "dry_shampoo_aerosol",
+        "hair_spray",
+        "hair_texturizer_aerosol",
+        "hand_sanitizers",
+        "makeup_remover",
+        "nail_polish",
+        "nail_polish_remover",
+        "perfume",
+        "shaving_cream_aerosol",
+        "sunscreen"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "net_weight",
+          "op": ">",
+          "value": 2,
+          "unit": "kg",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s041"
+      ]
+    },
+    {
+      "id": "r0010",
+      "action": "forbid",
+      "items": [
+        "bug_repellent",
+        "cologne",
+        "deodorant_aerosol",
+        "deodorant_liquid",
+        "dry_shampoo_aerosol",
+        "hair_spray",
+        "hair_texturizer_aerosol",
+        "hand_sanitizers",
+        "makeup_remover",
+        "nail_polish",
+        "nail_polish_remover",
+        "perfume",
+        "shaving_cream_aerosol",
+        "sunscreen"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "container_volume",
+          "op": ">",
+          "value": 500,
+          "unit": "ml",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [
+        "per-container 0.5 kg limit has no per-container weight attribute; 500 ml used"
+      ],
+      "evidence": [
+        "s041"
+      ]
+    },
+    {
+      "id": "r0011",
+      "action": "forbid",
+      "items": [
+        "bug_repellent",
+        "cologne",
+        "deodorant_aerosol",
+        "deodorant_liquid",
+        "dry_shampoo_aerosol",
+        "hair_spray",
+        "hair_texturizer_aerosol",
+        "hand_sanitizers",
+        "perfume",
+        "shaving_cream_aerosol",
+        "sunscreen"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "activation_protected",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s043",
+        "s058"
+      ]
+    },
+    {
+      "id": "r0012",
+      "action": "forbid",
+      "items": [
+        "bug_repellent"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "skin_applied",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s043"
+      ]
+    },
+    {
+      "id": "r0013",
+      "action": "forbid",
+      "items": [
+        "aerosol_insecticide"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "hazmat_labeled",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s001"
+      ]
+    },
+    {
+      "id": "r0014",
+      "action": "forbid",
+      "items": [
+        "battery_powered_wheel_chairs_and_mobility_devices"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "battery_chemistry",
+          "op": "=",
+          "value": "lithium_metal",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s020"
+      ]
+    },
+    {
+      "id": "r0015",
+      "action": "forbid",
+      "items": [
+        "battery_powered_wheel_chairs_and_mobility_devices"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "battery_chemistry",
+          "op": "=",
+          "value": "lithium_ion",
+          "scope": "item"
+        },
+        {
+          "attr": "battery_installed",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s020"
+      ]
+    },
+    {
+      "id": "r0016",
+      "action": "forbid",
+      "items": [
+        "battery_powered_wheel_chairs_and_mobility_devices"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "battery_chemistry",
+          "op": "=",
+          "value": "spillable",
+          "scope": "item"
+        },
+        {
+          "attr": "protective_packaging",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [
+        "spillable battery must also be securely attached, terminals protected and kept upright"
+      ],
+      "evidence": [
+        "s020"
+      ]
+    },
+    {
+      "id": "r0017",
+      "action": "forbid",
+      "items": [
+        "blender",
+        "safety_razor_with_blades_allowed_without_blade"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "blade_removed",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s027",
+        "s177"
+      ]
+    },
+    {
+      "id": "r0018",
+      "action": "forbid",
+      "items": [
+        "hiking_poles",
+        "knives",
+        "swiss_army_knife",
+        "utensils",
+        "walking_sticks"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "blunt",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s119",
+        "s128",
+        "s197",
+        "s207",
+        "s210"
+      ]
+    },
+    {
+      "id": "r0019",
+      "action": "forbid",
+      "items": [
+        "lock_picks",
+        "tools",
+        "wrenches_pliers"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "length",
+          "op": ">",
+          "value": 7,
+          "unit": "inches",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s142",
+        "s202",
+        "s214"
+      ]
+    },
+    {
+      "id": "r0020",
+      "action": "forbid",
+      "items": [
+        "multi_tools",
+        "scissors"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "length",
+          "op": ">=",
+          "value": 4,
+          "unit": "inches",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s155",
+        "s180"
+      ]
+    },
+    {
+      "id": "r0021",
+      "action": "forbid",
+      "items": [
+        "multi_tools"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "has_knife_blade",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s155"
+      ]
+    },
+    {
+      "id": "r0022",
+      "action": "forbid",
+      "items": [
+        "camp_stoves",
+        "car_parts"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "contains_fuel",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s046",
+        "s049"
+      ]
+    },
+    {
+      "id": "r0023",
+      "action": "forbid",
+      "items": [
+        "car_parts"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "is_engine_part",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        },
+        {
+          "attr": "original_box",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s049"
+      ]
+    },
+    {
+      "id": "r0024",
+      "action": "forbid",
+      "items": [
+        "engine_powered_equipment_completely_purged_of_fuel",
+        "engines_and_engine_powered_equipment_completely_purged_of_fuel"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "contains_fuel",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s083",
+        "s085",
+        "s086",
+        "s088"
+      ]
+    },
+    {
+      "id": "r0025",
+      "action": "forbid",
+      "items": [
+        "co2_cartridge"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "is_empty",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s052"
+      ]
+    },
+    {
+      "id": "r0026",
+      "action": "forbid",
+      "items": [
+        "small_compressed_gas_cartridges"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "is_empty",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        },
+        {
+          "attr": "medically_necessary",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s052",
+        "s188"
+      ]
+    },
+    {
+      "id": "r0027",
+      "action": "forbid",
+      "items": [
+        "small_compressed_gas_cartridges"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "valve_intact",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        },
+        {
+          "attr": "medically_necessary",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s188"
+      ]
+    },
+    {
+      "id": "r0028",
+      "action": "forbid",
+      "items": [
+        "co2_cartridge_for_life_vest"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "quantity",
+          "op": ">",
+          "value": 2,
+          "unit": "count",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s053"
+      ]
+    },
+    {
+      "id": "r0029",
+      "action": "forbid",
+      "items": [
+        "co2_cartridge_for_life_vest"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "with_life_vest",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s053"
+      ]
+    },
+    {
+      "id": "r0030",
+      "action": "forbid",
+      "items": [
+        "compressed_air_guns"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "cylinder_attached",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s059"
+      ]
+    },
+    {
+      "id": "r0031",
+      "action": "forbid",
+      "items": [
+        "lighters_disposable_and_zippo"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "contains_fuel",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        },
+        {
+          "attr": "protective_packaging",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s133"
+      ]
+    },
+    {
+      "id": "r0032",
+      "action": "forbid",
+      "items": [
+        "lighters_disposable_and_zippo"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "contains_fuel",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        },
+        {
+          "attr": "quantity",
+          "op": ">",
+          "value": 2,
+          "unit": "count",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s133"
+      ]
+    },
+    {
+      "id": "r0033",
+      "action": "forbid",
+      "items": [
+        "matches_safety_matches"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "quantity",
+          "op": ">",
+          "value": 1,
+          "unit": "count",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s146"
+      ]
+    },
+    {
+      "id": "r0034",
+      "action": "forbid",
+      "items": [
+        "electronic_cigarettes_and_vaping_devices"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "activation_protected",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s080"
+      ]
+    },
+    {
+      "id": "r0035",
+      "action": "forbid",
+      "items": [
+        "electronic_cigarettes_and_vaping_devices"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "watt_hours",
+          "op": ">",
+          "value": 100,
+          "unit": "Wh",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s080",
+        "s081"
+      ]
+    },
+    {
+      "id": "r0036",
+      "action": "forbid",
+      "items": [
+        "electronic_cigarettes_and_vaping_devices"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "lithium_content",
+          "op": ">",
+          "value": 2,
+          "unit": "grams",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s080",
+        "s081"
+      ]
+    },
+    {
+      "id": "r0037",
+      "action": "forbid",
+      "items": [
+        "lighters_arc_lighters_electronic_lighters_e_lighters"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "activation_protected",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s132"
+      ]
+    },
+    {
+      "id": "r0038",
+      "action": "forbid",
+      "items": [
+        "lighters_arc_lighters_electronic_lighters_e_lighters"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "watt_hours",
+          "op": ">",
+          "value": 100,
+          "unit": "Wh",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s081",
+        "s132"
+      ]
+    },
+    {
+      "id": "r0039",
+      "action": "forbid",
+      "items": [
+        "lighters_arc_lighters_electronic_lighters_e_lighters"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "lithium_content",
+          "op": ">",
+          "value": 2,
+          "unit": "grams",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s081",
+        "s132"
+      ]
+    },
+    {
+      "id": "r0040",
+      "action": "forbid",
+      "items": [
+        "butane_curling_irons_cordless",
+        "curling_iron_cordless",
+        "hair_straightener_flat_iron_cordless"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "activation_protected",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s044",
+        "s045",
+        "s066",
+        "s115"
+      ]
+    },
+    {
+      "id": "r0041",
+      "action": "forbid",
+      "items": [
+        "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_gases_or_water_reactive_material"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "quantity",
+          "op": ">",
+          "value": 2,
+          "unit": "count",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s105"
+      ]
+    },
+    {
+      "id": "r0042",
+      "action": "forbid",
+      "items": [
+        "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_gases_or_water_reactive_material"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "fuel_cell_marked",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s105"
+      ]
+    },
+    {
+      "id": "r0043",
+      "action": "forbid",
+      "items": [
+        "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_liquid_corrosive_material"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "quantity",
+          "op": ">",
+          "value": 2,
+          "unit": "count",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s106"
+      ]
+    },
+    {
+      "id": "r0044",
+      "action": "forbid",
+      "items": [
+        "liquid_nitrogen_in_a_dry_shipper"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "in_dry_shipper",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s135"
+      ]
+    },
+    {
+      "id": "r0045",
+      "action": "forbid",
+      "items": [
+        "lithium_batteries_with_100_watt_hours_or_less_in_a_device"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "battery_installed",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s136"
+      ]
+    },
+    {
+      "id": "r0046",
+      "action": "forbid",
+      "items": [
+        "lithium_batteries_with_more_than_100_watt_hours"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "battery_chemistry",
+          "op": "=",
+          "value": "lithium_ion",
+          "scope": "item"
+        },
+        {
+          "attr": "airline_approval",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s136",
+        "s138"
+      ]
+    },
+    {
+      "id": "r0047",
+      "action": "forbid",
+      "items": [
+        "lithium_batteries_with_more_than_100_watt_hours"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "battery_chemistry",
+          "op": "=",
+          "value": "lithium_ion",
+          "scope": "item"
+        },
+        {
+          "attr": "watt_hours",
+          "op": ">",
+          "value": 160,
+          "unit": "Wh",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s138"
+      ]
+    },
+    {
+      "id": "r0048",
+      "action": "forbid",
+      "items": [
+        "lithium_batteries_with_more_than_100_watt_hours"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "battery_chemistry",
+          "op": "=",
+          "value": "lithium_ion",
+          "scope": "item"
+        },
+        {
+          "attr": "quantity",
+          "op": ">",
+          "value": 2,
+          "unit": "count",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s138"
+      ]
+    },
+    {
+      "id": "r0049",
+      "action": "forbid",
+      "items": [
+        "lithium_batteries_with_more_than_100_watt_hours"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "battery_chemistry",
+          "op": "=",
+          "value": "lithium_metal",
+          "scope": "item"
+        },
+        {
+          "attr": "airline_approval",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s136",
+        "s138"
+      ]
+    },
+    {
+      "id": "r0050",
+      "action": "forbid",
+      "items": [
+        "lithium_batteries_with_more_than_100_watt_hours"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "battery_chemistry",
+          "op": "=",
+          "value": "lithium_metal",
+          "scope": "item"
+        },
+        {
+          "attr": "lithium_content",
+          "op": ">",
+          "value": 8,
+          "unit": "grams",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s138"
+      ]
+    },
+    {
+      "id": "r0051",
+      "action": "forbid",
+      "items": [
+        "lithium_batteries_with_more_than_100_watt_hours"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "battery_chemistry",
+          "op": "=",
+          "value": "lithium_metal",
+          "scope": "item"
+        },
+        {
+          "attr": "quantity",
+          "op": ">",
+          "value": 2,
+          "unit": "count",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s138"
+      ]
+    },
+    {
+      "id": "r0052",
+      "action": "forbid",
+      "items": [
+        "non_spillable_wet_batteries"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "voltage",
+          "op": ">",
+          "value": 12,
+          "unit": "volts",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s157"
+      ]
+    },
+    {
+      "id": "r0053",
+      "action": "forbid",
+      "items": [
+        "non_spillable_wet_batteries"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "watt_hours",
+          "op": ">",
+          "value": 100,
+          "unit": "Wh",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s157"
+      ]
+    },
+    {
+      "id": "r0054",
+      "action": "forbid",
+      "items": [
+        "non_spillable_wet_batteries"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "battery_installed",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        },
+        {
+          "attr": "quantity",
+          "op": ">",
+          "value": 2,
+          "unit": "count",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s157"
+      ]
+    },
+    {
+      "id": "r0055",
+      "action": "forbid",
+      "items": [
+        "non_spillable_wet_batteries"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "activation_protected",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s157"
+      ]
+    },
+    {
+      "id": "r0056",
+      "action": "forbid",
+      "items": [
+        "power_tools"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "battery_installed",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        },
+        {
+          "attr": "activation_protected",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s170"
+      ]
+    },
+    {
+      "id": "r0057",
+      "action": "forbid",
+      "items": [
+        "firearms_firearm_silencers_suppressors",
+        "rifles",
+        "starter_pistols"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "unloaded",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s095",
+        "s176",
+        "s194"
+      ]
+    },
+    {
+      "id": "r0058",
+      "action": "forbid",
+      "items": [
+        "firearms_firearm_silencers_suppressors",
+        "rifles",
+        "starter_pistols"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "locked_hard_case",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s095",
+        "s176",
+        "s194"
+      ]
+    },
+    {
+      "id": "r0059",
+      "action": "forbid",
+      "items": [
+        "firearms_firearm_silencers_suppressors",
+        "rifles",
+        "starter_pistols"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "declared_to_airline",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s095",
+        "s176",
+        "s194"
+      ]
+    },
+    {
+      "id": "r0060",
+      "action": "forbid",
+      "items": [
+        "ammunition"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "protective_packaging",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s010"
+      ]
+    },
+    {
+      "id": "r0061",
+      "action": "forbid",
+      "items": [
+        "stun_guns_shocking_devices"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "activation_protected",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s196"
+      ]
+    },
+    {
+      "id": "r0062",
+      "action": "forbid",
+      "items": [
+        "shell_casings"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "projectile_intact",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s185"
+      ]
+    },
+    {
+      "id": "r0063",
+      "action": "forbid",
+      "items": [
+        "shell_casings"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "primer_intact",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s185"
+      ]
+    },
+    {
+      "id": "r0064",
+      "action": "forbid",
+      "items": [
+        "pepper_spray",
+        "self_defense_sprays"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "container_volume",
+          "op": ">",
+          "value": 118,
+          "unit": "ml",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s160"
+      ]
+    },
+    {
+      "id": "r0065",
+      "action": "forbid",
+      "items": [
+        "pepper_spray",
+        "self_defense_sprays"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "activation_protected",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s160"
+      ]
+    },
+    {
+      "id": "r0066",
+      "action": "forbid",
+      "items": [
+        "pepper_spray",
+        "self_defense_sprays"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "tear_gas_pct",
+          "op": ">",
+          "value": 2,
+          "unit": "percent",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s160",
+        "s198"
+      ]
+    },
+    {
+      "id": "r0067",
+      "action": "forbid",
+      "items": [
+        "pepper_spray",
+        "self_defense_sprays"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "quantity",
+          "op": ">",
+          "value": 1,
+          "unit": "count",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s160"
+      ]
+    },
+    {
+      "id": "r0068",
+      "action": "forbid",
+      "items": [
+        "insulin_pumps_and_glucose_monitors",
+        "unused_syringes"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "with_medication",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s029",
+        "s205"
+      ]
+    },
+    {
+      "id": "r0069",
+      "action": "forbid",
+      "items": [
+        "used_syringes"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "sharps_container",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s206"
+      ]
+    },
+    {
+      "id": "r0070",
+      "action": "forbid",
+      "items": [
+        "biological_specimens_non_infectious_in_preservative_solutions"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "container_volume",
+          "op": ">",
+          "value": 30,
+          "unit": "ml",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s025"
+      ]
+    },
+    {
+      "id": "r0071",
+      "action": "forbid",
+      "items": [
+        "biological_specimens_non_infectious_in_preservative_solutions"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "net_volume",
+          "op": ">",
+          "value": 1,
+          "unit": "liters",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [
+        "limit is per outer package"
+      ],
+      "evidence": [
+        "s025"
+      ]
+    },
+    {
+      "id": "r0072",
+      "action": "forbid",
+      "items": [
+        "permeation_devices_for_calibrating_air_quality"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "net_volume",
+          "op": ">",
+          "value": 2,
+          "unit": "ml",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s161"
+      ]
+    },
+    {
+      "id": "r0073",
+      "action": "forbid",
+      "items": [
+        "permeation_devices_for_calibrating_air_quality"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "net_weight",
+          "op": ">",
+          "value": 30,
+          "unit": "kg",
+          "scope": "item"
+        }
+      ],
+      "unmapped": [
+        "limit is device plus packaging weight"
+      ],
+      "evidence": [
+        "s161"
+      ]
+    },
+    {
+      "id": "r0074",
+      "action": "forbid",
+      "items": [
+        "medical_clinical_thermometer_mercury"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "protective_packaging",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s149"
+      ]
+    },
+    {
+      "id": "r0075",
+      "action": "forbid",
+      "items": [
+        "medical_clinical_thermometer_mercury"
+      ],
+      "context": "checked",
+      "conditions": [
+        {
+          "attr": "quantity",
+          "op": ">",
+          "value": 1,
+          "unit": "count",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s149"
+      ]
+    },
+    {
+      "id": "r0076",
+      "action": "forbid",
+      "items": [
+        "weather_barometer_or_thermometer_mercury"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "gov_weather_agency_rep",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s212"
+      ]
+    },
+    {
+      "id": "r0077",
+      "action": "forbid",
+      "items": [
+        "weather_barometer_or_thermometer_mercury"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "protective_packaging",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s212"
+      ]
+    },
+    {
+      "id": "r0078",
+      "action": "forbid",
+      "items": [
+        "fresh_fruits_and_vegetables"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "departs_hi_pr_vi",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s101"
+      ]
+    },
+    {
+      "id": "r0079",
+      "action": "forbid",
+      "items": [
+        "fresh_meat_and_seafood",
+        "frozen_food"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "coolant_frozen_solid",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s103"
+      ]
+    },
+    {
+      "id": "r0080",
+      "action": "forbid",
+      "items": [
+        "dry_ice",
+        "fresh_meat_and_seafood",
+        "frozen_food"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "dry_ice_weight",
+          "op": ">",
+          "value": 5.5,
+          "unit": "lb",
+          "scope": "passenger",
+          "agg": "sum"
+        }
+      ],
+      "unmapped": [
+        "TSA text says 5 lb on meat/frozen entries and 5.5 lb on dry ice entry; FAA limit is 2.5 kg = 5.5 lb"
+      ],
+      "evidence": [
+        "s078",
+        "s102"
+      ]
+    },
+    {
+      "id": "r0081",
+      "action": "forbid",
+      "items": [
+        "dry_ice"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "airline_approval",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s078"
+      ]
+    },
+    {
+      "id": "r0082",
+      "action": "forbid",
+      "items": [
+        "dry_ice"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "protective_packaging",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [
+        "package must be vented and marked"
+      ],
+      "evidence": [
+        "s078",
+        "s102"
+      ]
+    },
+    {
+      "id": "r0083",
+      "action": "forbid",
+      "items": [
+        "live_coral",
+        "live_fish"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "protective_packaging",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s139",
+        "s140"
+      ]
+    },
+    {
+      "id": "r0084",
+      "action": "forbid",
+      "items": [
+        "live_lobster"
+      ],
+      "context": "both",
+      "conditions": [
+        {
+          "attr": "protective_packaging",
+          "op": "=",
+          "value": false,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s141"
+      ]
+    },
+    {
+      "id": "r0085",
+      "action": "forbid",
+      "items": [
+        "pots_and_pans"
+      ],
+      "context": "carry_on",
+      "conditions": [
+        {
+          "attr": "cast_iron",
+          "op": "=",
+          "value": true,
+          "scope": "item"
+        }
+      ],
+      "unmapped": [],
+      "evidence": [
+        "s169"
+      ]
+    }
+  ]
+}

@@ -1,121 +1,204 @@
 {
-  "condition_fields": {
-    "scope": {
-      "type": "enum",
-      "values": [
-        "item",
-        "bag",
-        "passenger"
-      ],
-      "default": "item",
-      "description": "What a threshold is evaluated over; 'item' = one item's own attribute"
-    },
-    "agg": {
-      "type": "enum",
-      "values": [
-        "sum",
-        "count",
-        "max"
-      ],
-      "description": "Aggregate over matching items; only when scope is not 'item'"
-    }
-  },
   "attributes": {
     "container_volume": {
+      "group": "Amounts and sizes",
       "type": "number",
       "unit": [
         "ml",
         "oz"
       ],
-      "description": "Size of a single container (3.4 oz/100 ml, 12 oz powders, 4 fl oz spray)",
+      "description": "Volume of ONE container (use scope item). Example: 3.4 oz / 100 ml per-container limit.",
       "applies_to": [
-        "liquids",
-        "gels",
-        "aerosols",
-        "powders",
-        "hand_sanitizers",
-        "gel_filled_toys",
-        "snow_globes",
-        "pet_food_wet",
-        "glow_sticks",
-        "pepper_spray",
-        "contact_lens_solution",
         "alcoholic_beverages",
-        "wine_bottle"
+        "baby_food",
+        "baby_formula",
+        "biological_specimens_non_infectious_in_preservative_solutions",
+        "bottled_water",
+        "breast_milk",
+        "bug_repellent",
+        "cheese_creamy",
+        "chocolate_liquid",
+        "coffee_liquid",
+        "cologne",
+        "concealer",
+        "conditioner",
+        "contact_lens_solution",
+        "cream",
+        "creamy_dips_and_spreads",
+        "deodorant_aerosol",
+        "deodorant_liquid",
+        "detergent_liquid",
+        "dry_shampoo_aerosol",
+        "e_liquids",
+        "eye_drops",
+        "eye_liners_liquid",
+        "formaldehyde_solution_less_than_10_percent",
+        "foundation",
+        "freezer_packs",
+        "gel_filled_toys",
+        "gel_ice_packs",
+        "glow_sticks",
+        "gravy",
+        "hair_gel",
+        "hair_spray",
+        "hair_texturizer_aerosol",
+        "hand_sanitizers",
+        "honey",
+        "hummus",
+        "ice",
+        "ice_cream",
+        "insulin",
+        "jam_and_jelly",
+        "juice_for_babies",
+        "juices",
+        "liquid_medications",
+        "liquid_vitamins",
+        "lotion",
+        "makeup_remover",
+        "maple_syrup",
+        "mascara",
+        "medications_liquid",
+        "nail_polish",
+        "nail_polish_remover",
+        "oils_and_vinegars",
+        "peanut_butter",
+        "pepper_spray",
+        "perfume",
+        "pet_food_wet",
+        "prescription_wet_pet_food",
+        "salad_dressing",
+        "salsa_and_sauces",
+        "self_defense_sprays",
+        "shampoo",
+        "shaving_cream_aerosol",
+        "snow_globes",
+        "soap_liquid",
+        "soda",
+        "soups",
+        "sunscreen",
+        "tattoo_inks",
+        "toothpaste",
+        "water_for_babies",
+        "wine_bottle",
+        "yogurt"
       ]
     },
     "net_volume": {
+      "group": "Amounts and sizes",
       "type": "number",
       "unit": [
         "ml",
         "liters"
       ],
-      "description": "Total volume per passenger or package (5 L alcohol, 2 L restricted toiletries, 1 L specimens)",
       "applies_to": [
         "alcoholic_beverages",
+        "biological_specimens_non_infectious_in_preservative_solutions",
         "bug_repellent",
         "cologne",
         "deodorant_aerosol",
+        "deodorant_liquid",
+        "dry_shampoo_aerosol",
+        "hair_spray",
+        "hair_texturizer_aerosol",
+        "hand_sanitizers",
+        "makeup_remover",
         "nail_polish",
-        "biological_specimens",
-        "permeation_devices"
-      ]
+        "nail_polish_remover",
+        "perfume",
+        "permeation_devices_for_calibrating_air_quality",
+        "shaving_cream_aerosol",
+        "sunscreen",
+        "wine_bottle"
+      ],
+      "description": "TOTAL volume. Scope passenger = summed over several containers (e.g. 5 L alcohol, 2 L toiletries); scope item = one package or device (e.g. 1 L specimen package, 2 ml permeation device)."
     },
     "net_weight": {
+      "group": "Amounts and sizes",
       "type": "number",
       "unit": [
         "kg",
         "lb"
       ],
-      "description": "Total weight (2 kg aerosols, 5.5 lb dry ice, 5 lb meat, 30 kg permeation devices)",
       "applies_to": [
-        "dry_ice",
-        "fresh_meat_and_seafood",
-        "aerosols",
-        "permeation_devices"
-      ]
+        "bug_repellent",
+        "cologne",
+        "deodorant_aerosol",
+        "deodorant_liquid",
+        "dry_shampoo_aerosol",
+        "hair_spray",
+        "hair_texturizer_aerosol",
+        "hand_sanitizers",
+        "makeup_remover",
+        "nail_polish",
+        "nail_polish_remover",
+        "perfume",
+        "permeation_devices_for_calibrating_air_quality",
+        "shaving_cream_aerosol",
+        "sunscreen"
+      ],
+      "description": "TOTAL weight added up over several items (use scope passenger). Examples: 2 kg aerosols, 5.5 lb dry ice."
     },
     "quantity": {
+      "group": "Amounts and sizes",
       "type": "integer",
       "unit": [
         "count"
       ],
-      "description": "Number of units per person (2 spare batteries, 2 CO2 cartridges, 2 lighters, 1 mercury thermometer)",
       "applies_to": [
-        "batteries",
         "co2_cartridge_for_life_vest",
-        "fuel_cells",
-        "lighters",
-        "matches",
-        "mercury_thermometer"
-      ]
+        "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_gases_or_water_reactive_material",
+        "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_liquid_corrosive_material",
+        "lighters_disposable_and_zippo",
+        "lithium_batteries_with_more_than_100_watt_hours",
+        "matches_safety_matches",
+        "medical_clinical_thermometer_mercury",
+        "non_spillable_wet_batteries",
+        "pepper_spray",
+        "self_defense_sprays"
+      ],
+      "description": "Number of units the passenger carries (scope passenger). For lithium batteries and fuel cells = SPARE units; for pepper spray = containers; for life-vest cartridges = spare cartridges."
     },
     "length": {
+      "group": "Amounts and sizes",
       "type": "number",
       "unit": [
         "inches"
       ],
-      "description": "Tool length, or scissors measured from the pivot (7 in, 4 in)",
       "applies_to": [
-        "tools",
+        "lock_picks",
+        "multi_tools",
         "scissors",
-        "screwdrivers",
-        "wrenches_pliers",
-        "multi_tools"
-      ]
+        "tools",
+        "wrenches_pliers"
+      ],
+      "description": "Length of a tool in inches. For scissors, measured from the pivot point."
     },
     "abv": {
+      "group": "Amounts and sizes",
       "type": "number",
       "unit": [
         "percent"
       ],
-      "description": "Alcohol by volume (24%, 70%)",
+      "description": "Alcohol by volume, in percent.",
       "applies_to": [
         "alcoholic_beverages",
         "wine_bottle"
       ]
     },
+    "tear_gas_pct": {
+      "group": "Amounts and sizes",
+      "type": "number",
+      "unit": [
+        "percent"
+      ],
+      "applies_to": [
+        "pepper_spray",
+        "self_defense_sprays"
+      ],
+      "description": "CS/CN tear gas content, in percent."
+    },
     "physical_state": {
+      "group": "State and contents of the item",
       "type": "enum",
       "values": [
         "liquid",
@@ -125,590 +208,622 @@
         "solid",
         "frozen_solid"
       ],
-      "unit": null,
-      "description": "Form of the item at screening. Partially frozen or slushy = liquid or gel; dry or moist pet food = solid",
       "applies_to": [
-        "food",
-        "pet_food",
+        "freezer_packs",
         "gel_ice_packs",
-        "ice",
-        "baby_formula",
-        "breast_milk"
-      ]
-    },
-    "tear_gas_pct": {
-      "type": "number",
-      "unit": [
-        "percent"
+        "ice"
       ],
-      "description": "CS/CN content (>2% prohibited)",
-      "applies_to": [
-        "pepper_spray",
-        "self_defense_sprays",
-        "tear_gas"
-      ]
+      "description": "Form of the item at screening. Slushy or partly frozen = liquid or gel."
     },
-    "contains_mercury": {
+    "contains_fuel": {
+      "group": "State and contents of the item",
       "type": "boolean",
-      "unit": null,
-      "description": "Device contains mercury",
+      "description": "true = has fuel or fuel residue; false = none.",
       "applies_to": [
-        "thermometers",
-        "barometers"
+        "camp_stoves",
+        "car_parts",
+        "engine_powered_equipment_completely_purged_of_fuel",
+        "engines_and_engine_powered_equipment_completely_purged_of_fuel",
+        "lighters_disposable_and_zippo"
       ]
     },
-      "battery_chemistry": {
-      "type": "enum",
-      "values": ["lithium_ion", "lithium_metal", "spillable", "non_spillable_wet", "dry"],
-      "unit": null,
-      "description": "Battery type",
+    "is_empty": {
+      "group": "State and contents of the item",
+      "type": "boolean",
+      "description": "true = container or cartridge is empty; false = not empty.",
       "applies_to": [
-        "batteries",
-        "power_banks",
-        "wheelchairs",
-        "electronic_cigarettes",
-        "power_tools",
-        "drones",
-        "airbrush_make_up_machine",
-        "blood_sugar_test_kit",
-        "electronic_toothbrush",
-        "external_medical_devices",
-        "insulin_pumps_and_glucose_monitors",
-        "nebulizers_cpaps_bipaps_and_apaps",
-        "tattoo_guns",
-        "tens_unit"
+        "co2_cartridge",
+        "small_compressed_gas_cartridges"
       ]
+    },
+    "battery_chemistry": {
+      "group": "Batteries",
+      "type": "enum",
+      "values": [
+        "lithium_ion",
+        "lithium_metal",
+        "spillable",
+        "non_spillable_wet",
+        "dry"
+      ],
+      "applies_to": [
+        "battery_powered_wheel_chairs_and_mobility_devices",
+        "lithium_batteries_with_more_than_100_watt_hours"
+      ],
+      "description": "Chemistry of the battery in, or being, the item."
     },
     "battery_installed": {
+      "group": "Batteries",
       "type": "boolean",
-      "unit": null,
-      "description": "Installed in a device (true) or spare (false)",
+      "description": "true = battery is installed in a device; false = spare or loose battery.",
       "applies_to": [
-        "batteries",
-        "power_banks",
-        "wheelchairs",
-        "electronic_cigarettes",
-        "power_tools",
-        "drones"
+        "battery_powered_wheel_chairs_and_mobility_devices",
+        "lithium_batteries_with_100_watt_hours_or_less_in_a_device",
+        "non_spillable_wet_batteries",
+        "power_tools"
       ]
     },
     "watt_hours": {
+      "group": "Batteries",
       "type": "number",
       "unit": [
         "Wh"
       ],
-      "description": "Battery energy rating (100 Wh, 160 Wh)",
       "applies_to": [
-        "lithium_batteries",
-        "non_spillable_wet_batteries",
-        "electronic_cigarettes"
-      ]
+        "electronic_cigarettes_and_vaping_devices",
+        "lighters_arc_lighters_electronic_lighters_e_lighters",
+        "lithium_batteries_with_more_than_100_watt_hours",
+        "non_spillable_wet_batteries"
+      ],
+      "description": "Battery energy rating, in Wh."
     },
     "lithium_content": {
+      "group": "Batteries",
       "type": "number",
       "unit": [
         "grams"
       ],
-      "description": "Lithium metal content (2 g, 8 g)",
+      "description": "Lithium metal content, in grams.",
       "applies_to": [
-        "lithium_batteries",
-        "electronic_cigarettes",
-        "lighters"
+        "electronic_cigarettes_and_vaping_devices",
+        "lighters_arc_lighters_electronic_lighters_e_lighters",
+        "lithium_batteries_with_more_than_100_watt_hours"
       ]
     },
     "voltage": {
+      "group": "Batteries",
       "type": "number",
       "unit": [
         "volts"
       ],
-      "description": "Battery voltage (<=12 V)",
+      "description": "Battery voltage, in volts.",
       "applies_to": [
         "non_spillable_wet_batteries"
       ]
     },
-    "cordless": {
-      "type": "boolean",
-      "unit": null,
-      "description": "Cordless (true) or corded (false)",
-      "applies_to": [
-        "curling_iron",
-        "hair_straightener"
-      ]
-    },
-    "contains_fuel": {
-      "type": "boolean",
-      "unit": null,
-      "description": "Has fuel or fuel residue",
-      "applies_to": [
-        "camp_stoves",
-        "engines",
-        "engine_powered_equipment",
-        "car_parts",
-        "lighters"
-      ]
-    },
-    "is_empty": {
-      "type": "boolean",
-      "unit": null,
-      "description": "Container or cartridge is empty",
-      "applies_to": [
-        "co2_cartridge",
-        "small_compressed_gas_cartridges",
-        "drink_containers"
-      ]
-    },
-    "valve_intact": {
-      "type": "boolean",
-      "unit": null,
-      "description": "Regulator valve present and untampered",
-      "applies_to": [
-        "small_compressed_gas_cartridges"
-      ]
-    },
     "unloaded": {
+      "group": "Firearms and ammunition",
       "type": "boolean",
-      "unit": null,
-      "description": "Firearm is unloaded",
+      "description": "true = firearm is unloaded; false = loaded.",
       "applies_to": [
-        "firearms",
+        "firearms_firearm_silencers_suppressors",
         "rifles",
         "starter_pistols"
       ]
     },
     "locked_hard_case": {
+      "group": "Firearms and ammunition",
       "type": "boolean",
-      "unit": null,
-      "description": "In a locked, hard-sided container",
+      "description": "true = in a locked, hard-sided case; false = not.",
       "applies_to": [
-        "firearms",
+        "firearms_firearm_silencers_suppressors",
         "rifles",
         "starter_pistols"
       ]
     },
-    "blunt": {
+    "valve_intact": {
+      "group": "Firearms and ammunition",
       "type": "boolean",
-      "unit": null,
-      "description": "Blunt, rounded, or plastic tip or edge",
+      "description": "true = regulator valve is present and untampered; false = missing or tampered.",
       "applies_to": [
-        "knives",
-        "hiking_poles",
-        "walking_sticks"
-      ]
-    },
-    "sheathed": {
-      "type": "boolean",
-      "unit": null,
-      "description": "Sheathed or securely wrapped",
-      "applies_to": [
-        "sharp_objects",
-        "fishing_pole",
-        "kirpans",
-        "fishing_lures"
-      ]
-    },
-    "blade_removed": {
-      "type": "boolean",
-      "unit": null,
-      "description": "Blade has been removed",
-      "applies_to": [
-        "blender",
-        "safety_razor"
+        "small_compressed_gas_cartridges"
       ]
     },
     "projectile_intact": {
+      "group": "Firearms and ammunition",
       "type": "boolean",
-      "unit": null,
-      "description": "Projectile still attached",
+      "description": "true = projectile still attached to the casing; false = removed.",
       "applies_to": [
         "shell_casings"
       ]
     },
     "primer_intact": {
+      "group": "Firearms and ammunition",
       "type": "boolean",
-      "unit": null,
-      "description": "Primer not removed or discharged",
+      "description": "true = primer not removed or discharged; false = removed or discharged.",
       "applies_to": [
         "shell_casings"
       ]
     },
-    "retail_packaging": {
+    "blunt": {
+      "group": "Blades and tools",
       "type": "boolean",
-      "unit": null,
-      "description": "Unopened retail packaging",
+      "description": "true = blunt, rounded or plastic tip/edge; false = sharp.",
+      "applies_to": [
+        "hiking_poles",
+        "knives",
+        "swiss_army_knife",
+        "utensils",
+        "walking_sticks"
+      ]
+    },
+    "blade_removed": {
+      "group": "Blades and tools",
+      "type": "boolean",
+      "description": "true = blade has been removed; false = blade still present.",
+      "applies_to": [
+        "blender",
+        "safety_razor_with_blades_allowed_without_blade"
+      ]
+    },
+    "retail_packaging": {
+      "group": "Packaging",
+      "type": "boolean",
+      "description": "true = in unopened retail packaging; false = not.",
       "applies_to": [
         "alcoholic_beverages",
         "wine_bottle"
       ]
     },
     "original_box": {
+      "group": "Packaging",
       "type": "boolean",
-      "unit": null,
-      "description": "In original box",
+      "description": "true = in its original box; false = not.",
       "applies_to": [
         "car_parts"
       ]
     },
     "protective_packaging": {
+      "group": "Packaging",
       "type": "boolean",
-      "unit": null,
-      "description": "Protective case, pouch, or sealed leak-proof or clear container",
+      "description": "true = in the required protective packaging (case, pouch, sealed leak-proof or clear container, ammunition box, vented and marked dry-ice package); false = not.",
       "applies_to": [
-        "thermometers",
-        "wheelchair_batteries",
-        "live_lobster",
+        "ammunition",
+        "battery_powered_wheel_chairs_and_mobility_devices",
+        "dry_ice",
+        "lighters_disposable_and_zippo",
+        "live_coral",
         "live_fish",
-        "ammunition"
+        "live_lobster",
+        "medical_clinical_thermometer_mercury",
+        "weather_barometer_or_thermometer_mercury"
       ]
     },
     "activation_protected": {
+      "group": "Packaging",
       "type": "boolean",
-      "unit": null,
-      "description": "Cap, cover, or lock prevents accidental activation",
+      "description": "true = a cap, cover, safety latch or lock prevents accidental activation/discharge; false = not.",
       "applies_to": [
-        "aerosols",
-        "curling_irons",
-        "electronic_cigarettes",
-        "stun_guns",
-        "batteries"
+        "bug_repellent",
+        "butane_curling_irons_cordless",
+        "cologne",
+        "curling_iron_cordless",
+        "deodorant_aerosol",
+        "deodorant_liquid",
+        "dry_shampoo_aerosol",
+        "electronic_cigarettes_and_vaping_devices",
+        "hair_spray",
+        "hair_straightener_flat_iron_cordless",
+        "hair_texturizer_aerosol",
+        "hand_sanitizers",
+        "lighters_arc_lighters_electronic_lighters_e_lighters",
+        "non_spillable_wet_batteries",
+        "pepper_spray",
+        "perfume",
+        "power_tools",
+        "self_defense_sprays",
+        "shaving_cream_aerosol",
+        "stun_guns_shocking_devices",
+        "sunscreen"
       ]
     },
     "sharps_container": {
+      "group": "Packaging",
       "type": "boolean",
-      "unit": null,
-      "description": "In a sharps or hard-surface container",
+      "description": "true = in a sharps or hard-surface container; false = not.",
       "applies_to": [
         "used_syringes"
       ]
     },
-    "with_dry_ice": {
-      "type": "boolean",
-      "unit": null,
-      "description": "Packed with dry ice",
-      "applies_to": [
-        "fresh_meat_and_seafood"
-      ]
-    },
     "hazmat_labeled": {
+      "group": "Packaging",
       "type": "boolean",
-      "unit": null,
-      "description": "Labeled as hazardous material",
+      "description": "true = labeled as hazardous material; false = not.",
       "applies_to": [
         "aerosol_insecticide"
       ]
     },
     "skin_applied": {
+      "group": "Packaging",
       "type": "boolean",
-      "unit": null,
-      "description": "Applied to skin (vs. sprayed)",
+      "description": "true = applied to the skin; false = sprayed or otherwise used.",
       "applies_to": [
         "bug_repellent"
       ]
     },
     "medically_necessary": {
+      "group": "Passenger and medical status",
       "type": "boolean",
-      "unit": null,
-      "description": "Required for a medical need",
+      "description": "true = needed for a medical reason; false = not.",
       "applies_to": [
-        "liquids",
-        "gels",
-        "aerosols",
-        "pet_food_wet",
+        "baby_food",
+        "baby_formula",
+        "breast_milk",
+        "contact_lens_solution",
         "gel_ice_packs",
-        "baby_formula"
+        "insulin",
+        "juice_for_babies",
+        "liquid_medications",
+        "medications_liquid",
+        "prescription_wet_pet_food",
+        "small_compressed_gas_cartridges",
+        "water_for_babies"
       ]
     },
     "with_medication": {
+      "group": "Passenger and medical status",
       "type": "boolean",
-      "unit": null,
-      "description": "Accompanied by medication",
+      "description": "true = travels with medication; false = without.",
       "applies_to": [
-        "unused_syringes",
-        "insulin_pumps_and_glucose_monitors"
-      ]
-    },
-    "declared": {
-      "type": "boolean",
-      "unit": null,
-      "description": "Declared to the airline or TSA",
-      "applies_to": [
-        "firearms",
-        "medications_liquid",
-        "epipens",
-        "inhalers"
+        "insulin_pumps_and_glucose_monitors",
+        "unused_syringes"
       ]
     },
     "airline_approval": {
+      "group": "Passenger and medical status",
       "type": "boolean",
-      "unit": null,
-      "description": "Airline has approved carriage",
+      "description": "true = airline has approved carrying it; false = not approved.",
       "applies_to": [
         "dry_ice",
-        "batteries",
-        "engine_powered_equipment"
-      ]
-    },
-    "screening_alarm": {
-      "type": "boolean",
-      "unit": null,
-      "description": "Item alarmed during screening",
-      "applies_to": [
-        "contact_lens_solution",
-        "vacuum_sealed_bags"
-      ]
-    },
-    "precheck": {
-      "type": "boolean",
-      "unit": null,
-      "description": "Traveler has TSA PreCheck",
-      "applies_to": [
-        "nebulizers_cpaps_bipaps_and_apaps",
-        "laptops",
-        "shoes"
+        "lithium_batteries_with_more_than_100_watt_hours"
       ]
     },
     "departs_hi_pr_vi": {
+      "group": "Passenger and medical status",
       "type": "boolean",
-      "unit": null,
-      "description": "Flight departs Hawaii, Puerto Rico, or the Virgin Islands for the mainland",
+      "description": "true = flight departs Hawaii, Puerto Rico, or the U.S. Virgin Islands for the mainland; false = other flight.",
       "applies_to": [
         "fresh_fruits_and_vegetables"
       ]
     },
-    "in_quart_bag": {
+    "reasonable_quantity": {
+      "group": "Passenger and medical status",
       "type": "boolean",
-      "unit": null,
-    "description": "Packed inside the passenger's single quart-sized resealable bag",
-    "applies_to": [
-        "liquids",
-        "gels",
-        "aerosols",
-        "gel_filled_toys",
-        "snow_globes",
-        "glow_sticks",
-        "hand_sanitizers",
-        "pet_food_wet",
+      "description": "true = the amount is a reasonable quantity for the trip. TSA gives no number, so NEVER turn it into a volume, weight, or count limit; use this attribute whenever a source says 'reasonable quantity'.",
+      "applies_to": [
+        "baby_food",
+        "baby_formula",
+        "breast_milk",
+        "contact_lens_solution",
+        "gel_ice_packs",
+        "insulin",
+        "juice_for_babies",
+        "liquid_medications",
+        "medications_liquid",
+        "prescription_wet_pet_food",
+        "water_for_babies"
+      ]
+    },
+    "in_quart_bag": {
+      "group": "Quart-sized bag (3-1-1 rule)",
+      "type": "boolean",
+      "description": "true = packed inside the passenger's quart-sized resealable bag; false = not.",
+      "applies_to": [
         "alcoholic_beverages",
-        "wine_bottle"
+        "baby_food",
+        "baby_formula",
+        "bottled_water",
+        "breast_milk",
+        "bug_repellent",
+        "cheese_creamy",
+        "chocolate_liquid",
+        "coffee_liquid",
+        "cologne",
+        "concealer",
+        "conditioner",
+        "contact_lens_solution",
+        "cream",
+        "creamy_dips_and_spreads",
+        "deodorant_aerosol",
+        "deodorant_liquid",
+        "detergent_liquid",
+        "dry_shampoo_aerosol",
+        "e_liquids",
+        "eye_drops",
+        "eye_liners_liquid",
+        "formaldehyde_solution_less_than_10_percent",
+        "foundation",
+        "freezer_packs",
+        "gel_filled_toys",
+        "gel_ice_packs",
+        "glow_sticks",
+        "gravy",
+        "hair_gel",
+        "hair_spray",
+        "hair_texturizer_aerosol",
+        "hand_sanitizers",
+        "honey",
+        "hummus",
+        "ice",
+        "ice_cream",
+        "insulin",
+        "jam_and_jelly",
+        "juice_for_babies",
+        "juices",
+        "liquid_medications",
+        "liquid_vitamins",
+        "lotion",
+        "makeup_remover",
+        "maple_syrup",
+        "mascara",
+        "medications_liquid",
+        "nail_polish",
+        "nail_polish_remover",
+        "oils_and_vinegars",
+        "peanut_butter",
+        "perfume",
+        "pet_food_wet",
+        "prescription_wet_pet_food",
+        "salad_dressing",
+        "salsa_and_sauces",
+        "shampoo",
+        "shaving_cream_aerosol",
+        "snow_globes",
+        "soap_liquid",
+        "soda",
+        "soups",
+        "sunscreen",
+        "tattoo_inks",
+        "toothpaste",
+        "water_for_babies",
+        "wine_bottle",
+        "yogurt"
       ]
     },
     "quart_bag_count": {
+      "group": "Quart-sized bag (3-1-1 rule)",
       "type": "integer",
       "unit": [
         "count"
       ],
-      "description": "Number of quart-sized bags the passenger carries",
+      "description": "Number of quart-sized bags the passenger carries (use scope passenger).",
       "applies_to": [
-        "liquids",
-        "gels",
-        "aerosols",
         "alcoholic_beverages",
-        "wine_bottle"
+        "baby_food",
+        "baby_formula",
+        "bottled_water",
+        "breast_milk",
+        "bug_repellent",
+        "cheese_creamy",
+        "chocolate_liquid",
+        "coffee_liquid",
+        "cologne",
+        "concealer",
+        "conditioner",
+        "contact_lens_solution",
+        "cream",
+        "creamy_dips_and_spreads",
+        "deodorant_aerosol",
+        "deodorant_liquid",
+        "detergent_liquid",
+        "dry_shampoo_aerosol",
+        "e_liquids",
+        "eye_drops",
+        "eye_liners_liquid",
+        "formaldehyde_solution_less_than_10_percent",
+        "foundation",
+        "freezer_packs",
+        "gel_filled_toys",
+        "gel_ice_packs",
+        "glow_sticks",
+        "gravy",
+        "hair_gel",
+        "hair_spray",
+        "hair_texturizer_aerosol",
+        "hand_sanitizers",
+        "honey",
+        "hummus",
+        "ice",
+        "ice_cream",
+        "insulin",
+        "jam_and_jelly",
+        "juice_for_babies",
+        "juices",
+        "liquid_medications",
+        "liquid_vitamins",
+        "lotion",
+        "makeup_remover",
+        "maple_syrup",
+        "mascara",
+        "medications_liquid",
+        "nail_polish",
+        "nail_polish_remover",
+        "oils_and_vinegars",
+        "peanut_butter",
+        "perfume",
+        "pet_food_wet",
+        "prescription_wet_pet_food",
+        "salad_dressing",
+        "salsa_and_sauces",
+        "shampoo",
+        "shaving_cream_aerosol",
+        "snow_globes",
+        "soap_liquid",
+        "soda",
+        "soups",
+        "sunscreen",
+        "tattoo_inks",
+        "toothpaste",
+        "water_for_babies",
+        "wine_bottle",
+        "yogurt"
       ]
     },
-    "reasonable_quantity": {
+    "declared_to_airline": {
+      "group": "Passenger status",
       "type": "boolean",
-      "unit": null,
-      "description": "INPUT ONLY: TSA never quantifies 'reasonable quantities'; cannot be derived from other attributes",
+      "description": "true = declared to the airline at check-in; false = not declared.",
       "applies_to": [
-        "medically_necessary_liquids",
-        "liquid_medications",
-        "pet_food_wet",
-        "gel_ice_packs",
-        "nebulizer_liquids",
-        "water_for_babies"
+        "firearms_firearm_silencers_suppressors",
+        "rifles",
+        "starter_pistols"
+      ]
+    },
+    "dry_ice_weight": {
+      "group": "Amounts and sizes",
+      "type": "number",
+      "description": "TOTAL weight of dry ice (lb) the passenger carries (use scope passenger).",
+      "unit": [
+        "lb"
+      ],
+      "applies_to": [
+        "dry_ice",
+        "fresh_meat_and_seafood",
+        "frozen_food"
+      ]
+    },
+    "coolant_frozen_solid": {
+      "group": "State and contents of the item",
+      "type": "boolean",
+      "description": "true = ice or ice packs cooling the food are completely frozen; false = partly melted or slushy.",
+      "applies_to": [
+        "fresh_meat_and_seafood",
+        "frozen_food"
+      ]
+    },
+    "cylinder_attached": {
+      "group": "State and contents of the item",
+      "type": "boolean",
+      "description": "true = compressed air/gas cylinder is attached; false = detached.",
+      "applies_to": [
+        "compressed_air_guns"
+      ]
+    },
+    "is_engine_part": {
+      "group": "State and contents of the item",
+      "type": "boolean",
+      "description": "true = car part is an engine part.",
+      "applies_to": [
+        "car_parts"
+      ]
+    },
+    "cast_iron": {
+      "group": "State and contents of the item",
+      "type": "boolean",
+      "description": "true = made of cast iron.",
+      "applies_to": [
+        "pots_and_pans"
+      ]
+    },
+    "has_knife_blade": {
+      "group": "Blades and tools",
+      "type": "boolean",
+      "description": "true = has a knife blade; false = none.",
+      "applies_to": [
+        "multi_tools"
+      ]
+    },
+    "with_life_vest": {
+      "group": "Packaging",
+      "type": "boolean",
+      "description": "true = cartridge is carried with its associated life vest; false = loose.",
+      "applies_to": [
+        "co2_cartridge_for_life_vest"
+      ]
+    },
+    "fuel_cell_marked": {
+      "group": "Packaging",
+      "type": "boolean",
+      "description": "true = fuel cell/cartridge bears the required manufacturer marking(s); false = not.",
+      "applies_to": [
+        "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_gases_or_water_reactive_material"
+      ]
+    },
+    "in_dry_shipper": {
+      "group": "Packaging",
+      "type": "boolean",
+      "description": "true = packed in a dry shipper; false = not.",
+      "applies_to": [
+        "liquid_nitrogen_in_a_dry_shipper"
+      ]
+    },
+    "gov_weather_agency_rep": {
+      "group": "Passenger status",
+      "type": "boolean",
+      "description": "true = carried by a representative of a government weather bureau or similar agency; false = not.",
+      "applies_to": [
+        "weather_barometer_or_thermometer_mercury"
       ]
     }
   },
   "definitions": {
-    "liquid_gel_aerosol": {
-      "meaning": "Item is a liquid, gel, or aerosol (the category the 3-1-1 rule regulates)",
+    "liquid_limit_violation": {
+      "meaning": "Breaks the 3-1-1 rule: container over 3.4 oz / 100 ml, OR not in the quart-sized bag, OR more than one quart bag per passenger",
       "formal": {
-        "attr": "physical_state",
-        "op": "in",
-        "value": [
-          "liquid",
-          "gel",
-          "aerosol"
-        ]
-      },
-      "sources": [
-        "s038.1",
-        "s111.1",
-        "s163.1"
-      ]
-    },
-    "solid_food": {
-      "meaning": "Food that is neither liquid nor gel; unrestricted in either bag",
-      "formal": {
-        "attr": "physical_state",
-        "op": "in",
-        "value": [
-          "solid",
-          "frozen_solid"
-        ]
-      },
-      "sources": [
-        "s037.1",
-        "s101.1",
-        "s162.1",
-        "s191.1"
-      ]
-    },
-    "three_one_one_compliant": {
-      "meaning": "3-1-1: containers of 3.4 oz (100 ml) or less, all in ONE quart-sized bag, ONE bag per passenger",
-      "formal": {
-        "all": [
+        "any": [
           {
             "attr": "container_volume",
-            "op": "<=",
+            "op": ">",
             "value": 100,
             "unit": "ml"
           },
           {
             "attr": "in_quart_bag",
-            "op": "==",
-            "value": true
+            "op": "=",
+            "value": false
           },
           {
             "attr": "quart_bag_count",
-            "op": "<=",
+            "op": ">",
             "value": 1,
             "scope": "passenger"
           }
         ]
-      },
-      "sources": [
-        "s007.3",
-        "s111.1",
-        "s111.2",
-        "s112.1",
-        "s112.2",
-        "s163.1",
-        "s192.1",
-        "s192.2"
-      ]
+      }
     },
-    "oversized": {
-      "meaning": "Container larger than 3.4 oz / 100 ml",
+    "medical_liquid_exempt": {
+      "meaning": "Medically necessary liquids/gels/aerosols in a reasonable quantity may exceed 3.4 oz and skip the quart bag",
       "formal": {
-        "attr": "container_volume",
-        "op": ">",
-        "value": 100,
-        "unit": "ml"
-      },
-      "sources": [
-        "s017.1",
-        "s038.1",
-        "s061.1"
-      ]
+        "all": [
+          {
+            "attr": "medically_necessary",
+            "op": "=",
+            "value": true
+          },
+          {
+            "attr": "reasonable_quantity",
+            "op": "=",
+            "value": true
+          }
+        ]
+      }
     },
     "infant_item": {
-      "meaning": "Formula, breast milk, toddler drinks/food and their cooling accessories are classed as medically necessary liquids",
+      "meaning": "Formula, breast milk, toddler drinks/food and baby water are classed as medically necessary liquids",
       "implies": {
         "attr": "medically_necessary",
         "value": true
       },
       "items": [
+        "baby_food",
         "baby_formula",
         "breast_milk",
         "juice_for_babies",
         "water_for_babies"
-      ],
-      "sources": [
-        "s017.2",
-        "s017.14",
-        "s211.1"
-      ]
-    },
-    "medical_liquid_exempt": {
-      "meaning": "Medically necessary liquids/gels/aerosols may exceed 3.4 oz and skip the quart bag if declared and in reasonable quantity (may still be refused if they alarm)",
-      "formal": {
-        "all": [
-          {
-            "attr": "medically_necessary",
-            "op": "==",
-            "value": true
-          },
-          {
-            "attr": "declared",
-            "op": "==",
-            "value": true
-          },
-          {
-            "attr": "reasonable_quantity",
-            "op": "==",
-            "value": true
-          }
-        ]
-      },
-      "sources": [
-        "s017.1",
-        "s060.1",
-        "s089.1",
-        "s089.2",
-        "s156.3",
-        "s171.1"
-      ]
-    },
-    "carry_on_liquid_violation": {
-      "meaning": "The general carry-on liquids ban: forbid in carry_on when true. Replaces item-specific 'must follow 3-1-1' rules",
-      "formal": {
-        "all": [
-          {
-            "ref": "liquid_gel_aerosol"
-          },
-          {
-            "not": {
-              "ref": "three_one_one_compliant"
-            }
-          },
-          {
-            "not": {
-              "ref": "medical_liquid_exempt"
-            }
-          }
-        ]
-      },
-      "sources": [
-        "s038.1",
-        "s111.3",
-        "s192.3"
-      ]
-    },
-    "gel_pack_screening_ok": {
-      "meaning": "Ice and gel packs pass screening only if frozen solid; medically necessary gel packs pass in any state",
-      "formal": {
-        "any": [
-          {
-            "attr": "physical_state",
-            "op": "==",
-            "value": "frozen_solid"
-          },
-          {
-            "all": [
-              {
-                "attr": "medically_necessary",
-                "op": "==",
-                "value": true
-              },
-              {
-                "attr": "reasonable_quantity",
-                "op": "==",
-                "value": true
-              }
-            ]
-          }
-        ]
-      },
-      "sources": [
-        "s109.1",
-        "s110.1",
-        "s017.14",
-        "s017.15"
       ]
     },
     "restricted_toiletry": {
-      "meaning": "FAA 'restricted medicinal and toiletry articles' in checked bags: limit 2 kg/2 L total per passenger, 0.5 kg/500 ml per container",
+      "meaning": "FAA restricted medicinal and toiletry articles in checked bags: 2 kg / 2 L total per passenger, 0.5 kg / 500 ml per container",
       "items": [
         "bug_repellent",
         "cologne",
@@ -729,8 +844,8 @@
         {
           "attr": "net_volume",
           "op": "<=",
-          "value": 2000,
-          "unit": "ml",
+          "value": 2,
+          "unit": "liters",
           "scope": "passenger",
           "agg": "sum"
         },
@@ -749,81 +864,6 @@
           "unit": "ml",
           "scope": "item"
         }
-      ],
-      "sources": [
-        "s040.1",
-        "s041.1",
-        "s145.1"
-      ]
-    },
-    "over_140_proof": {
-      "meaning": "Proof = 2 x ABV, so over 140 proof = over 70% ABV",
-      "formal": {
-        "attr": "abv",
-        "op": ">",
-        "value": 70,
-        "unit": "percent"
-      },
-      "sources": [
-        "s009.1"
-      ]
-    },
-    "cordless_power_restricted": {
-      "meaning": "Cordless curling irons/straighteners with lithium batteries or gas/butane cartridges are carry-on only; corded ones are unrestricted",
-      "formal": {
-        "all": [
-          {
-            "attr": "cordless",
-            "op": "==",
-            "value": true
-          },
-          {
-            "any": [
-              {
-                "attr": "battery_chemistry",
-                "op": "in",
-                "value": [
-                  "lithium_ion",
-                  "lithium_metal"
-                ]
-              },
-              {
-                "attr": "contains_fuel",
-                "op": "==",
-                "value": true
-              }
-            ]
-          }
-        ]
-      },
-      "sources": [
-        "s044.1",
-        "s066.1",
-        "s068.1",
-        "s115.1",
-        "s116.1"
-      ]
-    },
-    "shell_casing_permitted": {
-      "meaning": "Casing is allowed only with projectile gone and primer removed/discharged; otherwise it is a replica and banned",
-      "formal": {
-        "all": [
-          {
-            "attr": "projectile_intact",
-            "op": "==",
-            "value": false
-          },
-          {
-            "attr": "primer_intact",
-            "op": "==",
-            "value": false
-          }
-        ]
-      },
-      "sources": [
-        "s185.1",
-        "s185.2",
-        "s185.3"
       ]
     }
   }

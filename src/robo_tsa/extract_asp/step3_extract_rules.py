@@ -9,7 +9,7 @@ in stage 3 (step4_validation.py).
 Inputs : PARTS_FILE, SENTENCES_FILE
 Outputs: RULES_DRAFT_FILE = {"rules": [...], "clusters": [...]}
 """
-import argparse, json, re, sys
+import argparse, json, sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -20,7 +20,7 @@ from robo_tsa.utils.config import (
 )
 from robo_tsa.extract_asp.extract_common import (
     Part, Rule, Extraction, Step, StepFailure, digest,
-    SCHEMA, fmt_attributes, fmt_refs,
+    SCHEMA, fmt_attributes, fmt_refs, usable_refs,
     normalize, compile_permits, merge_atoms,
 )
 
@@ -28,149 +28,118 @@ from robo_tsa.extract_asp.extract_common import (
 # ═══════════════════════════════════════════════════════════════════════
 # PROMPTS
 # ═══════════════════════════════════════════════════════════════════════
-EXTRACT_SYSTEM = """Translate TSA sentences (PARTS) into structured JSON rules.
-
+EXTRACT_SYSTEM = """You convert TSA policy PARTS into JSON rules.
 Return ONE JSON object: {"rules": [<rule>, ...]}
 
-Each rule has this shape:
-{
-  "id": "r1",
-  "action": "forbid" | "unconditional_permit" | "permit_only_if",
-  "items": ["item_id", ...],
-  "context": "checked" | "carry_on" | "both",
-  "conditions": [<condition>, ...],
-  "unmapped": ["..."],
-  "evidence": ["s001.1", ...]
-}
+## Rule format
+{"id": "r1", "action": "...", "items": ["item_id"], "context": "carry_on",
+ "conditions": [], "unmapped": [], "evidence": ["s001"]}
 
+- id: r1, r2, ... (one per rule)
+- items: copy from the PART's "applies to" field; never invent.
+- context: copy from the PART (checked | carry_on | both).
+- conditions: conditions under which the action applies (see Conditions).
+- unmapped: details you cannot express with ALLOWED ATTRIBUTES or ALLOWED REFS.
+- evidence: sentence IDs of the PARTS the rule uses
 
-## Rule actions
-- `forbid`: item is BANNED whenever ALL conditions are true. Empty conditions = banned unconditionally
-- `unconditional_permit`: item is always allowed. No conditions needed.
-- `permit_only_if`: item is allowed only when ALL conditions are true.
+## Actions
+| action | conditions | use for |
+|---|---|---|
+| forbid | [] = always banned; otherwise the VIOLATION | ban, limit, requirement |
+| permit_only_if | >= 1; the ALLOWING conditions | exception |
+| unconditional_permit | MUST be [] | exemption from another rule |
 
-### Items and context
-- items: get from the "applies to"  field of the PARTS.
+Choosing an action:
+- "exempt from ...", "not subject to ...", "unrestricted" -> unconditional_permit.
+  If the exemption names another rule (e.g. 3-1-1), keep conditions=[]
+  and put that text in `unmapped`.
+- "permitted if / only if", or a bag_exception PART -> permit_only_if,
+  conditions = the requirement.
+- "prohibited", "limited to N", "must be Y" -> forbid, conditions = the violation.
 
-### Conditions
-A condition must have one of these formats:
+If one PART bans and another PART permits the same item+bag, output ONE
+permit_only_if (no forbid). Two independent exceptions = two permit_only_if rules.
 
-*** (1) Attribute condition ***
-{"attr": "<name from ALLOWED ATTRIBUTES>", "op": "=|!=|<|<=|>|>=|in",
- "value": <number|bool|string|list>, "unit": "<unit from schema>"}
+## Conditions
+Every condition is ONE of these two shapes.
 
-For attribute conditions:
-- `attr` must exactly match a name in ALLOWED ATTRIBUTES.
-- `op` must be one of: <, <=, =, >=, >, !=, in.
-- `in` requires a list of values.
-- All other operators require a single value.
-- `unit` must exactly match a unit allowed for that attribute.
+(1) Attribute condition
+    {"attr": "<name>", "op": "<op>", "value": <value>, "unit": "<unit>", "scope": "<scope>", "agg": "<agg>"}
+    - attr: exact name from ALLOWED ATTRIBUTES.
+    - op: < <= = >= > != in  ("in" takes a list; every other op takes one value).
+    - value: number, true/false, or an enum value listed for that attribute.
+    - unit: only for numeric attrs; exact unit listed for that attr.
+      Omit for true/false and enum.
+    - scope: item (default, omit) | passenger (per passenger / total) | bag.
+    - agg: sum | count | max. Only with scope passenger or bag.
+    - Booleans: {"attr": "declared", "op": "=", "value": true}
 
+(2) Reference condition
+    {"ref": "<name>"}
+    - Stands alone — no op/value/unit. Use only when the PART's meaning
+      matches the ref exactly.
 
-*** (2) Reference condition ***
-{"ref": "<name from ALLOWED REFS>"}
+## Wording -> conditions
+- Each precondition becomes a condition, or goes in `unmapped` if unexpressible.
+- "more than A but not more than B" -> attr > A AND attr <= B
+- "limited to N" / "no more than N" -> forbid when attr > N
+- "must be Y" -> forbid when attr = (not Y). For true/false attrs use value=false
+  (e.g. {"attr": "retail_packaging", "op": "=", "value": false}).
+- "allowed only if Z" -> permit_only_if with condition Z
+- Counts use the `quantity` attribute.
 
-For reference conditions:
-- Do not include `op`, `value`, or `unit`.
-
-
-*** Extracting conditions***
-Apply these transformations:
-
-- Preconditions become rule conditions.
-- "More than A but not more than B" becomes two conditions:
-  - attr > A
-  - attr <= B
-- "Limited to N" means attr <= N.
-- "Prohibited" or "not allowed" means forbid the item.
-- "Must be Y" means forbid the item when Y = false.
-
-For totals:
-- "Per passenger" or "in total" requires:
-  - "scope": "passenger"
-  - "agg": "sum"
-
-For counts:
-- Use the attribute "quantity".
-
-
-### Unmapped
-If a detail cannot be mapped to an allowed attribute, add it to `unmapped`. Keep the rest of the rule.
-
-
-## Evidence
-List the part IDs the rule was derived from, e.g. ["s155.1", "s155.4"].
+## Never
+- Put conditions on unconditional_permit.
+- Invent attributes, refs, units, enum values, or item ids.
+- Convert "reasonable quantity" to a number (use `reasonable_quantity`).
+- Output a rule without evidence.
+- Add a `.N` suffix to evidence — `s001`, never `s001.1`.
 
 ## Examples
 
-### Example 1 — unconditional forbid
+### 1. Plain ban
 PARTS
-[s155.1] kind=bag_rule; context=carry_on; items=multi_tools; statement=sharp objects prohibited in carry-on
-
+[s155] kind=bag_rule; context=carry_on; applies to=razor_blades; statement=prohibited in carry-on
 OUTPUT
-{"rules": [{
-  "id": "r1", "action": "forbid",
-  "items": ["multi_tools"], "context": "carry_on",
-  "conditions": [], "unmapped": [], "evidence": ["s155.1"]
-}]}
+{"rules": [{"id": "r1", "action": "forbid", "items": ["razor_blades"], "context": "carry_on",
+  "conditions": [], "unmapped": [], "evidence": ["s155"]}]}
 
-### Example 2 — limit → forbid over the limit
+### 2. Limit -> forbid above the limit
 PARTS
-[s007.1] kind=bag_rule; context=checked; items=alcoholic_beverages; preconditions=alcohol between 24% and 70% ABV; statement=limited to 5 liters per passenger
-
+[s007] kind=bag_rule; context=checked; applies to=alcoholic_beverages; preconditions=alcohol between 24% and 70% ABV; statement=limited to 5 liters per passenger
 OUTPUT
-{"rules": [{
-  "id": "r1", "action": "forbid",
-  "items": ["alcoholic_beverages"], "context": "checked",
+{"rules": [{"id": "r1", "action": "forbid", "items": ["alcoholic_beverages"], "context": "checked",
   "conditions": [
-    {"attr": "abv", "op": ">",  "value": 24, "unit": "percent"},
+    {"attr": "abv", "op": ">", "value": 24, "unit": "percent"},
     {"attr": "abv", "op": "<=", "value": 70, "unit": "percent"},
-    {"attr": "net_volume", "op": ">", "value": 5, "unit": "liters",
-     "scope": "passenger", "agg": "sum"}
-  ],
-  "unmapped": [], "evidence": ["s007.1"]
-}]}
+    {"attr": "net_volume", "op": ">", "value": 5, "unit": "liters", "scope": "passenger", "agg": "sum"}],
+  "unmapped": [], "evidence": ["s007"]}]}
 
-### Example 3 
+### 3. Ban + exception -> ONE permit_only_if, no forbid
 PARTS
-[s155.1] kind=bag_rule; context=carry_on; items=multi_tools; statement=sharp objects prohibited in carry-on
-[s155.4] kind=bag_exception; context=carry_on; items=multi_tools; preconditions=scissors under 4 inches; statement=permitted if scissors are small
-Source evidence: Multi-tools with scissors under 4 inches are permitted.
-
+[s155] kind=bag_rule; context=carry_on; applies to=multi_tools; statement=sharp objects prohibited in carry-on
+[s155] kind=bag_exception; context=carry_on; applies to=multi_tools; preconditions=scissors under 4 inches; statement=permitted if scissors are small
 OUTPUT
-{"rules": [{
-  "id": "r1", "action": "permit_only_if",
-  "items": ["multi_tools"], "context": "carry_on",
-  "conditions": [{"attr": "scissor_length", "op": "<", "value": 4, "unit": "inches"}],
-  "unmapped": [], "evidence": ["s155.1", "s155.4"]
-}]}
+{"rules": [{"id": "r1", "action": "permit_only_if", "items": ["multi_tools"], "context": "carry_on",
+  "conditions": [{"attr": "length", "op": "<", "value": 4, "unit": "inches"}],
+  "unmapped": [], "evidence": ["s155"]}]}
 
-### Example 4 — permit_only_if
+### 4. Reference condition
 PARTS
-[s099.1] kind=bag_rule; context=carry_on; items=power_banks; statement=allowed only if under 100 Wh
-
+[s112] kind=bag_rule; context=carry_on; applies to=glow_sticks; statement=must comply with the 3-1-1 liquids rule
 OUTPUT
-{"rules": [{
-  "id": "r1", "action": "permit_only_if",
-  "items": ["power_banks"], "context": "carry_on",
-  "conditions": [{"attr": "watt_hours", "op": "<=", "value": 100, "unit": "Wh"}],
-  "unmapped": [], "evidence": ["s099.1"]
-}]}
+{"rules": [{"id": "r1", "action": "forbid", "items": ["glow_sticks"], "context": "carry_on",
+  "conditions": [{"ref": "carry_on_liquid_violation"}],
+  "unmapped": [], "evidence": ["s112"]}]}
 
-### Example 5 — reference condition + unmapped
+### 5. Exemption -> unconditional_permit with unmapped detail
 PARTS
-[s112.1] kind=bag_rule; context=carry_on; items=glow_sticks; statement=must comply with 3-1-1 liquids rule
-[s156.1] kind=bag_rule; context=carry_on; items=cpap_machines; statement=officer discretion to inspect
-
+[s156] kind=bag_exception; context=carry_on; applies to=nebulizers_cpaps_bipaps_and_apaps; preconditions=liquids with nebulizers; statement=liquids with nebulizers exempt from 3-1-1 liquids rule
 OUTPUT
-{"rules": [
-  {"id": "r1", "action": "forbid", "items": ["glow_sticks"], "context": "carry_on",
-   "conditions": [{"ref": "carry_on_liquid_violation"}],
-   "unmapped": [], "evidence": ["s112.1"]},
-  {"id": "r2", "action": "forbid", "items": ["cpap_machines"], "context": "carry_on",
-   "conditions": [], "unmapped": ["officer discretion to inspect"],
-   "evidence": ["s156.1"]}
-]}
+{"rules": [{"id": "r1", "action": "unconditional_permit", "items": ["nebulizers_cpaps_bipaps_and_apaps"],
+  "context": "carry_on", "conditions": [],
+  "unmapped": ["liquids with nebulizers are exempt from the 3-1-1 rule, in reasonable quantities"],
+  "evidence": ["s156"]}]}
 
 Return one JSON object: {"rules": [...]}""".replace("{", "{{").replace("}", "}}")
 
@@ -178,25 +147,27 @@ Return one JSON object: {"rules": [...]}""".replace("{", "{{").replace("}", "}}"
 EXTRACT_HUMAN = """## ALLOWED ATTRIBUTES
 {attributes}
 
-## ALLOWED REFS (use only these names in `{{"ref": ...}}`)
+## ALLOWED REFS (use only these names in {{"ref": "..."}})
 {definitions}
 
 ## ITEMS
 {items}
 
-## PARTS
 {sentences}
 
 Return the JSON object now."""
 
-EXTRACT_REPAIR = """Fix the JSON so it validates:
-- attr must exist in ALLOWED ATTRIBUTES; ref must exist in ALLOWED REFS.
-- unit must be allowed for its attr.
-- op must be one of <, <=, =, >=, >, !=, in. "in" takes a list; others take one value.
-- Reference conditions contain only "ref".
-- scope in item|bag|passenger; agg in sum|count|max; agg requires scope bag or passenger.
-- Unmappable details belong in "unmapped". Never invent attributes, refs, or units.
-- Keep valid rules and their evidence.
+EXTRACT_REPAIR = """Fix the JSON so it validates. Checklist:
+- unconditional_permit: conditions must be []. If it needs conditions use permit_only_if, otherwise move the detail to "unmapped".
+- permit_only_if: at least one condition.
+- attr must be in ALLOWED ATTRIBUTES; ref must be in ALLOWED REFS. Never invent either.
+- unit must be one of the units listed for that attribute; omit unit for true/false and enum attributes.
+- op is one of <, <=, =, >=, >, !=, in. "in" takes a list; the others take one value.
+- A ref condition contains only "ref".
+- scope is item|bag|passenger; agg is sum|count|max and only with scope bag or passenger.
+- evidence must be BASE sentence IDs from this batch (e.g. "s001", never "s001.1").
+- items must be exact ids from the PARTs' "applies to" fields.
+- Keep rules that were already valid, with their evidence.
 
 Return valid JSON only."""
 
@@ -212,42 +183,6 @@ extract_step = Step(
 
 
 # ═══════════════════════════════════════════════════════════════════════
-# ATTRIBUTE RANKING (all attributes shipped; only ordering varies)
-# ═══════════════════════════════════════════════════════════════════════
-def _tokens(text):
-    return set(re.findall(r"[a-z][a-z0-9]+", text.lower()))
-
-
-def _attr_blob(name, a):
-    bits = [name.replace("_", " "), a.get("description", "")]
-    bits += [str(v).replace("_", " ") for v in a.get("values", [])]
-    bits += list(a.get("unit") or [])
-    return " ".join(bits)
-
-
-def _cluster_blob(cluster):
-    bits = [i.replace("_", " ") for i in cluster["items"]]
-    for s in cluster["sentences"]:
-        bits.append(s["statement"])
-        bits.extend(s.get("preconditions", []))
-    return " ".join(bits)
-
-
-def relevant_schema(cluster, schema):
-    """Return ALL attributes (ordered by overlap) and ALL definitions.
-    No filter on applies_to / items / sources."""
-    want = _tokens(_cluster_blob(cluster))
-    scored = [
-        (len(want & _tokens(_attr_blob(n, a))), n, a)
-        for n, a in schema["attributes"].items()
-    ]
-    scored.sort(key=lambda x: (-x[0], x[1]))
-    attrs = {n: a for _, n, a in scored}
-    refs  = dict(schema["definitions"])
-    return attrs, refs
-
-
-# ═══════════════════════════════════════════════════════════════════════
 # HELPERS
 # ═══════════════════════════════════════════════════════════════════════
 def fmt_items(c, names):
@@ -257,9 +192,10 @@ def fmt_items(c, names):
 def fmt_sentences(c):
     lines = []
     for s in c["sentences"]:
+        base_id = s["id"].split(".", 1)[0]          # s155.3 -> s155
         pre = "; ".join(s.get("preconditions", [])) or "None stated"
         lines.append(
-            f"[{s['id']}] kind={s['kind']}; context={s['context']}; "
+            f"[{base_id}] kind={s['kind']}; context={s['context']}; "
             f"applies to={', '.join(s['items'])}; preconditions={pre}; "
             f"statement={s['statement']}\nSource evidence: {s['quote']}")
     return "\n\n".join(lines)
@@ -333,20 +269,30 @@ def main(parts_path: Path, sentences_path: Path):
 
     print("Building clusters...")
     clusters = build_clusters(extractable)
-    print(f"  {len(parts)} parts → {len(clusters)} clusters.")
+    print(f"  {len(extractable)} extractable of {len(parts)} parts → {len(clusters)} clusters.")
+
+    # Same schema text for every cluster: all attributes (grouped) + all usable refs.
+    attr_text = fmt_attributes(SCHEMA["attributes"])
+    ref_text  = fmt_refs(usable_refs(SCHEMA["definitions"]))
 
     print("Extracting rules...")
     atoms = []
     for c in clusters:
-        attrs, refs = relevant_schema(c, SCHEMA)
         sentences = fmt_sentences(c)
+        valid_ids = sorted({s["id"].split(".", 1)[0] for s in c["sentences"]})
         try:
-            draft = extract_step.run([{
-                "items":       fmt_items(c, names),
-                "attributes":  fmt_attributes(attrs),
-                "definitions": fmt_refs(refs),
-                "sentences":   sentences,
-            }])[0].rules
+            draft = extract_step.run(
+                inputs=[{
+                    "items":       fmt_items(c, names),
+                    "attributes":  attr_text,
+                    "definitions": ref_text,
+                    "sentences":   sentences,
+                }],
+                context=[{
+                    "valid_sentence_ids": valid_ids,
+                    "valid_items":        c["items"],
+                }],
+            )[0].rules
             draft = [normalize(r) for r in draft]
         except StepFailure:
             print(f"\n[extract] Failed cluster: {c['id']} (items: {c['items']})",
@@ -356,8 +302,7 @@ def main(parts_path: Path, sentences_path: Path):
 
     rules = merge_atoms(atoms)
     RULES_DRAFT_FILE.write_text(json.dumps(
-        {"rules": [r.model_dump(exclude_none=True) for r in rules],
-         "clusters": clusters}, indent=2))
+        {"rules": [r.model_dump(exclude_none=True) for r in rules]}, indent=2))
     print(f"  Wrote {len(rules)} draft rule(s) → {RULES_DRAFT_FILE}")
 
 

@@ -4,7 +4,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Literal, Optional, Union
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, model_validator, ValidationInfo
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableLambda
@@ -133,6 +133,13 @@ class Condition(BaseModel):
     ref: Optional[str] = None
     negate: Optional[bool] = None
 
+    @model_validator(mode="before")
+    @classmethod
+    def _coerce_op(cls, d):
+        if isinstance(d, dict) and d.get("op") == "==":
+            d = {**d, "op": "="}
+        return d
+
     @model_validator(mode="after")
     def _check_shape(self):
         if (self.ref is None) == (self.attr is None):
@@ -168,35 +175,64 @@ class Rule(BaseModel):
     conditions: list[Condition] = Field(default_factory=list)
     unmapped: list[str] = Field(default_factory=list)
     evidence: list[str]
-    # exceptions: removed
 
     @model_validator(mode="after")
     def _check_action_shape(self):
         if self.action == "unconditional_permit":
             if self.conditions:
-                raise ValueError("unconditional_permit cannot have conditions")
+                raise ValueError(
+                    "unconditional_permit must have conditions=[]. If the permission "
+                    "depends on conditions, change the action to permit_only_if; if the "
+                    "text is an exemption from another rule, keep conditions=[] and put "
+                    "the detail in `unmapped`.")
         elif self.action == "permit_only_if":
             if not self.conditions:
-                raise ValueError("permit_only_if needs at least one condition")
+                raise ValueError(
+                    "permit_only_if needs at least one condition. With no condition use "
+                    "unconditional_permit (always allowed) or forbid (never allowed).")
         return self
 
 class Extraction(BaseModel):
     rules: list[Rule]
 
-class VRule(Rule):
     @model_validator(mode="after")
-    def _permit_checks(self):
-        if self.action == "permit":
-            if self.permit_kind is None:
-                raise ValueError(
-                    "every permit rule needs permit_kind: "
-                    "unconditional_permit | permit_only_if"
-                )
-            if self.exceptions:
-                raise ValueError(
-                    "permit rules cannot have exceptions; split them into separate rules"
-                )
+    def _check_evidence(self, info: ValidationInfo):
+        """Reject evidence ids / item ids that aren't in this batch.
+
+        `valid_sentence_ids` and `valid_items` come from Step.run via
+        model_validate(..., context={...}). Checks are skipped when absent.
+        """
+        ctx = info.context or {}
+        valid_ids   = ctx.get("valid_sentence_ids")
+        valid_items = ctx.get("valid_items")
+
+        ev_errors, it_errors = [], []
+        if valid_ids is not None:
+            valid_ids = set(valid_ids)
+            for r in self.rules:
+                for e in r.evidence:
+                    if e not in valid_ids:
+                        ev_errors.append(f"rule {r.id}: evidence {e!r}")
+        if valid_items is not None:
+            valid_items = set(valid_items)
+            for r in self.rules:
+                for i in r.items:
+                    if i not in valid_items:
+                        it_errors.append(f"rule {r.id}: item {i!r}")
+
+        if ev_errors or it_errors:
+            parts = []
+            if ev_errors:
+                parts.append(
+                    f"Evidence errors (use BASE sentence ids like 's001', "
+                    f"never 's001.1'): valid={sorted(valid_ids)}; got {ev_errors[:5]}")
+            if it_errors:
+                parts.append(
+                    f"Item errors (copy from 'applies to'): valid={sorted(valid_items)}; "
+                    f"got {it_errors[:5]}")
+            raise ValueError(" | ".join(parts))
         return self
+
 
 # ═══════════════════════════════════════════════════════════════════════
 # CONDITION HELPERS
@@ -230,23 +266,33 @@ def negate(c):
 def fmt_attributes(attrs):
     if not attrs:
         return "(none)"
-    lines = []
+    groups = {}
     for n, a in attrs.items():
-        t = a["type"]
-        if t == "enum":
-            t = "one of " + " | ".join(a.get("values", []))
-        elif t == "boolean":
-            t = "true/false"
-        unit = f"; unit: {' or '.join(a['unit'])}" if a.get("unit") else ""
-        lines.append(f"- {n} ({t}{unit}): {a['description']}")
-    return "\n".join(lines)
+        groups.setdefault(a.get("group", "other"), []).append((n, a))
+    out = []
+    for g, rows in groups.items():
+        out.append(f"### {g}")
+        for n, a in rows:
+            t = a["type"]
+            if t == "enum":
+                t = "one of: " + ", ".join(a.get("values", []))
+            elif t == "boolean":
+                t = "true/false"
+            unit = f"; unit: {' or '.join(a['unit'])}" if a.get("unit") else ""
+            out.append(f"- {n} ({t}{unit}): {a['description']}")
+    return "\n".join(out)
+
+
+def usable_refs(defs):
+    """Only definitions with a `formal` body can be used as a {"ref": ...} condition."""
+    return {n: d for n, d in (defs or {}).items() if "formal" in d}
 
 
 def fmt_refs(refs):
+    refs = usable_refs(refs)
     if not refs:
         return "(none)"
-    return "\n".join(f'- {{"ref": "{n}"}}: {d["meaning"]}'
-                     for n, d in refs.items())
+    return "\n".join(f"- {n}: {d['meaning']}" for n, d in refs.items())
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -265,7 +311,6 @@ def compile_permits(rules):
             forbids[(item, bag)].append(r.model_copy(deep=True))
         elif r.action == "permit_only_if":
             only_if[(item, bag)].append(r)
-        # unconditional_permit → nothing to emit
     out = [(i, b, f) for (i, b), fs in forbids.items() for f in fs]
     for (item, bag), ps in only_if.items():
         ev = sorted({e for p in ps for e in p.evidence})
@@ -305,7 +350,8 @@ class Step:
     """LLM call with caching + JSON parsing + Pydantic validation, with one
     automatic repair attempt on validation failure.
 
-    `repair_hint` is step-specific prose appended to the repair message.
+    `context` (optional, per input) is forwarded to `model_validate` so that
+    validators can cross-check against the batch's real sentence/item ids.
     """
 
     def __init__(self, name, system, human, llm, schema, repair_hint=""):
@@ -347,11 +393,17 @@ class Step:
             ),
         ]
 
-    def run(self, inputs: list[dict]) -> list:
+    def run(self, inputs: list[dict], context: list[dict] | None = None) -> list:
         keys = [digest(self.sig, i) for i in inputs]
+        ctxs = context if context is not None else [{} for _ in inputs]
+        if len(ctxs) != len(keys):
+            raise ValueError(f"context has {len(ctxs)} items, inputs has {len(keys)}")
+        ctx_map = dict(zip(keys, ctxs))
+
         todo = {k: i for k, i in zip(keys, inputs) if k not in self.cache}
         if not todo:
-            return [self.schema.model_validate(self.cache[k]) for k in keys]
+            return [self.schema.model_validate(self.cache[k], context=ctx_map[k])
+                    for k in keys]
 
         print(f"  [{self.name}] {len(todo)} call(s) "
               f"({len(inputs) - len(todo)} cached)")
@@ -367,7 +419,8 @@ class Step:
                 failures.append((k, todo[k], None, f"{type(raw).__name__}: {raw}"))
                 continue
             try:
-                self.cache[k] = self.schema.model_validate(raw).model_dump()
+                self.cache[k] = self.schema.model_validate(
+                    raw, context=ctx_map[k]).model_dump()
             except Exception as e:
                 failures.append((k, todo[k], raw, str(e)))
 
@@ -388,7 +441,8 @@ class Step:
                 if isinstance(raw, Exception) or raw is None:
                     still.append((k, raw)); continue
                 try:
-                    self.cache[k] = self.schema.model_validate(raw).model_dump()
+                    self.cache[k] = self.schema.model_validate(
+                        raw, context=ctx_map[k]).model_dump()
                 except Exception as e:
                     still.append((k, e))
             failures = still
@@ -401,4 +455,5 @@ class Step:
                       f"({type(o).__name__}: {o})", file=sys.stderr)
             raise StepFailure(self.name, [k for k, _ in failures], len(todo))
 
-        return [self.schema.model_validate(self.cache[k]) for k in keys]
+        return [self.schema.model_validate(self.cache[k], context=ctx_map[k])
+                for k in keys]

@@ -10,16 +10,10 @@ import sys
 from pathlib import Path
 
 from robo_tsa.utils.config import TSA_ITEMS_FILE, SENTENCES_FILE
+from robo_tsa.utils.ids import slugify
 
 # Split after . ! ? only when the next token looks like a new sentence.
 SPLIT_RE = re.compile(r'(?<=[.!?])\s+(?=[A-Z0-9"\u201c(])')
-
-
-def slugify(text: str) -> str:
-    """Lowercase snake_case version of an item name, used as an id."""
-    text = re.sub(r"[^a-z0-9]+", "_", str(text).lower()).strip("_")
-    return text or "item"
-
 
 def assign_ids(items):
     used, out = set(), []

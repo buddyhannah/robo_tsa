@@ -5,6 +5,7 @@ Env keys:
     LLM_TEMPERATURE     optional float
     OLLAMA_BASE_URL
     MISTRAL_API_KEY / MISTRAL_BASE_URL
+    OPENROUTER_API_KEY / OPENROUTER_BASE_URL
     OMNIROUTER_API_KEY / OMNIROUTER_BASE_URL
 """
 from __future__ import annotations
@@ -21,11 +22,13 @@ from langchain_core.runnables import Runnable
 from .backoff import aretry_call, backoff_settings, retry_call
 
 
-SUPPORTED_PROVIDERS = ("ollama", "mistral", "omnirouter")
+SUPPORTED_PROVIDERS = ("ollama", "mistral", "openrouter", "omnirouter")
 DEFAULT_OMNIROUTER_BASE_URL = "http://localhost:20128/v1"
+DEFAULT_OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
 PROVIDER_KEY_VARS = {
     "mistral":    "MISTRAL_API_KEY",
+    "openrouter": "OPENROUTER_API_KEY",
     "omnirouter": "OMNIROUTER_API_KEY",
 }
 
@@ -131,6 +134,10 @@ OMNIROUTER_BASE_URL: str = (
 ).rstrip("/")
 OMNIROUTER_API_KEY: str = _clean(os.getenv("OMNIROUTER_API_KEY"))
 
+OPENROUTER_BASE_URL: str = (
+    _clean(os.getenv("OPENROUTER_BASE_URL")) or DEFAULT_OPENROUTER_BASE_URL
+).rstrip("/")
+OPENROUTER_API_KEY: str = _clean(os.getenv("OPENROUTER_API_KEY"))
 
 # ---------------------------------------------------------------------------
 # OmniRoute bootstrap
@@ -358,6 +365,21 @@ def _build_one(spec: str, temperature, **kwargs):
         from langchain_mistralai import ChatMistralAI
         return ChatMistralAI(model=model, temperature=temperature, **kwargs)
 
+    if provider == "openrouter":
+        from langchain_openai import ChatOpenAI
+        if not OPENROUTER_API_KEY:
+            raise ValueError(
+                "OPENROUTER_API_KEY is not set but LLM_MODELS contains "
+                "an openrouter/* spec"
+            )
+        return ChatOpenAI(
+            model=model,
+            temperature=temperature,
+            base_url=OPENROUTER_BASE_URL,
+            api_key=OPENROUTER_API_KEY,
+            **kwargs,
+        )
+    
     if provider == "omnirouter":
         from langchain_openai import ChatOpenAI
         return ChatOpenAI(
