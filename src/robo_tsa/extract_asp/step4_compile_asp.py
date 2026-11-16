@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
+"""Run step4.
+
+Compile structured rules JSON into ASP encoding.lp + rules.lp.
 """
-Stage 4 - compile rules to ASP."""
 import json, sys
 from pathlib import Path
 

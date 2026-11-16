@@ -10,8 +10,14 @@ from robo_tsa.utils.config import (
 from robo_tsa.extract_asp.step4_compile_asp import main as compile_main
 
 
+def _summary() -> str:
+    """First non-empty paragraph of __doc__, safe for one-line docstrings."""
+    doc = (__doc__ or "").strip()
+    return doc.split("\n\n", 1)[0].splitlines()[0] if doc else ""
+
+
 def cli() -> None:
-    p = argparse.ArgumentParser(description=__doc__.split("\n\n")[1])
+    p = argparse.ArgumentParser(description=_summary())
     p.add_argument("--rules",  default=str(RULES_FILE),
                    help="structured rules JSON (default: config.RULES_FILE)")
     p.add_argument("--schema", default=str(ATTRIBUTES_FILE),
@@ -25,6 +31,7 @@ def cli() -> None:
     schema_path = Path(a.schema)
     out_dir     = Path(a.out)
 
+    # TSA answer table is mandatory — always taken from config
     if not TSA_ITEMS_FILE.exists():
         sys.exit(f"tsa_all file is required but missing: {TSA_ITEMS_FILE}")
     if not rules_path.exists():

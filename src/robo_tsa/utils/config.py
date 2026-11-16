@@ -19,6 +19,7 @@ from robo_tsa.llm_config import (
 # FILE PATHS
 # ---------------------------------------
 DATA_DIR = PROJECT_ROOT / "input"
+TEST_DIR = PROJECT_ROOT / "test"
 
 _ARTIFACTS_BASE = (PROJECT_ROOT / "artifacts").resolve()
 
@@ -73,8 +74,8 @@ RULES_LP_FILE = ASP_DIR / "rules.lp"
 SCENARIO_FILE = ASP_DIR / "scenario.lp"
 
 # Test generation / querying
-TEST_QUESTIONS_FILE = DATA_DIR / "test_questions.json"
-TEST_ANSWERS_FILE   = DATA_DIR / "test_answers.json"
+TEST_QUESTIONS_FILE = TEST_DIR / "test_questions.json"
+TEST_ANSWERS_FILE   = TEST_DIR / "test_answers.json"
 
 
 # ---------------------------------------
