@@ -193,7 +193,8 @@
       ],
       "applies_to": [
         "pepper_spray",
-        "self_defense_sprays"
+        "self_defense_sprays",
+        "tear_gas"
       ],
       "description": "CS/CN tear gas content, in percent."
     },

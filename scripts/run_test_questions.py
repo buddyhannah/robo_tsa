@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 """
-Generate test questions from source data, then answer each one with the ASP
+Generate (or reuse) test questions, then answer each one with the ASP
 query engine (clingo).
+
+Behavior
+--------
+  default         reuse the cached questions file at --questions-out if it
+                  exists; generate a fresh set only when it is missing.
+  --regenerate    always generate a fresh test set, overwriting the cache.
 
 Steps
 -----
-  1. run create_test.generate_test_questions.main() to build questions
+  1. ensure a questions file exists (regenerate if --regenerate, or if the
+     cached file is missing)
   2. for each question, translate its scenario to ASP and solve
      (encoding.lp + rules.lp from ASP_DIR + the scenario)
-  3. write the questions, now with filled `answer`, to TEST_ANSWERS_FILE
+  3. write the questions, now with filled `answer`, to --answers-out
 
 All paths default to robo_tsa.utils.config; override on the CLI.
 
@@ -20,8 +27,9 @@ Prerequisites
 
 Usage
 -----
-  python scripts/run_test_questions.py
-  python scripts/run_test_questions.py --n 100 --seed 7
+  python scripts/run_test_questions.py                     # reuse cache
+  python scripts/run_test_questions.py --regenerate        # new set
+  python scripts/run_test_questions.py --regenerate --n 100 --seed 7
   python scripts/run_test_questions.py --asp /tmp/asp --questions-out q.json
 """
 import argparse
@@ -40,7 +48,7 @@ from robo_tsa.query import query as qry
 
 
 # ═══════════════════════════════════════════════════════════════════════
-# STEP 1: generate
+# STEP 1: generate (only when needed)
 # ═══════════════════════════════════════════════════════════════════════
 def run_generate(cli) -> Path:
     """Call generate_test_questions.main() with config-backed defaults."""
@@ -64,6 +72,25 @@ def run_generate(cli) -> Path:
     )
     gen.main(gen_args)
     return questions_out
+
+
+def ensure_questions(cli) -> Path:
+    """Return the questions file, generating one only when required.
+
+    - --regenerate given          -> build a new set (overwrites cache)
+    - cache exists (default path) -> reuse it
+    - cache missing               -> build one (so a fresh checkout works)
+    """
+    qpath = Path(cli.questions_out)
+    if cli.regenerate:
+        print(f"=== Step 1: regenerating test questions -> {qpath} ===")
+        return run_generate(cli)
+    if qpath.exists():
+        print(f"=== Step 1: reusing cached questions at {qpath} "
+              f"(pass --regenerate to build a fresh set) ===")
+        return qpath
+    print(f"=== Step 1: no cached questions at {qpath}; generating new set ===")
+    return run_generate(cli)
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -135,7 +162,11 @@ def main():
     p.add_argument("--questions-out", default=str(TEST_QUESTIONS_FILE))
     p.add_argument("--answers-out",   default=str(TEST_ANSWERS_FILE))
 
-    # generation knobs (mirrored from generate_test_questions.py)
+    # regeneration toggle (default = reuse cached questions if present)
+    p.add_argument("--regenerate", action="store_true",
+                   help="generate a fresh test set even if --questions-out exists")
+
+    # generation knobs (only used with --regenerate, or when the cache is missing)
     p.add_argument("--n", type=int, default=50)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--mix", default="complete=0.35,edge=0.35,missing=0.3")
@@ -150,8 +181,7 @@ def main():
 
     a = p.parse_args()
 
-    print("=== Step 1: generating test questions ===")
-    qpath = run_generate(a)
+    qpath = ensure_questions(a)
 
     print("\n=== Step 2: answering questions with the ASP engine ===")
     apath = run_answer(a, qpath)
