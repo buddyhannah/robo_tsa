@@ -8,6 +8,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from robo_tsa.utils.models import model_help, model_spec
+
 STAGES = [
     "robo_tsa.extract_asp.step1_dedupe_sentences",
     "robo_tsa.extract_asp.step2_decompose_sentences",
@@ -54,6 +56,7 @@ def parse_args() -> argparse.Namespace:
             "with '~', or contain '..'."
         ),
     )
+    parser.add_argument("--model", default=None, help=model_help())
     return parser.parse_args()
 
 
@@ -71,6 +74,11 @@ def main() -> None:
     else:
         os.environ.pop(ENV_ARTIFACTS_EXT, None)
         print("[run_pipeline] artifacts → artifacts", flush=True)
+
+    # Stages run as subprocesses and inherit this env, overriding .env
+    if args.model:
+        os.environ["LLM_MODELS"] = model_spec(args.model)
+        print(f"[run_pipeline] model → {os.environ['LLM_MODELS']}", flush=True)
 
     for n, module in enumerate(STAGES, 1):
         print(f"\n=== Stage {n}/{len(STAGES)}: {module} ===", flush=True)
