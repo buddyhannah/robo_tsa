@@ -2,7 +2,7 @@
   "questions": [
     {
       "id": "q016",
-      "question": "",
+      "question": "I am flying to New York next weekend to visit my brother. I have packed a BB gun in my carry-on as a birthday gift for him. Am I allowed to bring it?",
       "answer": [
         {
           "item": "bb_guns_1",
@@ -24,7 +24,7 @@
     },
     {
       "id": "q017",
-      "question": "",
+      "question": "Can I pack one spare CO2 cartridge for an inflatable life vest in my checked bag without bringing the life vest?",
       "answer": [
         {
           "item": "co2_cartridge_for_life_vest_1",
@@ -55,7 +55,7 @@
     },
     {
       "id": "q018",
-      "question": "",
+      "question": "I need to travel with a permeation device for calibrating air quality. It contains 2 ml of hazardous material and weighs 31 kg with its packaging. Can I bring it in my carry-on or checked baggage?",
       "answer": [
         {
           "item": "permeation_devices_for_calibrating_air_quality_1",
@@ -107,7 +107,7 @@
     },
     {
       "id": "q019",
-      "question": "",
+      "question": "I am going to Arizona for a three-day vacation. My hotel room might be too warm, so I want to bring a small plug-in electric fan in my carry-on. It fits under the airplane seat. Is this allowed?",
       "answer": [
         {
           "item": "electric_fans_1",
@@ -121,7 +121,7 @@
     },
     {
       "id": "q020",
-      "question": "",
+      "question": "I am traveling with my baby and have packed a 6 oz jar of baby food, some medical masks, a pillow, and a solid candle in my checked suitcase. Are these items allowed?",
       "answer": [
         {
           "item": "baby_food_1",
@@ -167,7 +167,7 @@
     },
     {
       "id": "q021",
-      "question": "",
+      "question": "I have three spare 120 Wh lithium-ion batteries for my professional camera. I have received airline approval to transport the batteries. Can I bring all three batteries in my carry-on?",
       "answer": [
         {
           "item": "lithium_batteries_with_more_than_100_watt_hours_1",
@@ -206,43 +206,21 @@
     },
     {
       "id": "q022",
-      "question": "",
+      "question": "Can I bring an electronic cigarette with a built-in 10 Wh lithium-ion battery in my carry-on? I have locked the power button to prevent it from turning on accidentally.",
       "answer": [
         {
           "item": "electronic_cigarettes_and_vaping_devices_1",
           "bag": "carry_on",
-          "verdict": "undetermined",
+          "verdict": "allowed",
           "violated": [],
-          "unsure": [
-            {
-              "rule": "r0036",
-              "action": "forbid",
-              "evidence": [
-                "s080",
-                "s081"
-              ],
-              "unmapped": [],
-              "conditions": [
-                {
-                  "attr": "lithium_content",
-                  "op": ">",
-                  "value": 2,
-                  "unit": "grams",
-                  "scope": "item"
-                }
-              ],
-              "missing": [
-                "lithium_content"
-              ]
-            }
-          ],
+          "unsure": [],
           "caveats": []
         }
       ]
     },
     {
       "id": "q023",
-      "question": "",
+      "question": "I drained the gasoline from my leaf blower, but there are still traces of fuel inside the engine. Can I pack it in my checked suitcase?",
       "answer": [
         {
           "item": "engine_powered_equipment_with_residual_fuel_1",
@@ -264,7 +242,7 @@
     },
     {
       "id": "q024",
-      "question": "",
+      "question": "I removed a 15 Wh lithium-ion battery from my camera and covered its terminals to prevent a short circuit. Can I pack the spare battery in my carry-on or checked bag?",
       "answer": [
         {
           "item": "lithium_batteries_with_100_watt_hours_or_less_in_a_device_1",
@@ -305,7 +283,7 @@
     },
     {
       "id": "q025",
-      "question": "",
+      "question": "I have some used medical syringes in a soft plastic bag. I do not have a sharps disposal container or any other hard-sided container. Can I bring them in my carry-on?",
       "answer": [
         {
           "item": "used_syringes_1",
@@ -336,7 +314,7 @@
     },
     {
       "id": "q026",
-      "question": "",
+      "question": "I bought a new engine piston for my car. It has no gasoline or oil on it. My friend packed it for me, and I do not know whether it is in its original box. Can I bring it in my checked baggage?",
       "answer": [
         {
           "item": "car_parts_1",
@@ -376,7 +354,7 @@
     },
     {
       "id": "q027",
-      "question": "",
+      "question": "I bought a sealed 50 ml bottle of 151-proof rum containing 75.5% alcohol as a souvenir. It fits inside my quart-sized liquids bag. Can I bring it in my carry-on or checked baggage?",
       "answer": [
         {
           "item": "alcoholic_beverages_over_140_proof_1",
@@ -414,7 +392,7 @@
     },
     {
       "id": "q028",
-      "question": "",
+      "question": "I am traveling to Colorado for a camping trip with my friends. I want to bring a six-inch multi-tool that has pliers, a screwdriver, and a folding knife blade in my carry-on. Is this allowed?",
       "answer": [
         {
           "item": "multi_tools_1",
@@ -463,7 +441,7 @@
     },
     {
       "id": "q029",
-      "question": "",
+      "question": "I am packing for a family trip. My checked suitcase contains a 150 ml bottle of breast milk, shoe inserts, disinfecting wipes, and a sleeping bag. Are all these items allowed in checked baggage?",
       "answer": [
         {
           "item": "breast_milk_1",
@@ -509,7 +487,7 @@
     },
     {
       "id": "q030",
-      "question": "",
+      "question": "I have two 59 ml containers of pepper spray. Both contain 1 percent tear gas by mass and have safety mechanisms to prevent accidental discharge. Can I bring both containers in my checked baggage?",
       "answer": [
         {
           "item": "pepper_spray_1",

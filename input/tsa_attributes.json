@@ -249,7 +249,8 @@
       ],
       "applies_to": [
         "battery_powered_wheel_chairs_and_mobility_devices",
-        "lithium_batteries_with_more_than_100_watt_hours"
+        "lithium_batteries_with_more_than_100_watt_hours",
+        "electronic_cigarettes_and_vaping_devices"
       ],
       "description": "Chemistry of the battery in, or being, the item."
     },
@@ -770,11 +771,21 @@
     }
   },
   "implied_attributes": {
-    "baby_food":        {"medically_necessary": true},
-    "baby_formula":     {"medically_necessary": true},
-    "breast_milk":      {"medically_necessary": true},
-    "juice_for_babies": {"medically_necessary": true},
-    "water_for_babies": {"medically_necessary": true}
+    "baby_food": {
+      "medically_necessary": true
+    },
+    "baby_formula": {
+      "medically_necessary": true
+    },
+    "breast_milk": {
+      "medically_necessary": true
+    },
+    "juice_for_babies": {
+      "medically_necessary": true
+    },
+    "water_for_babies": {
+      "medically_necessary": true
+    }
   },
   "definitions": {
     "liquid_limit_violation": {

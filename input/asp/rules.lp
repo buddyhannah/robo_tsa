@@ -566,9 +566,13 @@ rule(r0035). raction(r0035,forbid).
 rbag(r0035,carry_on).
 ritem(r0035,electronic_cigarettes_and_vaping_devices).
 ncond(r0035,1).
-lattr(l49,watt_hours).
-lcmp(l49,gt,100000).
+lattr(l49,battery_chemistry).
+lcmp(l49,eq,lithium_ion).
 rc_leaf(r0035,1,l49).
+ncond(r0035,2).
+lattr(l50,watt_hours).
+lcmp(l50,gt,100000).
+rc_leaf(r0035,2,l50).
 evidence(r0035,"s080").
 evidence(r0035,"s081").
 
@@ -576,9 +580,13 @@ rule(r0036). raction(r0036,forbid).
 rbag(r0036,carry_on).
 ritem(r0036,electronic_cigarettes_and_vaping_devices).
 ncond(r0036,1).
-lattr(l50,lithium_content).
-lcmp(l50,gt,2000).
-rc_leaf(r0036,1,l50).
+lattr(l51,battery_chemistry).
+lcmp(l51,eq,lithium_metal).
+rc_leaf(r0036,1,l51).
+ncond(r0036,2).
+lattr(l52,lithium_content).
+lcmp(l52,gt,2000).
+rc_leaf(r0036,2,l52).
 evidence(r0036,"s080").
 evidence(r0036,"s081").
 
@@ -586,18 +594,18 @@ rule(r0037). raction(r0037,forbid).
 rbag(r0037,carry_on).
 ritem(r0037,lighters_arc_lighters_electronic_lighters_e_lighters).
 ncond(r0037,1).
-lattr(l51,activation_protected).
-lcmp(l51,eq,false).
-rc_leaf(r0037,1,l51).
+lattr(l53,activation_protected).
+lcmp(l53,eq,false).
+rc_leaf(r0037,1,l53).
 evidence(r0037,"s132").
 
 rule(r0038). raction(r0038,forbid).
 rbag(r0038,carry_on).
 ritem(r0038,lighters_arc_lighters_electronic_lighters_e_lighters).
 ncond(r0038,1).
-lattr(l52,watt_hours).
-lcmp(l52,gt,100000).
-rc_leaf(r0038,1,l52).
+lattr(l54,watt_hours).
+lcmp(l54,gt,100000).
+rc_leaf(r0038,1,l54).
 evidence(r0038,"s081").
 evidence(r0038,"s132").
 
@@ -605,9 +613,9 @@ rule(r0039). raction(r0039,forbid).
 rbag(r0039,carry_on).
 ritem(r0039,lighters_arc_lighters_electronic_lighters_e_lighters).
 ncond(r0039,1).
-lattr(l53,lithium_content).
-lcmp(l53,gt,2000).
-rc_leaf(r0039,1,l53).
+lattr(l55,lithium_content).
+lcmp(l55,gt,2000).
+rc_leaf(r0039,1,l55).
 evidence(r0039,"s081").
 evidence(r0039,"s132").
 
@@ -617,9 +625,9 @@ ritem(r0040,butane_curling_irons_cordless).
 ritem(r0040,curling_iron_cordless).
 ritem(r0040,hair_straightener_flat_iron_cordless).
 ncond(r0040,1).
-lattr(l54,activation_protected).
-lcmp(l54,eq,false).
-rc_leaf(r0040,1,l54).
+lattr(l56,activation_protected).
+lcmp(l56,eq,false).
+rc_leaf(r0040,1,l56).
 evidence(r0040,"s044").
 evidence(r0040,"s045").
 evidence(r0040,"s066").
@@ -629,18 +637,18 @@ rule(r0041). raction(r0041,forbid).
 rbag(r0041,carry_on).
 ritem(r0041,fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_gases_or_water_reactive_material).
 ncond(r0041,1).
-lattr(l55,quantity).
-lcmp(l55,gt,2000).
-rc_agg(r0041,1,l55,sum,passenger).
+lattr(l57,quantity).
+lcmp(l57,gt,2000).
+rc_agg(r0041,1,l57,sum,passenger).
 evidence(r0041,"s105").
 
 rule(r0042). raction(r0042,forbid).
 rbag(r0042,carry_on).
 ritem(r0042,fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_gases_or_water_reactive_material).
 ncond(r0042,1).
-lattr(l56,fuel_cell_marked).
-lcmp(l56,eq,false).
-rc_leaf(r0042,1,l56).
+lattr(l58,fuel_cell_marked).
+lcmp(l58,eq,false).
+rc_leaf(r0042,1,l58).
 evidence(r0042,"s105").
 
 rule(r0043). raction(r0043,forbid).
@@ -648,40 +656,40 @@ rbag(r0043,carry_on).
 rbag(r0043,checked).
 ritem(r0043,fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_liquid_corrosive_material).
 ncond(r0043,1).
-lattr(l57,quantity).
-lcmp(l57,gt,2000).
-rc_agg(r0043,1,l57,sum,passenger).
+lattr(l59,quantity).
+lcmp(l59,gt,2000).
+rc_agg(r0043,1,l59,sum,passenger).
 evidence(r0043,"s106").
 
 rule(r0044). raction(r0044,forbid).
 rbag(r0044,checked).
 ritem(r0044,liquid_nitrogen_in_a_dry_shipper).
 ncond(r0044,1).
-lattr(l58,in_dry_shipper).
-lcmp(l58,eq,false).
-rc_leaf(r0044,1,l58).
+lattr(l60,in_dry_shipper).
+lcmp(l60,eq,false).
+rc_leaf(r0044,1,l60).
 evidence(r0044,"s135").
 
 rule(r0045). raction(r0045,forbid).
 rbag(r0045,checked).
 ritem(r0045,lithium_batteries_with_100_watt_hours_or_less_in_a_device).
 ncond(r0045,1).
-lattr(l59,battery_installed).
-lcmp(l59,eq,false).
-rc_leaf(r0045,1,l59).
+lattr(l61,battery_installed).
+lcmp(l61,eq,false).
+rc_leaf(r0045,1,l61).
 evidence(r0045,"s136").
 
 rule(r0046). raction(r0046,forbid).
 rbag(r0046,carry_on).
 ritem(r0046,lithium_batteries_with_more_than_100_watt_hours).
 ncond(r0046,1).
-lattr(l60,battery_chemistry).
-lcmp(l60,eq,lithium_ion).
-rc_leaf(r0046,1,l60).
+lattr(l62,battery_chemistry).
+lcmp(l62,eq,lithium_ion).
+rc_leaf(r0046,1,l62).
 ncond(r0046,2).
-lattr(l61,airline_approval).
-lcmp(l61,eq,false).
-rc_leaf(r0046,2,l61).
+lattr(l63,airline_approval).
+lcmp(l63,eq,false).
+rc_leaf(r0046,2,l63).
 evidence(r0046,"s136").
 evidence(r0046,"s138").
 
@@ -689,39 +697,39 @@ rule(r0047). raction(r0047,forbid).
 rbag(r0047,carry_on).
 ritem(r0047,lithium_batteries_with_more_than_100_watt_hours).
 ncond(r0047,1).
-lattr(l62,battery_chemistry).
-lcmp(l62,eq,lithium_ion).
-rc_leaf(r0047,1,l62).
+lattr(l64,battery_chemistry).
+lcmp(l64,eq,lithium_ion).
+rc_leaf(r0047,1,l64).
 ncond(r0047,2).
-lattr(l63,watt_hours).
-lcmp(l63,gt,160000).
-rc_leaf(r0047,2,l63).
+lattr(l65,watt_hours).
+lcmp(l65,gt,160000).
+rc_leaf(r0047,2,l65).
 evidence(r0047,"s138").
 
 rule(r0048). raction(r0048,forbid).
 rbag(r0048,carry_on).
 ritem(r0048,lithium_batteries_with_more_than_100_watt_hours).
 ncond(r0048,1).
-lattr(l64,battery_chemistry).
-lcmp(l64,eq,lithium_ion).
-rc_leaf(r0048,1,l64).
+lattr(l66,battery_chemistry).
+lcmp(l66,eq,lithium_ion).
+rc_leaf(r0048,1,l66).
 ncond(r0048,2).
-lattr(l65,quantity).
-lcmp(l65,gt,2000).
-rc_agg(r0048,2,l65,sum,passenger).
+lattr(l67,quantity).
+lcmp(l67,gt,2000).
+rc_agg(r0048,2,l67,sum,passenger).
 evidence(r0048,"s138").
 
 rule(r0049). raction(r0049,forbid).
 rbag(r0049,carry_on).
 ritem(r0049,lithium_batteries_with_more_than_100_watt_hours).
 ncond(r0049,1).
-lattr(l66,battery_chemistry).
-lcmp(l66,eq,lithium_metal).
-rc_leaf(r0049,1,l66).
+lattr(l68,battery_chemistry).
+lcmp(l68,eq,lithium_metal).
+rc_leaf(r0049,1,l68).
 ncond(r0049,2).
-lattr(l67,airline_approval).
-lcmp(l67,eq,false).
-rc_leaf(r0049,2,l67).
+lattr(l69,airline_approval).
+lcmp(l69,eq,false).
+rc_leaf(r0049,2,l69).
 evidence(r0049,"s136").
 evidence(r0049,"s138").
 
@@ -729,26 +737,26 @@ rule(r0050). raction(r0050,forbid).
 rbag(r0050,carry_on).
 ritem(r0050,lithium_batteries_with_more_than_100_watt_hours).
 ncond(r0050,1).
-lattr(l68,battery_chemistry).
-lcmp(l68,eq,lithium_metal).
-rc_leaf(r0050,1,l68).
+lattr(l70,battery_chemistry).
+lcmp(l70,eq,lithium_metal).
+rc_leaf(r0050,1,l70).
 ncond(r0050,2).
-lattr(l69,lithium_content).
-lcmp(l69,gt,8000).
-rc_leaf(r0050,2,l69).
+lattr(l71,lithium_content).
+lcmp(l71,gt,8000).
+rc_leaf(r0050,2,l71).
 evidence(r0050,"s138").
 
 rule(r0051). raction(r0051,forbid).
 rbag(r0051,carry_on).
 ritem(r0051,lithium_batteries_with_more_than_100_watt_hours).
 ncond(r0051,1).
-lattr(l70,battery_chemistry).
-lcmp(l70,eq,lithium_metal).
-rc_leaf(r0051,1,l70).
+lattr(l72,battery_chemistry).
+lcmp(l72,eq,lithium_metal).
+rc_leaf(r0051,1,l72).
 ncond(r0051,2).
-lattr(l71,quantity).
-lcmp(l71,gt,2000).
-rc_agg(r0051,2,l71,sum,passenger).
+lattr(l73,quantity).
+lcmp(l73,gt,2000).
+rc_agg(r0051,2,l73,sum,passenger).
 evidence(r0051,"s138").
 
 rule(r0052). raction(r0052,forbid).
@@ -756,9 +764,9 @@ rbag(r0052,carry_on).
 rbag(r0052,checked).
 ritem(r0052,non_spillable_wet_batteries).
 ncond(r0052,1).
-lattr(l72,voltage).
-lcmp(l72,gt,12000).
-rc_leaf(r0052,1,l72).
+lattr(l74,voltage).
+lcmp(l74,gt,12000).
+rc_leaf(r0052,1,l74).
 evidence(r0052,"s157").
 
 rule(r0053). raction(r0053,forbid).
@@ -766,9 +774,9 @@ rbag(r0053,carry_on).
 rbag(r0053,checked).
 ritem(r0053,non_spillable_wet_batteries).
 ncond(r0053,1).
-lattr(l73,watt_hours).
-lcmp(l73,gt,100000).
-rc_leaf(r0053,1,l73).
+lattr(l75,watt_hours).
+lcmp(l75,gt,100000).
+rc_leaf(r0053,1,l75).
 evidence(r0053,"s157").
 
 rule(r0054). raction(r0054,forbid).
@@ -776,13 +784,13 @@ rbag(r0054,carry_on).
 rbag(r0054,checked).
 ritem(r0054,non_spillable_wet_batteries).
 ncond(r0054,1).
-lattr(l74,battery_installed).
-lcmp(l74,eq,false).
-rc_leaf(r0054,1,l74).
+lattr(l76,battery_installed).
+lcmp(l76,eq,false).
+rc_leaf(r0054,1,l76).
 ncond(r0054,2).
-lattr(l75,quantity).
-lcmp(l75,gt,2000).
-rc_agg(r0054,2,l75,sum,passenger).
+lattr(l77,quantity).
+lcmp(l77,gt,2000).
+rc_agg(r0054,2,l77,sum,passenger).
 evidence(r0054,"s157").
 
 rule(r0055). raction(r0055,forbid).
@@ -790,22 +798,22 @@ rbag(r0055,carry_on).
 rbag(r0055,checked).
 ritem(r0055,non_spillable_wet_batteries).
 ncond(r0055,1).
-lattr(l76,activation_protected).
-lcmp(l76,eq,false).
-rc_leaf(r0055,1,l76).
+lattr(l78,activation_protected).
+lcmp(l78,eq,false).
+rc_leaf(r0055,1,l78).
 evidence(r0055,"s157").
 
 rule(r0056). raction(r0056,forbid).
 rbag(r0056,checked).
 ritem(r0056,power_tools).
 ncond(r0056,1).
-lattr(l77,battery_installed).
-lcmp(l77,eq,true).
-rc_leaf(r0056,1,l77).
+lattr(l79,battery_installed).
+lcmp(l79,eq,true).
+rc_leaf(r0056,1,l79).
 ncond(r0056,2).
-lattr(l78,activation_protected).
-lcmp(l78,eq,false).
-rc_leaf(r0056,2,l78).
+lattr(l80,activation_protected).
+lcmp(l80,eq,false).
+rc_leaf(r0056,2,l80).
 evidence(r0056,"s170").
 
 rule(r0057). raction(r0057,forbid).
@@ -814,9 +822,9 @@ ritem(r0057,firearms_firearm_silencers_suppressors).
 ritem(r0057,rifles).
 ritem(r0057,starter_pistols).
 ncond(r0057,1).
-lattr(l79,unloaded).
-lcmp(l79,eq,false).
-rc_leaf(r0057,1,l79).
+lattr(l81,unloaded).
+lcmp(l81,eq,false).
+rc_leaf(r0057,1,l81).
 evidence(r0057,"s095").
 evidence(r0057,"s176").
 evidence(r0057,"s194").
@@ -827,9 +835,9 @@ ritem(r0058,firearms_firearm_silencers_suppressors).
 ritem(r0058,rifles).
 ritem(r0058,starter_pistols).
 ncond(r0058,1).
-lattr(l80,locked_hard_case).
-lcmp(l80,eq,false).
-rc_leaf(r0058,1,l80).
+lattr(l82,locked_hard_case).
+lcmp(l82,eq,false).
+rc_leaf(r0058,1,l82).
 evidence(r0058,"s095").
 evidence(r0058,"s176").
 evidence(r0058,"s194").
@@ -840,9 +848,9 @@ ritem(r0059,firearms_firearm_silencers_suppressors).
 ritem(r0059,rifles).
 ritem(r0059,starter_pistols).
 ncond(r0059,1).
-lattr(l81,declared_to_airline).
-lcmp(l81,eq,false).
-rc_leaf(r0059,1,l81).
+lattr(l83,declared_to_airline).
+lcmp(l83,eq,false).
+rc_leaf(r0059,1,l83).
 evidence(r0059,"s095").
 evidence(r0059,"s176").
 evidence(r0059,"s194").
@@ -851,36 +859,36 @@ rule(r0060). raction(r0060,forbid).
 rbag(r0060,checked).
 ritem(r0060,ammunition).
 ncond(r0060,1).
-lattr(l82,protective_packaging).
-lcmp(l82,eq,false).
-rc_leaf(r0060,1,l82).
+lattr(l84,protective_packaging).
+lcmp(l84,eq,false).
+rc_leaf(r0060,1,l84).
 evidence(r0060,"s010").
 
 rule(r0061). raction(r0061,forbid).
 rbag(r0061,checked).
 ritem(r0061,stun_guns_shocking_devices).
 ncond(r0061,1).
-lattr(l83,activation_protected).
-lcmp(l83,eq,false).
-rc_leaf(r0061,1,l83).
+lattr(l85,activation_protected).
+lcmp(l85,eq,false).
+rc_leaf(r0061,1,l85).
 evidence(r0061,"s196").
 
 rule(r0062). raction(r0062,forbid).
 rbag(r0062,carry_on).
 ritem(r0062,shell_casings).
 ncond(r0062,1).
-lattr(l84,projectile_intact).
-lcmp(l84,eq,true).
-rc_leaf(r0062,1,l84).
+lattr(l86,projectile_intact).
+lcmp(l86,eq,true).
+rc_leaf(r0062,1,l86).
 evidence(r0062,"s185").
 
 rule(r0063). raction(r0063,forbid).
 rbag(r0063,carry_on).
 ritem(r0063,shell_casings).
 ncond(r0063,1).
-lattr(l85,primer_intact).
-lcmp(l85,eq,true).
-rc_leaf(r0063,1,l85).
+lattr(l87,primer_intact).
+lcmp(l87,eq,true).
+rc_leaf(r0063,1,l87).
 evidence(r0063,"s185").
 
 rule(r0064). raction(r0064,forbid).
@@ -888,9 +896,9 @@ rbag(r0064,checked).
 ritem(r0064,pepper_spray).
 ritem(r0064,self_defense_sprays).
 ncond(r0064,1).
-lattr(l86,container_volume).
-lcmp(l86,gt,118000).
-rc_leaf(r0064,1,l86).
+lattr(l88,container_volume).
+lcmp(l88,gt,118000).
+rc_leaf(r0064,1,l88).
 evidence(r0064,"s160").
 
 rule(r0065). raction(r0065,forbid).
@@ -898,9 +906,9 @@ rbag(r0065,checked).
 ritem(r0065,pepper_spray).
 ritem(r0065,self_defense_sprays).
 ncond(r0065,1).
-lattr(l87,activation_protected).
-lcmp(l87,eq,false).
-rc_leaf(r0065,1,l87).
+lattr(l89,activation_protected).
+lcmp(l89,eq,false).
+rc_leaf(r0065,1,l89).
 evidence(r0065,"s160").
 
 rule(r0066). raction(r0066,forbid).
@@ -908,9 +916,9 @@ rbag(r0066,checked).
 ritem(r0066,pepper_spray).
 ritem(r0066,self_defense_sprays).
 ncond(r0066,1).
-lattr(l88,tear_gas_pct).
-lcmp(l88,gt,2000).
-rc_leaf(r0066,1,l88).
+lattr(l90,tear_gas_pct).
+lcmp(l90,gt,2000).
+rc_leaf(r0066,1,l90).
 evidence(r0066,"s160").
 evidence(r0066,"s198").
 
@@ -919,9 +927,9 @@ rbag(r0067,checked).
 ritem(r0067,pepper_spray).
 ritem(r0067,self_defense_sprays).
 ncond(r0067,1).
-lattr(l89,quantity).
-lcmp(l89,gt,1000).
-rc_agg(r0067,1,l89,sum,passenger).
+lattr(l91,quantity).
+lcmp(l91,gt,1000).
+rc_agg(r0067,1,l91,sum,passenger).
 evidence(r0067,"s160").
 
 rule(r0068). raction(r0068,forbid).
@@ -929,9 +937,9 @@ rbag(r0068,carry_on).
 ritem(r0068,insulin_pumps_and_glucose_monitors).
 ritem(r0068,unused_syringes).
 ncond(r0068,1).
-lattr(l90,with_medication).
-lcmp(l90,eq,false).
-rc_leaf(r0068,1,l90).
+lattr(l92,with_medication).
+lcmp(l92,eq,false).
+rc_leaf(r0068,1,l92).
 evidence(r0068,"s029").
 evidence(r0068,"s205").
 
@@ -939,27 +947,27 @@ rule(r0069). raction(r0069,forbid).
 rbag(r0069,carry_on).
 ritem(r0069,used_syringes).
 ncond(r0069,1).
-lattr(l91,sharps_container).
-lcmp(l91,eq,false).
-rc_leaf(r0069,1,l91).
+lattr(l93,sharps_container).
+lcmp(l93,eq,false).
+rc_leaf(r0069,1,l93).
 evidence(r0069,"s206").
 
 rule(r0070). raction(r0070,forbid).
 rbag(r0070,checked).
 ritem(r0070,biological_specimens_non_infectious_in_preservative_solutions).
 ncond(r0070,1).
-lattr(l92,container_volume).
-lcmp(l92,gt,30000).
-rc_leaf(r0070,1,l92).
+lattr(l94,container_volume).
+lcmp(l94,gt,30000).
+rc_leaf(r0070,1,l94).
 evidence(r0070,"s025").
 
 rule(r0071). raction(r0071,forbid).
 rbag(r0071,checked).
 ritem(r0071,biological_specimens_non_infectious_in_preservative_solutions).
 ncond(r0071,1).
-lattr(l93,net_volume).
-lcmp(l93,gt,1000000).
-rc_leaf(r0071,1,l93).
+lattr(l95,net_volume).
+lcmp(l95,gt,1000000).
+rc_leaf(r0071,1,l95).
 rule_unmapped(r0071,"limit is per outer package").
 evidence(r0071,"s025").
 
@@ -967,18 +975,18 @@ rule(r0072). raction(r0072,forbid).
 rbag(r0072,checked).
 ritem(r0072,permeation_devices_for_calibrating_air_quality).
 ncond(r0072,1).
-lattr(l94,net_volume).
-lcmp(l94,gt,2000).
-rc_leaf(r0072,1,l94).
+lattr(l96,net_volume).
+lcmp(l96,gt,2000).
+rc_leaf(r0072,1,l96).
 evidence(r0072,"s161").
 
 rule(r0073). raction(r0073,forbid).
 rbag(r0073,checked).
 ritem(r0073,permeation_devices_for_calibrating_air_quality).
 ncond(r0073,1).
-lattr(l95,net_weight).
-lcmp(l95,gt,30000).
-rc_leaf(r0073,1,l95).
+lattr(l97,net_weight).
+lcmp(l97,gt,30000).
+rc_leaf(r0073,1,l97).
 rule_unmapped(r0073,"limit is device plus packaging weight").
 evidence(r0073,"s161").
 
@@ -986,36 +994,36 @@ rule(r0074). raction(r0074,forbid).
 rbag(r0074,checked).
 ritem(r0074,medical_clinical_thermometer_mercury).
 ncond(r0074,1).
-lattr(l96,protective_packaging).
-lcmp(l96,eq,false).
-rc_leaf(r0074,1,l96).
+lattr(l98,protective_packaging).
+lcmp(l98,eq,false).
+rc_leaf(r0074,1,l98).
 evidence(r0074,"s149").
 
 rule(r0075). raction(r0075,forbid).
 rbag(r0075,checked).
 ritem(r0075,medical_clinical_thermometer_mercury).
 ncond(r0075,1).
-lattr(l97,quantity).
-lcmp(l97,gt,1000).
-rc_agg(r0075,1,l97,sum,passenger).
+lattr(l99,quantity).
+lcmp(l99,gt,1000).
+rc_agg(r0075,1,l99,sum,passenger).
 evidence(r0075,"s149").
 
 rule(r0076). raction(r0076,forbid).
 rbag(r0076,carry_on).
 ritem(r0076,weather_barometer_or_thermometer_mercury).
 ncond(r0076,1).
-lattr(l98,gov_weather_agency_rep).
-lcmp(l98,eq,false).
-rc_leaf(r0076,1,l98).
+lattr(l100,gov_weather_agency_rep).
+lcmp(l100,eq,false).
+rc_leaf(r0076,1,l100).
 evidence(r0076,"s212").
 
 rule(r0077). raction(r0077,forbid).
 rbag(r0077,carry_on).
 ritem(r0077,weather_barometer_or_thermometer_mercury).
 ncond(r0077,1).
-lattr(l99,protective_packaging).
-lcmp(l99,eq,false).
-rc_leaf(r0077,1,l99).
+lattr(l101,protective_packaging).
+lcmp(l101,eq,false).
+rc_leaf(r0077,1,l101).
 evidence(r0077,"s212").
 
 rule(r0078). raction(r0078,forbid).
@@ -1023,10 +1031,10 @@ rbag(r0078,carry_on).
 rbag(r0078,checked).
 ritem(r0078,fresh_fruits_and_vegetables).
 ncond(r0078,1).
-lattr(l100,departs_hi_pr_vi).
-lcmp(l100,eq,true).
-lglobal(l100).
-rc_leaf(r0078,1,l100).
+lattr(l102,departs_hi_pr_vi).
+lcmp(l102,eq,true).
+lglobal(l102).
+rc_leaf(r0078,1,l102).
 evidence(r0078,"s101").
 
 rule(r0079). raction(r0079,forbid).
@@ -1034,9 +1042,9 @@ rbag(r0079,carry_on).
 ritem(r0079,fresh_meat_and_seafood).
 ritem(r0079,frozen_food).
 ncond(r0079,1).
-lattr(l101,coolant_frozen_solid).
-lcmp(l101,eq,false).
-rc_leaf(r0079,1,l101).
+lattr(l103,coolant_frozen_solid).
+lcmp(l103,eq,false).
+rc_leaf(r0079,1,l103).
 evidence(r0079,"s103").
 
 rule(r0080). raction(r0080,forbid).
@@ -1046,9 +1054,9 @@ ritem(r0080,dry_ice).
 ritem(r0080,fresh_meat_and_seafood).
 ritem(r0080,frozen_food).
 ncond(r0080,1).
-lattr(l102,dry_ice_weight).
-lcmp(l102,gt,5500).
-rc_agg(r0080,1,l102,sum,passenger).
+lattr(l104,dry_ice_weight).
+lcmp(l104,gt,5500).
+rc_agg(r0080,1,l104,sum,passenger).
 rule_unmapped(r0080,"TSA text says 5 lb on meat/frozen entries and 5.5 lb on dry ice entry; FAA limit is 2.5 kg = 5.5 lb").
 evidence(r0080,"s078").
 evidence(r0080,"s102").
@@ -1058,9 +1066,9 @@ rbag(r0081,carry_on).
 rbag(r0081,checked).
 ritem(r0081,dry_ice).
 ncond(r0081,1).
-lattr(l103,airline_approval).
-lcmp(l103,eq,false).
-rc_leaf(r0081,1,l103).
+lattr(l105,airline_approval).
+lcmp(l105,eq,false).
+rc_leaf(r0081,1,l105).
 evidence(r0081,"s078").
 
 rule(r0082). raction(r0082,forbid).
@@ -1068,9 +1076,9 @@ rbag(r0082,carry_on).
 rbag(r0082,checked).
 ritem(r0082,dry_ice).
 ncond(r0082,1).
-lattr(l104,protective_packaging).
-lcmp(l104,eq,false).
-rc_leaf(r0082,1,l104).
+lattr(l106,protective_packaging).
+lcmp(l106,eq,false).
+rc_leaf(r0082,1,l106).
 rule_unmapped(r0082,"package must be vented and marked").
 evidence(r0082,"s078").
 evidence(r0082,"s102").
@@ -1080,9 +1088,9 @@ rbag(r0083,carry_on).
 ritem(r0083,live_coral).
 ritem(r0083,live_fish).
 ncond(r0083,1).
-lattr(l105,protective_packaging).
-lcmp(l105,eq,false).
-rc_leaf(r0083,1,l105).
+lattr(l107,protective_packaging).
+lcmp(l107,eq,false).
+rc_leaf(r0083,1,l107).
 evidence(r0083,"s139").
 evidence(r0083,"s140").
 
@@ -1091,18 +1099,18 @@ rbag(r0084,carry_on).
 rbag(r0084,checked).
 ritem(r0084,live_lobster).
 ncond(r0084,1).
-lattr(l106,protective_packaging).
-lcmp(l106,eq,false).
-rc_leaf(r0084,1,l106).
+lattr(l108,protective_packaging).
+lcmp(l108,eq,false).
+rc_leaf(r0084,1,l108).
 evidence(r0084,"s141").
 
 rule(r0085). raction(r0085,forbid).
 rbag(r0085,carry_on).
 ritem(r0085,pots_and_pans).
 ncond(r0085,1).
-lattr(l107,cast_iron).
-lcmp(l107,eq,true).
-rc_leaf(r0085,1,l107).
+lattr(l109,cast_iron).
+lcmp(l109,eq,true).
+rc_leaf(r0085,1,l109).
 evidence(r0085,"s169").
 
 rule(tsa_carry_on_forbid_aerosol_insecticide). raction(tsa_carry_on_forbid_aerosol_insecticide,forbid).

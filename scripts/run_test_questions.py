@@ -142,7 +142,7 @@ def run_answer(cli, questions_path: Path) -> Path:
         "questions": [
             {
                 "id": q["id"],
-                "question": q.get("question", q.get("text", "")),
+                "question": q.get("question_nl", q.get("question", q.get("text", ""))),
                 "answer": q.get("answer", [])
             }
             for q in questions
