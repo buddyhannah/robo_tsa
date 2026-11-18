@@ -9,18 +9,22 @@ from pathlib import Path
 from robo_tsa.utils.ids import asp_const, slugify
 from robo_tsa.utils.config import (
     ASP_DIR, ATTRIBUTES_FILE, RULES_FILE, TSA_ITEMS_FILE,
-    BAGS, PASSENGER_LEVEL, SCALE,
+    BAGS, SCALE,
 )
 
 # ═══════════════════════════════════════════════════════════════════════
 # TOP-LEVEL CONSTANTS
 # ═══════════════════════════════════════════════════════════════════════
-# JSON comparison operator -> ASP predicate suffix
+# Maps JSON comparison operators to ASP
 OPS = {"<": "lt", "<=": "le", "=": "eq", "==": "eq",
        ">=": "ge", ">": "gt", "!=": "ne"}
 
-# Accepted unit string -> (dimension, factor-to-canonical).
-# Same dimension = convertible; different dimension = error.
+ACTION_MAP = {
+    "forbid": "forbid",                 # Forbidden under certain conditions
+    "unconditional_permit": "permit",   # Always allowed
+}
+
+# Convert units into same dimension
 UNITS = {
     "ml": ("volume", 1.0), "milliliters": ("volume", 1.0),
     "liters": ("volume", 1000.0), "liter": ("volume", 1000.0), "l": ("volume", 1000.0),
@@ -34,9 +38,9 @@ UNITS = {
 
 
 # ═══════════════════════════════════════════════════════════════════════
-# VALUE ENCODING (shared with query.py)
+# VALUE ENCODING
 # ═══════════════════════════════════════════════════════════════════════
-const = asp_const  # one slug convention used across the whole pipeline
+const = asp_const
 
 
 def unit_factor(unit, canon) -> float:
@@ -53,17 +57,19 @@ def unit_factor(unit, canon) -> float:
 
 
 def encode_value(spec: dict, value, unit=None) -> str:
-    """Turn a JSON value into the ASP atom/number we use for it."""
+    """Turn JSON value into ASP token"""
     if isinstance(value, bool):
         return "true" if value else "false"
     if isinstance(value, (int, float)):
+        # Numbers multiplied by SCALE and converted to canonical units, 
+        # then rounded to int
         canon = (spec.get("unit") or [None])[0]
         return str(int(round(value * unit_factor(unit, canon) * SCALE)))
     return const(value)
 
 
 def q(s) -> str:
-    """Quote a string as an ASP literal (escaping backslashes and quotes)."""
+    """Quote string as ASP literal"""
     return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
@@ -77,7 +83,8 @@ ENCODING = r"""
 
 % ---------- attribute values ----------
 has(S,A,V) :- given(S,A,V).
-has(I,A,V) :- implied(N,A,V), reft(N,I), not given(I,A,_).
+% implied attributes come from schema["implied_attributes"], keyed by item type
+has(I,A,V) :- implied(T,A,V), item_type(I,T), not given(I,A,_).
 
 % ---------- leaf comparisons: true / false / (unknown = neither) ----------
 leaf_true(L,S) :- lcmp(L,eq,V), lattr(L,A), has(S,A,X), X = V.
@@ -156,10 +163,12 @@ fires(R,I,B)   :- applies(R,I,B), #count{ K : ncond(R,K), not cond_t(R,K,I,B) } 
 blocked(R,I,B) :- applies(R,I,B), cond_f(R,K,I,B).
 open(R,I,B)    :- applies(R,I,B), not fires(R,I,B), not blocked(R,I,B).
 
-violation(R,I,B) :- raction(R,forbid),         fires(R,I,B).
-violation(R,I,B) :- raction(R,permit_only_if), blocked(R,I,B).
-unsure(R,I,B)    :- raction(R,forbid),         open(R,I,B).
-unsure(R,I,B)    :- raction(R,permit_only_if), open(R,I,B).
+violation(R,I,B) :- raction(R,forbid), fires(R,I,B).
+unsure(R,I,B)    :- raction(R,forbid), open(R,I,B).
+
+% ---------- permits ----------
+% A permit rule has no conditions, so applies(R,I,B) is enough.
+permitted(I,B) :- raction(R,permit), applies(R,I,B).
 
 % ---------- verdicts ----------
 forbidden(I,B)    :- violation(_,I,B).
@@ -171,6 +180,7 @@ uncovered(I)      :- item(I), not covered(I).
 #show forbidden/2.
 #show undetermined/2.
 #show allowed/2.
+#show permitted/2.
 #show violation/3.
 #show unsure/3.
 #show uncovered/1.
@@ -180,7 +190,6 @@ uncovered(I)      :- item(I), not covered(I).
 # ═══════════════════════════════════════════════════════════════════════
 # TSA_all -> unconditional forbids
 # ═══════════════════════════════════════════════════════════════════════
-
 def _slug_from_entry(entry: dict) -> str:
     """Best-effort slug for a TSA row (item name first, else URL tail)."""
     name = entry.get("item")
@@ -193,7 +202,7 @@ def _slug_from_entry(entry: dict) -> str:
 
 
 def find_unconditional_rules(tsa_entries: list[dict]) -> list[dict]:
-    """Emit unconditional forbid stubs for every plain "No"."""
+    """Emit unconditional stubs: forbid for "No", permit for "Yes"."""
     out: list[dict] = []
     for e in tsa_entries:
         slug = _slug_from_entry(e)
@@ -201,11 +210,16 @@ def find_unconditional_rules(tsa_entries: list[dict]) -> list[dict]:
             continue
         item = const(slug)
         for bag in BAGS:
-            if (e.get(bag) or "").strip().lower() != "no":
+            val = (e.get(bag) or "").strip().lower()
+            if val == "no":
+                action, tag = "forbid", "forbid"
+            elif val == "yes":
+                action, tag = "unconditional_permit", "permit"
+            else:
                 continue
             out.append({
-                "id": f"tsa_{bag}_forbid_{item}",
-                "action": "forbid",
+                "id": f"tsa_{bag}_{tag}_{item}",
+                "action": action,
                 "items": [item],
                 "context": bag,
                 "conditions": [],
@@ -230,21 +244,35 @@ def _unconditional_key(r: dict) -> set[tuple[str, str, str]]:
 
 def merge_tsa_rules(rules: list[dict], tsa_entries: list[dict],
                     known_types: set[str]) -> tuple[list[dict], list[str], int]:
-    """Add TSA-derived unconditional forbids not already covered by rules.json."""
+    """Add TSA-derived unconditional rules not already covered by rules.json."""
     existing: set[tuple[str, str, str]] = set()
+    existing_forbid: set[tuple[str, str]] = set()
     for r in rules:
         existing |= _unconditional_key(r)
+        if r.get("action") == "forbid":
+            existing_forbid |= {(t, b)
+                                for t in r.get("items", [])
+                                for b in _bags_for_ctx(r.get("context", "both"))}
 
     warnings: list[str] = []
     added = 0
     for extra in find_unconditional_rules(tsa_entries):
         item = extra["items"][0]
-        if item not in known_types:
+        action = extra["action"]
+        bag = _bags_for_ctx(extra["context"])[0]
+
+        # A permit is redundant if any forbid rule already covers (item, bag)
+        if action == "unconditional_permit" and (item, bag) in existing_forbid:
+            continue
+
+        # Only warn about unknown types for forbids; a permit IS the model
+        if action == "forbid" and item not in known_types:
             warnings.append(
                 f"TSA type {item!r} is not in the schema's `applies_to` lists; "
                 f"the rule is emitted but won't match unless the scenario uses "
                 f"that item_type"
             )
+
         if _unconditional_key(extra) <= existing:
             continue
         rules.append(extra)
@@ -263,6 +291,11 @@ class Compiler:
     def __init__(self, schema: dict):
         self.attrs = schema["attributes"]
         self.defs = schema.get("definitions", {})
+        self.implied = schema.get("implied_attributes", {})
+        self.passenger_attrs = {
+            name for name, spec in self.attrs.items()
+            if spec.get("level") == "passenger"
+        }
         self.out: list[str] = []
         self.warnings: list[str] = []
         self.n_leaf = self.n_node = 0
@@ -304,7 +337,7 @@ class Compiler:
                 return None
             self.emit(f"lcmp({L},{OPS[op]},{enc}).")
 
-        if a in PASSENGER_LEVEL:
+        if a in self.passenger_attrs:
             self.emit(f"lglobal({L}).")
         return L
 
@@ -323,7 +356,7 @@ class Compiler:
             self.emit(f"nref({N},{const(f['ref'])}).")
         elif "attr" in f:
             f = {**f, "op": f.get("op", "=")}
-            if f.get("scope", "item") != "item" and f["attr"] not in PASSENGER_LEVEL:
+            if f.get("scope", "item") != "item" and f["attr"] not in self.passenger_attrs:
                 self.warn(f"aggregate inside a definition ({f['attr']}) is not "
                           f"supported; treated as unknown")
             else:
@@ -334,10 +367,36 @@ class Compiler:
             self.warn(f"unrecognised definition node {f}")
         return N
 
+    def implied_attributes(self):
+        """Emit `implied(item_type, attr, value)` from schema['implied_attributes']."""
+        self.emit("% ---- implied attributes (schema['implied_attributes']) ----")
+        for item_type, attrs in self.implied.items():
+            for attr_name, value in attrs.items():
+                spec = self.attrs.get(attr_name)
+                if spec is None:
+                    self.warn(f"implied_attributes: unknown attribute "
+                              f"{attr_name!r} for {item_type!r}")
+                    continue
+                try:
+                    enc = encode_value(spec, value)
+                except ValueError as e:
+                    self.warn(f"implied_attributes: {item_type}.{attr_name}: {e}")
+                    continue
+                self.emit(f"implied({const(item_type)},{const(attr_name)},{enc}).")
+        self.emit()
+
     def definitions(self):
         self.emit("% ---- definitions (refs) ----")
         for name, d in self.defs.items():
             n = const(name)
+
+            if "implies" in d:
+                self.warn(f"definition {name!r} has 'implies'; move it to "
+                          f"schema['implied_attributes'] (ignored here)")
+            if "limits" in d:
+                self.warn(f"definition {name!r} has 'limits'; encode as rules "
+                          f"instead (ignored here)")
+
             self.emit(f"% {name}: {d.get('meaning', '')}")
 
             if "formal" in d:
@@ -347,16 +406,6 @@ class Compiler:
                     self.emit(f"refmember({n},{const(t)}).")
             elif "implies" not in d:
                 self.warn(f"definition {name!r} has no formal/items; it is always unknown")
-
-            if "implies" in d:
-                im = d["implies"]
-                spec = self.attrs.get(im["attr"], {})
-                self.emit(f"implied({n},{const(im['attr'])},"
-                          f"{encode_value(spec, im['value'])}).")
-
-            if "limits" in d:
-                self.emit(f"% note: {name}.limits are not enforced here; they are "
-                          f"expected to be present as explicit rules")
 
     def rule_cond(self, R, K, c: dict):
         if c.get("ref"):
@@ -372,7 +421,7 @@ class Compiler:
         if L is None:
             return
         scope = c.get("scope", "item")
-        if scope == "item" or c["attr"] in PASSENGER_LEVEL:
+        if scope == "item" or c["attr"] in self.passenger_attrs:
             self.emit(f"rc_leaf({R},{K},{L}).")
         else:
             self.emit(f"rc_agg({R},{K},{L},{c.get('agg') or 'sum'},{scope}).")
@@ -380,11 +429,7 @@ class Compiler:
     def rule(self, r: dict):
         R = const(r["id"])
         action = r["action"]
-        if action == "unconditional_permit":
-            self.warn(f"{R}: unconditional_permit is not supported "
-                      f"(no permit facts are produced); rule skipped")
-            return
-        act = {"forbid": "forbid", "permit_only_if": "permit_only_if"}.get(action)
+        act = ACTION_MAP.get(action)
         if act is None:
             self.warn(f"{R}: unknown action {action!r}; rule skipped")
             return
@@ -418,6 +463,7 @@ def compile_rules(rules: list[dict], schema: dict):
     c = Compiler(schema)
     c.emit("% rules.lp - generated by step4_compile_asp. Do not edit.")
     c.emit()
+    c.implied_attributes()
     c.definitions()
     c.emit()
     c.emit("% ---- rules ----")
@@ -453,23 +499,24 @@ def schema_item_types(schema: dict) -> set[str]:
         types.update(spec.get("applies_to", []))
     for d in schema.get("definitions", {}).values():
         types.update(d.get("items", []))
+    types.update(schema.get("implied_attributes", {}).keys())
     return types
 
 
 def main(rules_path: Path, schema_path: Path, tsa_path: Path, out_dir: Path):
     """Compile rules + schema + TSA_all into <out_dir>/encoding.lp and rules.lp.
-
+    
     All four inputs are required; there is no "run without TSA_all" mode.
     """
     # 1. load rules and schema
     rules = load_rules(rules_path)
     schema = json.load(open(schema_path, encoding="utf-8"))
 
-    # 2. fold in TSA-derived unconditional forbids (ALWAYS)
+    # 2. fold in TSA-derived unconditional rules (forbid/permit)
     tsa_entries = load_tsa(tsa_path)
     known = schema_item_types(schema)
     rules, tsa_warn, n_added = merge_tsa_rules(rules, tsa_entries, known)
-    print(f"Merged {n_added} unconditional forbid rule(s) from {tsa_path}")
+    print(f"Merged {n_added} unconditional rule(s) from {tsa_path}")
     for w in tsa_warn:
         print(f"  warning: {w}", file=sys.stderr)
 
@@ -487,5 +534,4 @@ def main(rules_path: Path, schema_path: Path, tsa_path: Path, out_dir: Path):
 
 
 if __name__ == "__main__":
-    # Standalone: all paths come from config
     main(RULES_FILE, ATTRIBUTES_FILE, TSA_ITEMS_FILE, ASP_DIR)

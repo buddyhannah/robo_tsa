@@ -1,0 +1,829 @@
+{
+  "questions": [
+    {
+      "id": "q001",
+      "question": "",
+      "answer": [
+        {
+          "item": "bug_repellent_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q002",
+      "question": "",
+      "answer": [
+        {
+          "item": "battery_powered_wheel_chairs_and_mobility_devices_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "lithium_batteries_with_more_than_100_watt_hours_1",
+          "bag": "carry_on",
+          "verdict": "undetermined",
+          "violated": [],
+          "unsure": [
+            {
+              "rule": "r0046",
+              "action": "forbid",
+              "evidence": [
+                "s136",
+                "s138"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "battery_chemistry",
+                  "op": "=",
+                  "value": "lithium_ion",
+                  "scope": "item"
+                },
+                {
+                  "attr": "airline_approval",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                }
+              ],
+              "missing": [
+                "airline_approval"
+              ]
+            },
+            {
+              "rule": "r0047",
+              "action": "forbid",
+              "evidence": [
+                "s138"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "battery_chemistry",
+                  "op": "=",
+                  "value": "lithium_ion",
+                  "scope": "item"
+                },
+                {
+                  "attr": "watt_hours",
+                  "op": ">",
+                  "value": 160,
+                  "unit": "Wh",
+                  "scope": "item"
+                }
+              ],
+              "missing": [
+                "watt_hours"
+              ]
+            },
+            {
+              "rule": "r0048",
+              "action": "forbid",
+              "evidence": [
+                "s138"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "battery_chemistry",
+                  "op": "=",
+                  "value": "lithium_ion",
+                  "scope": "item"
+                },
+                {
+                  "attr": "quantity",
+                  "op": ">",
+                  "value": 2,
+                  "unit": "count",
+                  "scope": "passenger",
+                  "agg": "sum"
+                }
+              ],
+              "missing": [
+                "quantity"
+              ]
+            }
+          ],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q003",
+      "question": "",
+      "answer": [
+        {
+          "item": "contact_lens_solution_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "contact_lens_solution_2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "contact_lens_solution_3",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "contact_lens_solution_4",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q004",
+      "question": "",
+      "answer": [
+        {
+          "item": "wine_bottle_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q005",
+      "question": "",
+      "answer": [
+        {
+          "item": "alcoholic_beverages_1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0007",
+              "action": "forbid",
+              "evidence": [
+                "s007"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "abv",
+                  "op": ">",
+                  "value": 24,
+                  "unit": "percent",
+                  "scope": "item"
+                },
+                {
+                  "attr": "abv",
+                  "op": "<=",
+                  "value": 70,
+                  "unit": "percent",
+                  "scope": "item"
+                },
+                {
+                  "attr": "retail_packaging",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q006",
+      "question": "",
+      "answer": [
+        {
+          "item": "scissors_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "scissors_2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "golf_balls_d",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "blankets_d",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "crutches_d",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "bicycle_pumps_d",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q007",
+      "question": "",
+      "answer": [
+        {
+          "item": "dry_ice_1",
+          "bag": "carry_on",
+          "verdict": "undetermined",
+          "violated": [],
+          "unsure": [
+            {
+              "rule": "r0081",
+              "action": "forbid",
+              "evidence": [
+                "s078"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "airline_approval",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                }
+              ],
+              "missing": [
+                "airline_approval"
+              ]
+            }
+          ],
+          "caveats": []
+        },
+        {
+          "item": "binoculars_d",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "yoga_mat_d",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "tape_measures_d",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "light_bulbs_d",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q008",
+      "question": "",
+      "answer": [
+        {
+          "item": "starter_pistols_1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0057",
+              "action": "forbid",
+              "evidence": [
+                "s095",
+                "s176",
+                "s194"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "unloaded",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                }
+              ]
+            },
+            {
+              "rule": "r0059",
+              "action": "forbid",
+              "evidence": [
+                "s095",
+                "s176",
+                "s194"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "declared_to_airline",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q009",
+      "question": "",
+      "answer": [
+        {
+          "item": "pots_and_pans_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "pots_and_pans_2",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q010",
+      "question": "",
+      "answer": [
+        {
+          "item": "makeup_remover_1",
+          "bag": "carry_on",
+          "verdict": "undetermined",
+          "violated": [],
+          "unsure": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ],
+              "missing": [
+                "in_quart_bag"
+              ]
+            }
+          ],
+          "caveats": []
+        },
+        {
+          "item": "pickleball_paddle_d",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "toothbrush_d",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "yoga_mat_d",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "staplers_d",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q011",
+      "question": "",
+      "answer": [
+        {
+          "item": "non_spillable_wet_batteries_1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0054",
+              "action": "forbid",
+              "evidence": [
+                "s157"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "battery_installed",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                },
+                {
+                  "attr": "quantity",
+                  "op": ">",
+                  "value": 2,
+                  "unit": "count",
+                  "scope": "passenger",
+                  "agg": "sum"
+                }
+              ]
+            },
+            {
+              "rule": "r0055",
+              "action": "forbid",
+              "evidence": [
+                "s157"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "activation_protected",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q012",
+      "question": "",
+      "answer": [
+        {
+          "item": "insulin_1",
+          "bag": "carry_on",
+          "verdict": "undetermined",
+          "violated": [],
+          "unsure": [
+            {
+              "rule": "r0002",
+              "action": "forbid",
+              "evidence": [
+                "s015",
+                "s017",
+                "s060",
+                "s061",
+                "s089",
+                "s171",
+                "s211"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                },
+                {
+                  "scope": "item",
+                  "ref": "medical_liquid_exempt",
+                  "negate": true
+                }
+              ],
+              "missing": [
+                "reasonable_quantity"
+              ]
+            }
+          ],
+          "caveats": []
+        },
+        {
+          "item": "insulin_2",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q0013",
+      "question": "",
+      "answer": [
+        {
+          "item": "fuel_cell_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "football_helmets_d",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "wallet_chains_d",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "binoculars_d",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q014",
+      "question": "",
+      "answer": [
+        {
+          "item": "air_mattress_with_built_in_pump_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q015",
+      "question": "",
+      "answer": [
+        {
+          "item": "starter_pistols_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_carry_on_forbid_starter_pistols",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "starter_pistols_2",
+          "bag": "checked",
+          "verdict": "undetermined",
+          "violated": [],
+          "unsure": [
+            {
+              "rule": "r0057",
+              "action": "forbid",
+              "evidence": [
+                "s095",
+                "s176",
+                "s194"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "unloaded",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                }
+              ],
+              "missing": [
+                "unloaded"
+              ]
+            },
+            {
+              "rule": "r0058",
+              "action": "forbid",
+              "evidence": [
+                "s095",
+                "s176",
+                "s194"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "locked_hard_case",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                }
+              ],
+              "missing": [
+                "locked_hard_case"
+              ]
+            }
+          ],
+          "caveats": []
+        },
+        {
+          "item": "hair_dryers_d",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "bobby_pins_d",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "boxing_gloves_d",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "shoe_horn_d",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    }
+  ]
+}

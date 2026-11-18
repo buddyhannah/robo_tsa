@@ -21,8 +21,10 @@ from pathlib import Path
 
 from robo_tsa.utils.config import (
     SENTENCES_FILE, TSA_ITEMS_FILE, ATTRIBUTES_FILE, TEST_QUESTIONS_FILE,
-    BAGS, PASSENGER_LEVEL,
+    BAGS,
 )
+
+PASSENGER_LEVEL = {"quart_bag_count"}   # attrs that describe the passenger, not an item
 
 NUM_WORDS = {"one": 1, "single": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 UNIT_WORDS = [("percent", r"%|percent"), ("oz", r"fl\.? ?oz\.?|ounces?|oz\b"),

@@ -256,7 +256,7 @@
     "battery_installed": {
       "group": "Batteries",
       "type": "boolean",
-      "description": "true = battery is installed in a device; false = spare or loose battery.",
+      "description": "true = battery is installed in a device; false = spare or loose battery in carry-on",
       "applies_to": [
         "battery_powered_wheel_chairs_and_mobility_devices",
         "lithium_batteries_with_100_watt_hours_or_less_in_a_device",
@@ -492,6 +492,7 @@
     "departs_hi_pr_vi": {
       "group": "Passenger and medical status",
       "type": "boolean",
+      "level": "passenger",
       "description": "true = flight departs Hawaii, Puerto Rico, or the U.S. Virgin Islands for the mainland; false = other flight.",
       "applies_to": [
         "fresh_fruits_and_vegetables"
@@ -598,6 +599,7 @@
         "count"
       ],
       "description": "Number of quart-sized bags the passenger carries (use scope passenger).",
+      "level": "passenger",
       "applies_to": [
         "alcoholic_beverages",
         "baby_food",
@@ -767,6 +769,13 @@
       ]
     }
   },
+  "implied_attributes": {
+    "baby_food":        {"medically_necessary": true},
+    "baby_formula":     {"medically_necessary": true},
+    "breast_milk":      {"medically_necessary": true},
+    "juice_for_babies": {"medically_necessary": true},
+    "water_for_babies": {"medically_necessary": true}
+  },
   "definitions": {
     "liquid_limit_violation": {
       "meaning": "Breaks the 3-1-1 rule: container over 3.4 oz / 100 ml, OR not in the quart-sized bag, OR more than one quart bag per passenger",
@@ -808,64 +817,6 @@
           }
         ]
       }
-    },
-    "infant_item": {
-      "meaning": "Formula, breast milk, toddler drinks/food and baby water are classed as medically necessary liquids",
-      "implies": {
-        "attr": "medically_necessary",
-        "value": true
-      },
-      "items": [
-        "baby_food",
-        "baby_formula",
-        "breast_milk",
-        "juice_for_babies",
-        "water_for_babies"
-      ]
-    },
-    "restricted_toiletry": {
-      "meaning": "FAA restricted medicinal and toiletry articles in checked bags: 2 kg / 2 L total per passenger, 0.5 kg / 500 ml per container",
-      "items": [
-        "bug_repellent",
-        "cologne",
-        "deodorant_aerosol",
-        "deodorant_liquid",
-        "dry_shampoo_aerosol",
-        "hair_spray",
-        "hair_texturizer_aerosol",
-        "hand_sanitizers",
-        "makeup_remover",
-        "nail_polish",
-        "nail_polish_remover",
-        "perfume",
-        "shaving_cream_aerosol",
-        "sunscreen"
-      ],
-      "limits": [
-        {
-          "attr": "net_volume",
-          "op": "<=",
-          "value": 2,
-          "unit": "liters",
-          "scope": "passenger",
-          "agg": "sum"
-        },
-        {
-          "attr": "net_weight",
-          "op": "<=",
-          "value": 2,
-          "unit": "kg",
-          "scope": "passenger",
-          "agg": "sum"
-        },
-        {
-          "attr": "container_volume",
-          "op": "<=",
-          "value": 500,
-          "unit": "ml",
-          "scope": "item"
-        }
-      ]
     }
   }
 }

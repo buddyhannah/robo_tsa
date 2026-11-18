@@ -74,8 +74,8 @@ RULES_LP_FILE = ASP_DIR / "rules.lp"
 SCENARIO_FILE = ASP_DIR / "scenario.lp"
 
 # Test generation / querying
-TEST_QUESTIONS_FILE = TEST_DIR / "test_questions.json"
-TEST_ANSWERS_FILE   = TEST_DIR / "test_answers.json"
+TEST_QUESTIONS_FILE = TEST_DIR / "hannah_questions.json"
+TEST_ANSWERS_FILE   = TEST_DIR / "hannah_answers.json"
 
 
 # ---------------------------------------
@@ -83,8 +83,6 @@ TEST_ANSWERS_FILE   = TEST_DIR / "test_answers.json"
 # ---------------------------------------
 SCALE = 1000                            # integers only in ASP: scale by 1000
 BAGS  = ("carry_on", "checked")         # the two transport contexts
-PASSENGER_LEVEL = {"quart_bag_count"}   # attrs that describe the passenger, not an item
-
 
 # ---------------------------------------
 # TUNING
