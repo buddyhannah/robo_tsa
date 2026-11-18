@@ -1,0 +1,412 @@
+{
+    "questions": [
+        {
+            "id": "q016",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "bb_guns_1",
+                        "type": "bb_guns",
+                        "bag": "carry_on",
+                        "attrs": {}
+                    }
+                ]
+            },
+            "question_nl": "I am flying to New York next weekend to visit my brother. I have packed a BB gun in my carry-on as a birthday gift for him. Am I allowed to bring it?",
+            "answer": "No. BB guns are not allowed in carry-on baggage.",
+            "notes": "Distractor question"
+        },
+        {
+            "id": "q017",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "co2_cartridge_for_life_vest_1",
+                        "type": "co2_cartridge_for_life_vest",
+                        "bag": "checked",
+                        "attrs": {
+                            "quantity": 1,
+                            "with_life_vest": false
+                        }
+                    }
+                ]
+            },
+            "question_nl": "Can I pack one spare CO2 cartridge for an inflatable life vest in my checked bag without bringing the life vest?",
+            "answer": "No. CO2 cartridges cannot be transported without the associated life vest.",
+            "notes": "Normal question"
+        },
+        {
+            "id": "q018",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "permeation_devices_for_calibrating_air_quality_1",
+                        "type": "permeation_devices_for_calibrating_air_quality",
+                        "bag": "carry_on",
+                        "attrs": {
+                            "net_volume": {
+                                "value": 2,
+                                "unit": "ml"
+                            },
+                            "net_weight": {
+                                "value": 31,
+                                "unit": "kg"
+                            }
+                        }
+                    },
+                    {
+                        "id": "permeation_devices_for_calibrating_air_quality_2",
+                        "type": "permeation_devices_for_calibrating_air_quality",
+                        "bag": "checked",
+                        "attrs": {
+                            "net_volume": {
+                                "value": 2,
+                                "unit": "ml"
+                            },
+                            "net_weight": {
+                                "value": 31,
+                                "unit": "kg"
+                            }
+                        }
+                    }
+                ]
+            },
+            "question_nl": "I need to travel with a permeation device for calibrating air quality. It contains 2 ml of hazardous material and weighs 31 kg with its packaging. Can I bring it in my carry-on or checked baggage?",
+            "answer": "No for both. Permeation devices are not allowed in carry-on baggage. The device and its packaging exceed the 30 kg limit for checked baggage.",
+            "notes": "Edge case. Hazardous material is exactly at the 2 ml limit, but the total weight exceeds 30 kg. The net_weight attribute represents the combined device and packaging weight for this question."
+        },
+        {
+            "id": "q019",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "electric_fans_1",
+                        "type": "electric_fans",
+                        "bag": "carry_on",
+                        "attrs": {}
+                    }
+                ]
+            },
+            "question_nl": "I am going to Arizona for a three-day vacation. My hotel room might be too warm, so I want to bring a small plug-in electric fan in my carry-on. It fits under the airplane seat. Is this allowed?",
+            "answer": "Yes. Electric fans are allowed in carry-on baggage, provided they meet the airline's size requirements.",
+            "notes": "Distractor question"
+        },
+        {
+            "id": "q020",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "baby_food_1",
+                        "type": "baby_food",
+                        "bag": "checked",
+                        "attrs": {
+                            "container_volume": {
+                                "value": 6,
+                                "unit": "oz"
+                            }
+                        }
+                    },
+                    {
+                        "id": "medical_masks_d",
+                        "type": "medical_masks",
+                        "bag": "checked",
+                        "attrs": {}
+                    },
+                    {
+                        "id": "pillows_d",
+                        "type": "pillows",
+                        "bag": "checked",
+                        "attrs": {}
+                    },
+                    {
+                        "id": "solid_candles_d",
+                        "type": "solid_candles",
+                        "bag": "checked",
+                        "attrs": {}
+                    }
+                ]
+            },
+            "question_nl": "I am traveling with my baby and have packed a 6 oz jar of baby food, some medical masks, a pillow, and a solid candle in my checked suitcase. Are these items allowed?",
+            "answer": "Yes. Baby food, medical masks, pillows, and solid candles are allowed in checked baggage.",
+            "notes": "Multiple-item distractor question"
+        },
+        {
+            "id": "q021",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "lithium_batteries_with_more_than_100_watt_hours_1",
+                        "type": "lithium_batteries_with_more_than_100_watt_hours",
+                        "bag": "carry_on",
+                        "attrs": {
+                            "airline_approval": true,
+                            "battery_chemistry": "lithium_ion",
+                            "watt_hours": {
+                                "value": 120,
+                                "unit": "Wh"
+                            },
+                            "quantity": 3
+                        }
+                    }
+                ]
+            },
+            "question_nl": "I have three spare 120 Wh lithium-ion batteries for my professional camera. I have received airline approval to transport the batteries. Can I bring all three batteries in my carry-on?",
+            "answer": "No. Only two spare lithium-ion batteries between 101 and 160 Wh are permitted per passenger, even with airline approval.",
+            "notes": "Quantity restriction question. Airline approval and watt-hour requirements are satisfied, but the quantity exceeds the limit of two."
+        },
+        {
+            "id": "q022",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "electronic_cigarettes_and_vaping_devices_1",
+                        "type": "electronic_cigarettes_and_vaping_devices",
+                        "bag": "carry_on",
+                        "attrs": {
+                            "battery_chemistry": "lithium_ion",
+                            "activation_protected": true,
+                            "watt_hours": {
+                                "value": 10,
+                                "unit": "Wh"
+                            },
+                            "battery_installed": true
+                        }
+                    }
+                ]
+            },
+            "question_nl": "Can I bring an electronic cigarette with a built-in 10 Wh lithium-ion battery in my carry-on? I have locked the power button to prevent it from turning on accidentally.",
+            "answer": "Yes. Electronic cigarettes are allowed in carry-on baggage when protected against accidental activation. The 10 Wh battery is below the 100 Wh limit. Airline restrictions may also apply.",
+            "notes": "Normal question"
+        },
+        {
+            "id": "q023",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "engine_powered_equipment_with_residual_fuel_1",
+                        "type": "engine_powered_equipment_with_residual_fuel",
+                        "bag": "checked",
+                        "attrs": {
+                            "contains_fuel": true
+                        }
+                    }
+                ]
+            },
+            "question_nl": "I drained the gasoline from my leaf blower, but there are still traces of fuel inside the engine. Can I pack it in my checked suitcase?",
+            "answer": "No. Engine-powered equipment with residual fuel is not allowed in checked baggage.",
+            "notes": "Normal question"
+        },
+        {
+            "id": "q024",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "lithium_batteries_with_100_watt_hours_or_less_in_a_device_1",
+                        "type": "lithium_batteries_with_100_watt_hours_or_less_in_a_device",
+                        "bag": "carry_on",
+                        "attrs": {
+                            "battery_installed": false,
+                            "battery_chemistry": "lithium_ion",
+                            "watt_hours": {
+                                "value": 15,
+                                "unit": "Wh"
+                            }
+                        }
+                    },
+                    {
+                        "id": "lithium_batteries_with_100_watt_hours_or_less_in_a_device_2",
+                        "type": "lithium_batteries_with_100_watt_hours_or_less_in_a_device",
+                        "bag": "checked",
+                        "attrs": {
+                            "battery_installed": false,
+                            "battery_chemistry": "lithium_ion",
+                            "watt_hours": {
+                                "value": 15,
+                                "unit": "Wh"
+                            }
+                        }
+                    }
+                ]
+            },
+            "question_nl": "I removed a 15 Wh lithium-ion battery from my camera and covered its terminals to prevent a short circuit. Can I pack the spare battery in my carry-on or checked bag?",
+            "answer": "Allowed in carry-on only. Spare lithium-ion batteries are not allowed in checked baggage.",
+            "notes": "Both baggage types. Tests the distinction between installed and spare batteries."
+        },
+        {
+            "id": "q025",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "used_syringes_1",
+                        "type": "used_syringes",
+                        "bag": "carry_on",
+                        "attrs": {
+                            "sharps_container": false
+                        }
+                    }
+                ]
+            },
+            "question_nl": "I have some used medical syringes in a soft plastic bag. I do not have a sharps disposal container or any other hard-sided container. Can I bring them in my carry-on?",
+            "answer": "No. Used syringes must be transported in a sharps disposal container or a similar hard-sided container.",
+            "notes": "Normal question"
+        },
+        {
+            "id": "q026",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "car_parts_1",
+                        "type": "car_parts",
+                        "bag": "checked",
+                        "attrs": {
+                            "contains_fuel": false,
+                            "is_engine_part": true
+                        }
+                    }
+                ]
+            },
+            "question_nl": "I bought a new engine piston for my car. It has no gasoline or oil on it. My friend packed it for me, and I do not know whether it is in its original box. Can I bring it in my checked baggage?",
+            "answer": "Undetermined. Engine parts must be free of gasoline and oil and packed in their original box. The original packaging needs to be confirmed.",
+            "notes": "Missing-information question. The original_box attribute is intentionally omitted."
+        },
+        {
+            "id": "q027",
+            "scenario": {
+                "passenger": {
+                    "quart_bag_count": 1
+                },
+                "items": [
+                    {
+                        "id": "alcoholic_beverages_over_140_proof_1",
+                        "type": "alcoholic_beverages_over_140_proof",
+                        "bag": "carry_on",
+                        "attrs": {
+                            "abv": 75.5,
+                            "container_volume": {
+                                "value": 50,
+                                "unit": "ml"
+                            },
+                            "in_quart_bag": true,
+                            "retail_packaging": true
+                        }
+                    },
+                    {
+                        "id": "alcoholic_beverages_over_140_proof_2",
+                        "type": "alcoholic_beverages_over_140_proof",
+                        "bag": "checked",
+                        "attrs": {
+                            "abv": 75.5,
+                            "container_volume": {
+                                "value": 50,
+                                "unit": "ml"
+                            },
+                            "retail_packaging": true
+                        }
+                    }
+                ]
+            },
+            "question_nl": "I bought a sealed 50 ml bottle of 151-proof rum containing 75.5% alcohol as a souvenir. It fits inside my quart-sized liquids bag. Can I bring it in my carry-on or checked baggage?",
+            "answer": "No for both. Alcoholic beverages containing more than 70% alcohol are prohibited in carry-on and checked baggage.",
+            "notes": "Threshold and distractor question. The small bottle size and sealed packaging do not override the alcohol concentration restriction."
+        },
+        {
+            "id": "q028",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "multi_tools_1",
+                        "type": "multi_tools",
+                        "bag": "carry_on",
+                        "attrs": {
+                            "has_knife_blade": true,
+                            "length": {
+                                "value": 6,
+                                "unit": "inches"
+                            }
+                        }
+                    }
+                ]
+            },
+            "question_nl": "I am traveling to Colorado for a camping trip with my friends. I want to bring a six-inch multi-tool that has pliers, a screwdriver, and a folding knife blade in my carry-on. Is this allowed?",
+            "answer": "No. Multi-tools with knife blades of any length are prohibited in carry-on baggage.",
+            "notes": "Distractor question. The travel destination and other tool functions do not change the knife blade restriction."
+        },
+        {
+            "id": "q029",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "breast_milk_1",
+                        "type": "breast_milk",
+                        "bag": "checked",
+                        "attrs": {
+                            "container_volume": {
+                                "value": 150,
+                                "unit": "ml"
+                            }
+                        }
+                    },
+                    {
+                        "id": "shoe_inserts_d",
+                        "type": "shoe_inserts",
+                        "bag": "checked",
+                        "attrs": {}
+                    },
+                    {
+                        "id": "disinfecting_wipes_d",
+                        "type": "disinfecting_wipes",
+                        "bag": "checked",
+                        "attrs": {}
+                    },
+                    {
+                        "id": "sleeping_bag_d",
+                        "type": "sleeping_bag",
+                        "bag": "checked",
+                        "attrs": {}
+                    }
+                ]
+            },
+            "question_nl": "I am packing for a family trip. My checked suitcase contains a 150 ml bottle of breast milk, shoe inserts, disinfecting wipes, and a sleeping bag. Are all these items allowed in checked baggage?",
+            "answer": "Yes. Breast milk, shoe inserts, disinfecting wipes, and sleeping bags are allowed in checked baggage.",
+            "notes": "Multiple-item distractor question. The carry-on liquid limit does not apply to checked baggage."
+        },
+        {
+            "id": "q030",
+            "scenario": {
+                "passenger": {},
+                "items": [
+                    {
+                        "id": "pepper_spray_1",
+                        "type": "pepper_spray",
+                        "bag": "checked",
+                        "attrs": {
+                            "tear_gas_pct": 1,
+                            "activation_protected": true,
+                            "container_volume": {
+                                "value": 59,
+                                "unit": "ml"
+                            },
+                            "quantity": 2
+                        }
+                    }
+                ]
+            },
+            "question_nl": "I have two 59 ml containers of pepper spray. Both contain 1 percent tear gas by mass and have safety mechanisms to prevent accidental discharge. Can I bring both containers in my checked baggage?",
+            "answer": "No. Only one qualifying pepper spray container is permitted in checked baggage per passenger.",
+            "notes": "Quantity restriction question. The other conditions are satisfied, but the quantity exceeds the permitted limit of one container."
+        }
+    ]
+}
