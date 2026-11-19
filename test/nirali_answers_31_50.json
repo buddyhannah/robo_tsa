@@ -1,0 +1,1238 @@
+{
+  "questions": [
+    {
+      "id": "q031",
+      "question": "Can I bring a blender in my carry-on if its blade is still attached?",
+      "answer": [
+        {
+          "item": "q031_item1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0017",
+              "action": "forbid",
+              "evidence": [
+                "s027",
+                "s177"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "blade_removed",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q032",
+      "question": "I have a 100 ml tube of toothpaste in my only quart-sized liquids bag. Can I take it in my carry-on?",
+      "answer": [
+        {
+          "item": "q032_item1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q033",
+      "question": "My carry-on contains a 120 ml jar of honey in my only quart bag and a loaf of bread. Which can I bring?",
+      "answer": [
+        {
+          "item": "q033_item1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q033_item2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q034",
+      "question": "I packed a cordless butane curling iron in my checked suitcase and a bar of soap in my carry-on. Are both allowed?",
+      "answer": [
+        {
+          "item": "q034_item1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_checked_forbid_butane_curling_irons_cordless",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q034_item2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q035",
+      "question": "For a domestic flight from Texas to Colorado, my carry-on has an apple, a sandwich and a 150 ml jar of peanut butter in my only quart bag. Which are allowed?",
+      "answer": [
+        {
+          "item": "q035_item1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q035_item2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q035_item3",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q036",
+      "question": "I have a 7-inch assembled wrench, a 9-inch assembled pair of pliers and a book in my carry-on. Which can stay?",
+      "answer": [
+        {
+          "item": "q036_item1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q036_item2",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0019",
+              "action": "forbid",
+              "evidence": [
+                "s142",
+                "s202",
+                "s214"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "length",
+                  "op": ">",
+                  "value": 7,
+                  "unit": "inches",
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q036_item3",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q037",
+      "question": "My carry-on has a 90 ml bottle of shampoo in my only quart bag, a 90 ml bottle of conditioner outside that bag and a pair of headphones. Which are allowed as packed?",
+      "answer": [
+        {
+          "item": "q037_item1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q037_item2",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q037_item3",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q038",
+      "question": "I have unused syringes in my carry-on without injectable medication, plus nail clippers and tweezers. Which items are allowed?",
+      "answer": [
+        {
+          "item": "q038_item1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0068",
+              "action": "forbid",
+              "evidence": [
+                "s029",
+                "s205"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "with_medication",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q038_item2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q038_item3",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q039",
+      "question": "My carry-on has a 250 ml freezer pack that is frozen solid, a second 250 ml freezer pack that is slushy, a bag of cookies and an empty coffee thermos. Both packs are in my only quart bag. Which can I bring?",
+      "answer": [
+        {
+          "item": "q039_item1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q039_item2",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0003",
+              "action": "forbid",
+              "evidence": [
+                "s099",
+                "s100",
+                "s109"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "physical_state",
+                  "op": "!=",
+                  "value": "frozen_solid",
+                  "scope": "item"
+                },
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q039_item3",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q039_item4",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q040",
+      "question": "I am visiting a friend for a weekend. My carry-on has a laptop, a tablet, a 110 ml bottle of lotion in my only quart bag and a tennis racket. Which can I take?",
+      "answer": [
+        {
+          "item": "q040_item1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q040_item2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q040_item3",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q040_item4",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q041",
+      "question": "My checked bag contains a cordless power drill with its battery installed and its trigger not protected against accidental activation, a securely wrapped pair of knitting needles, a bicycle chain and a helmet. Which are allowed?",
+      "answer": [
+        {
+          "item": "q041_item1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0056",
+              "action": "forbid",
+              "evidence": [
+                "s170"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "battery_installed",
+                  "op": "=",
+                  "value": true,
+                  "scope": "item"
+                },
+                {
+                  "attr": "activation_protected",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q041_item2",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q041_item3",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q041_item4",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q042",
+      "question": "I packed a blender with its blade removed, a 60 ml jar of jam in my only quart bag, a digital camera and a stuffed animal in my carry-on. Are these allowed?",
+      "answer": [
+        {
+          "item": "q042_item1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q042_item2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q042_item3",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q042_item4",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q043",
+      "question": "My carry-on contains a 50 ml bottle of liquid soap, a 75 ml jar of salsa, a 100 ml jar of yogurt, a bar of solid chocolate and a bag of dry tea. The three liquids are split between two quart-sized bags. Which are allowed as packed?",
+      "answer": [
+        {
+          "item": "q043_item1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q043_item2",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q043_item3",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q043_item4",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q043_item5",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q044",
+      "question": "My carry-on has blunt-tipped hiking poles, a 90 ml jar of creamy cheese in my only quart bag, a block of solid cheese, a pair of snowshoes and a camera monopod. Which are allowed?",
+      "answer": [
+        {
+          "item": "q044_item1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q044_item2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q044_item3",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q044_item4",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q044_item5",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q045",
+      "question": "My carry-on has a blender, but I cannot remember whether its blade was removed. I also packed a flashlight, a book, a 130 ml bottle of liquid coffee in my only quart bag and a sandwich. Which can I bring?",
+      "answer": [
+        {
+          "item": "q045_item1",
+          "bag": "carry_on",
+          "verdict": "undetermined",
+          "violated": [],
+          "unsure": [
+            {
+              "rule": "r0017",
+              "action": "forbid",
+              "evidence": [
+                "s027",
+                "s177"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "blade_removed",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                }
+              ],
+              "missing": [
+                "blade_removed"
+              ]
+            }
+          ],
+          "caveats": []
+        },
+        {
+          "item": "q045_item2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q045_item3",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q045_item4",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q045_item5",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q046",
+      "question": "I am flying to a craft workshop. My carry-on contains crochet hooks, a 7-inch assembled screwdriver, a 9-inch assembled screwdriver, a 50 ml bottle of conditioner in my only quart bag and a comic book. Which are allowed?",
+      "answer": [
+        {
+          "item": "q046_item1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q046_item2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q046_item3",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_carry_on_forbid_screwdriver_longer_than_7_inches",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q046_item4",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q046_item5",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q047",
+      "question": "My carry-on has a 90 ml bottle of shampoo, a 100 ml tube of toothpaste and a 101 ml jar of honey, all in my only quart bag. My checked suitcase has a tennis racket, a bread machine and a bar of soap. Which are allowed?",
+      "answer": [
+        {
+          "item": "q047_item1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q047_item2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q047_item3",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q047_item4",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q047_item5",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q047_item6",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q048",
+      "question": "I am packing for a camping trip. My carry-on contains tent spikes, a pair of blunt-tipped hiking poles and a 150 ml jar of jam in my only quart bag. My checked bag contains securely wrapped crochet hooks, a helmet and a bicycle chain. Which are allowed?",
+      "answer": [
+        {
+          "item": "q048_item1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_carry_on_forbid_tent_spikes",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q048_item2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q048_item3",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q048_item4",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q048_item5",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q048_item6",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q049",
+      "question": "My carry-on contains a 90 ml jar of peanut butter in my only quart bag, an empty coffee thermos, a pair of headphones and a freezer pack that is slushy. I do not know its container capacity, but it is in the same quart bag. My checked bag contains a sewing machine and a tennis racket. Which are allowed?",
+      "answer": [
+        {
+          "item": "q049_item1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q049_item2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q049_item3",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q049_item4",
+          "bag": "carry_on",
+          "verdict": "undetermined",
+          "violated": [],
+          "unsure": [
+            {
+              "rule": "r0003",
+              "action": "forbid",
+              "evidence": [
+                "s099",
+                "s100",
+                "s109"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "physical_state",
+                  "op": "!=",
+                  "value": "frozen_solid",
+                  "scope": "item"
+                },
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ],
+              "missing": [
+                "container_volume"
+              ]
+            }
+          ],
+          "caveats": []
+        },
+        {
+          "item": "q049_item5",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "q049_item6",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q050",
+      "question": "My carry-on contains a blender with its blade removed, a 7-inch assembled wrench, a 100 ml jar of salsa in my only quart bag and unused syringes. I cannot remember whether I packed injectable medication with the syringes. My checked bag contains a cordless butane curling iron and a bag of coffee beans. Which are allowed?",
+      "answer": [
+        {
+          "item": "q050_item1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q050_item2",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q050_item3",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q050_item4",
+          "bag": "carry_on",
+          "verdict": "undetermined",
+          "violated": [],
+          "unsure": [
+            {
+              "rule": "r0068",
+              "action": "forbid",
+              "evidence": [
+                "s029",
+                "s205"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "with_medication",
+                  "op": "=",
+                  "value": false,
+                  "scope": "item"
+                }
+              ],
+              "missing": [
+                "with_medication"
+              ]
+            }
+          ],
+          "caveats": []
+        },
+        {
+          "item": "q050_item5",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_checked_forbid_butane_curling_irons_cordless",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "q050_item6",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    }
+  ]
+}

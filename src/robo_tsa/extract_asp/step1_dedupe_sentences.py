@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Step 1 (no LLM): split TSA notes into sentences and merge by shared item set.
-
-Reads  input/tsa_all.json
-Writes artifacts/sentences.json
-"""
+"""Split TSA notes into sentences and merge by shared item set."""
 import json
 import re
 import sys

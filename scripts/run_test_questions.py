@@ -137,9 +137,25 @@ def run_answer(cli, questions_path: Path) -> Path:
             print(f"\n  warning ({q['id']}): {w}", file=sys.stderr)
     print()
 
+    # Save only the question and ASP solver response.
+    clean_data = {
+        "questions": [
+            {
+                "id": q["id"],
+                "question": q.get("question_nl", q.get("question", q.get("text", ""))),
+                "answer": q.get("answer", [])
+            }
+            for q in questions
+        ]
+    }
+
     out_path = Path(cli.answers_out)
-    out_path.write_text(json.dumps(data, indent=2, ensure_ascii=False),
-                        encoding="utf-8")
+    out_path.write_text(
+        json.dumps(clean_data, indent=2, ensure_ascii=False),
+        encoding="utf-8"
+    )
+    return out_path
+
     return out_path
 
 

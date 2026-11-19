@@ -5,7 +5,8 @@
 
 % ---------- attribute values ----------
 has(S,A,V) :- given(S,A,V).
-has(I,A,V) :- implied(N,A,V), reft(N,I), not given(I,A,_).
+% implied attributes come from schema["implied_attributes"], keyed by item type
+has(I,A,V) :- implied(T,A,V), item_type(I,T), not given(I,A,_).
 
 % ---------- leaf comparisons: true / false / (unknown = neither) ----------
 leaf_true(L,S) :- lcmp(L,eq,V), lattr(L,A), has(S,A,X), X = V.
@@ -84,10 +85,12 @@ fires(R,I,B)   :- applies(R,I,B), #count{ K : ncond(R,K), not cond_t(R,K,I,B) } 
 blocked(R,I,B) :- applies(R,I,B), cond_f(R,K,I,B).
 open(R,I,B)    :- applies(R,I,B), not fires(R,I,B), not blocked(R,I,B).
 
-violation(R,I,B) :- raction(R,forbid),         fires(R,I,B).
-violation(R,I,B) :- raction(R,permit_only_if), blocked(R,I,B).
-unsure(R,I,B)    :- raction(R,forbid),         open(R,I,B).
-unsure(R,I,B)    :- raction(R,permit_only_if), open(R,I,B).
+violation(R,I,B) :- raction(R,forbid), fires(R,I,B).
+unsure(R,I,B)    :- raction(R,forbid), open(R,I,B).
+
+% ---------- permits ----------
+% A permit rule has no conditions, so applies(R,I,B) is enough.
+permitted(I,B) :- raction(R,permit), applies(R,I,B).
 
 % ---------- verdicts ----------
 forbidden(I,B)    :- violation(_,I,B).
@@ -99,6 +102,7 @@ uncovered(I)      :- item(I), not covered(I).
 #show forbidden/2.
 #show undetermined/2.
 #show allowed/2.
+#show permitted/2.
 #show violation/3.
 #show unsure/3.
 #show uncovered/1.
