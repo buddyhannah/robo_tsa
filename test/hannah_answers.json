@@ -324,9 +324,8 @@
         {
           "item": "dry_ice_1",
           "bag": "carry_on",
-          "verdict": "undetermined",
-          "violated": [],
-          "unsure": [
+          "verdict": "forbidden",
+          "violated": [
             {
               "rule": "r0081",
               "action": "forbid",
@@ -341,12 +340,10 @@
                   "value": false,
                   "scope": "item"
                 }
-              ],
-              "missing": [
-                "airline_approval"
               ]
             }
           ],
+          "unsure": [],
           "caveats": []
         },
         {
@@ -606,38 +603,9 @@
         {
           "item": "insulin_1",
           "bag": "carry_on",
-          "verdict": "undetermined",
+          "verdict": "allowed",
           "violated": [],
-          "unsure": [
-            {
-              "rule": "r0002",
-              "action": "forbid",
-              "evidence": [
-                "s015",
-                "s017",
-                "s060",
-                "s061",
-                "s089",
-                "s171",
-                "s211"
-              ],
-              "unmapped": [],
-              "conditions": [
-                {
-                  "scope": "item",
-                  "ref": "liquid_limit_violation"
-                },
-                {
-                  "scope": "item",
-                  "ref": "medical_liquid_exempt",
-                  "negate": true
-                }
-              ],
-              "missing": [
-                "reasonable_quantity"
-              ]
-            }
-          ],
+          "unsure": [],
           "caveats": []
         },
         {
