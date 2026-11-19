@@ -33,13 +33,16 @@ from typing import Literal, Union
 from pydantic import BaseModel, Field, ValidationInfo, model_validator
 
 from robo_tsa.utils.config import (
-    ASP_DIR, CACHE_DIR, RULES_FILE, TSA_ITEMS_FILE, PASSENGER_LEVEL, LLM_SPEC,
+    ASP_DIR, CACHE_DIR, RULES_FILE, TSA_ITEMS_FILE, LLM_SPEC,
     build_chat_model,
 )
 from robo_tsa.utils.ids import asp_const as const, slugify
 from robo_tsa.utils.models import model_help
 from robo_tsa.extract_asp.extract_common import SCHEMA, Step, StepFailure, fmt_attributes
 from robo_tsa.query import query as qry
+
+# Passenger-level attributes come from the schema (`level: "passenger"`), as in query.py
+PASSENGER_ATTRS = {n for n, s in SCHEMA["attributes"].items() if s.get("level") == "passenger"}
 
 # One results file per model, so runs of different models sit side by side
 PARSE_RESULTS_FILE = CACHE_DIR / f"parse_results_{slugify(LLM_SPEC)}.json"
@@ -109,7 +112,7 @@ class ParsedScenario(BaseModel):
                        for t in it.types if valid_items and t not in valid_items]
             errors += [f"{it.id}: unknown attribute {a!r}" for a in it.attrs if a not in attrs]
             errors += [f"{it.id}: {a!r} belongs in `passenger`"
-                       for a in it.attrs if a in PASSENGER_LEVEL]
+                       for a in it.attrs if a in PASSENGER_ATTRS]
         errors += [f"passenger: unknown attribute {a!r}" for a in self.passenger if a not in attrs]
         if errors:
             raise ValueError("; ".join(errors[:10]))
