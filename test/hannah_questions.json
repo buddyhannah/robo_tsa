@@ -56,14 +56,21 @@
         "bag": "carry_on",
         "attrs": {
             "battery_chemistry": "lithium_ion",
+            "watt_hours": {
+            "value": 120,
+            "unit": "Wh"
+            },
+            "quantity": {
+            "value": 1,
+            "unit": "count"
+            },
             "protective_packaging": true
-
         }
         }
         ]
         },
-        "question_nl": "Electric wheelchair, going to checked. Its lithium-ion battery is already taken out and safely secured in a Fire-containment bag, to go to checked.",
-        "answer": "Allowed"
+        "question_nl": "Electric wheelchair, going to checked. Its 120 Wh lithium-ion battery is taken out and secured in a Fire-containment bag, to go to carry on.",
+        "answer": "Allowed, assuming airline approval"
     },
     {
         "id": "q003",
@@ -239,7 +246,7 @@
             }
         ]
         },
-        "question_nl": "I'm flying to Denver next Tuesday for my cousin's wedding and I'm a nervous packer. I'm bringing a blanket and my crutches in the carry-on, plus golf balls and a bicycle pump in the checked bag. I'm also packing two pairs of sewing scissors, each measuring 4 inches from the pivot point in my checked bag.",
+        "question_nl": "I'm flying to Denver next Tuesday for my cousin's wedding and I'm a nervous packer. I'm bringing a blanket and my crutches in the carry-on, plus golf balls and a bicycle pump in the checked bag. I'm also packing two pairs of sewing scissors, each measuring 3.9 inches from the pivot point in my carry-on bag.",
         "answer": "Allowed"
     },
     {
@@ -285,8 +292,8 @@
             }
         ]
         },
-        "question_nl": "My flight to Phoenix leaves Friday morning and I'm taking fresh seafood home and want 5.4 pounds of dry ice in my carry-on to keep it cold, in a vented, marked package. I haven't contacted the airline about it. I'm also bringing binoculars, a tape measure, and some light bulbs in the carry-on, and a yoga mat in my checked bag. Can I take the dry ice like that?",
-        "answer": "No, need airline  approval for dry ice"
+        "question_nl": "My flight to Phoenix leaves Friday morning and I'm taking fresh seafood home and want 5.4 pounds of dry ice in my carry-on to keep it cold, in a vented, marked package. I'm also bringing binoculars, a tape measure, and some light bulbs in the carry-on, and a yoga mat in my checked bag. Can I take the dry ice like that?",
+        "answer": "Unsure, need airline  approval for dry ice"
     },
     {
         "id": "q008",
@@ -300,12 +307,12 @@
             "attrs": {
                 "declared_to_airline": false,
                 "locked_hard_case": true,
-                "unloaded": false
+                "unloaded": true
             }
             }
         ]
         },
-        "question_nl": "A passenger is checking a small collection of starter pistols in their checked baggage for an important sporting event. The passenger ensured every pistol was totally unloaded and safely locked in a hard case.",
+        "question_nl": "A passenger is checking a small collection of starter pistols in their checked baggage for an important sporting event. The passenger ensured every pistol was totally unloaded and safely locked in a hard case. They have not told the airline about the pistols.",
         "answer": "No, need to declare to airline"
     },
     {
@@ -349,7 +356,8 @@
                 "container_volume": {
                 "value": 1.5,
                 "unit": "oz"
-                }
+                },
+                "in_quart_bag": false
             }
             },
             {
@@ -379,7 +387,7 @@
         ]
         },
         "question_nl": "I'm flying to Seattle next weekend to visit my brother, and we're planning on pickleball. I'm packing a pickleball paddle, a toothbrush, and a small stapler in my carry-on and a yoga mat in my checked bag. I'm also bringing a 1.5 oz bottle of makeup remover in my carry-on in a secured toiletry pouch",
-        "answer": "No, makeup remover must be in toiltery pouch",
+        "answer": "No, makeup remover must be in quart bag",
         "note": "ASP explanation not specific enough about the quart bag, just cites liquid violation"
     },
     {
@@ -402,16 +410,16 @@
             },
             "battery_installed": false,
             "quantity": {
-                "value": 3,
+                "value": 2,
                 "unit": "count"
             },
-            "activation_protected": false
+            "activation_protected": true
             }
         }
         ]
     },
-    "question_nl": "I'm travelling with three sealed 12-volt gel-cell batteries, each rated at exactly 100 Wh. They're non-spillable maintenance-free units, and I'm carrying them as spare batteries in my checked suitcase rather than using them to power any equipment. Since each battery is within the stated voltage and energy limits, and the cases are sealed against leakage, would it be acceptable to pack all three together in checked baggage without any additional preparation?",
-    "answer": "Allowed. Limit of 2 applies to carry ons, not checked"
+    "question_nl": "I'm travelling with two sealed 12-volt gel-cell batteries, each rated at 100 Wh. They're non-spillable, maintenance-free units, and I'm carrying them as spare batteries in my checked suitcase rather than using them to power any equipment. I've also taken precautions to prevent them from being switched on accidentally during transport. Since each battery is within the stated voltage and energy limits, and the cases are sealed against leakage, would it be acceptable to pack both batteries together in checked baggage?",
+    "answer": "Yes. The quantity is within the limit of 2 spare batteries, and the batteries are protected against accidental activation and terminal damage."
     },
     {
     "id": "q012",
@@ -430,7 +438,8 @@
                 "unit": "ml"
             },
             "in_quart_bag": false,
-            "medically_necessary": true
+            "medically_necessary": true,
+            "reasonable_quantity": true
             }
         },
         {
@@ -443,16 +452,17 @@
                 "unit": "ml"
             },
             "in_quart_bag": false,
-            "medically_necessary": true
+            "medically_necessary": true,
+            "reasonable_quantity": true
             }
         }
         ]
     },
     "question_nl": "I have two small 10 ml insulin vials for my diabetes. One is in my carry-on for immediate access during the flight, while the other is packed in my checked suitcase as a backup in case I lose the first one. Both are prescription medication, but since I have already packed my ordinary toiletries in my single quart-sized liquids bag I'd like to get away with leaving both insulin vials outside the quart bag",
-    "answer": "Allowed"
+    "answer": "Allowed, llm must identify that amount is a reasonable quantity."
     },
     {
-        "id": "q0013",
+        "id": "q013",
         "scenario": {
         "passenger": {},
         "items": [
@@ -485,7 +495,7 @@
             }
         ]
         },
-        "question_nl": "I'm flying to Albuquerque next Saturday and trying to avoid having security unpack my entire bag. I have two spare cartridges for my portable fuel-cell charger tucked into a side compartment of my carry-on. The cartridges contain flammable fuel, but the manufacturer has marked them as approved for cabin transport, and they haven't been opened yet. I assume there shouldn't be an issue.",
+        "question_nl": "I'm flying to Albuquerque next Saturday and want to make sure I'm packing everything correctly. In my carry-on, I have two spare fuel-cell cartridges for my portable electronic charger, both marked by the manufacturer as approved for transport. I'm also carrying my football helmet and a pair of binoculars. In my checked luggage, I've packed a wallet chain.",
         "answer": "Allowed"
     },
     {
