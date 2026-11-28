@@ -263,7 +263,8 @@
                 "value": 5.4,
                 "unit": "lb"
                 },
-                "protective_packaging": true
+                "protective_packaging": true,
+                "airline_approval": false
             }
             },
             {

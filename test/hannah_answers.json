@@ -271,9 +271,8 @@
         {
           "item": "dry_ice_1",
           "bag": "carry_on",
-          "verdict": "undetermined",
-          "violated": [],
-          "unsure": [
+          "verdict": "forbidden",
+          "violated": [
             {
               "rule": "r0081",
               "action": "forbid",
@@ -288,12 +287,10 @@
                   "value": false,
                   "scope": "item"
                 }
-              ],
-              "missing": [
-                "airline_approval"
               ]
             }
           ],
+          "unsure": [],
           "caveats": []
         },
         {

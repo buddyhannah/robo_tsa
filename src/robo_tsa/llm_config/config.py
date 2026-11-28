@@ -22,9 +22,10 @@ from langchain_core.runnables import Runnable
 from .backoff import aretry_call, backoff_settings, retry_call
 
 
-SUPPORTED_PROVIDERS = ("ollama", "mistral", "openrouter", "omnirouter")
+SUPPORTED_PROVIDERS = ("ollama", "mistral", "openrouter", "omnirouter", "vllm")
 DEFAULT_OMNIROUTER_BASE_URL = "http://localhost:20128/v1"
 DEFAULT_OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+DEFAULT_VLLM_BASE_URL = "http://localhost:8000/v1"
 
 PROVIDER_KEY_VARS = {
     "mistral":    "MISTRAL_API_KEY",
@@ -138,6 +139,11 @@ OPENROUTER_BASE_URL: str = (
     _clean(os.getenv("OPENROUTER_BASE_URL")) or DEFAULT_OPENROUTER_BASE_URL
 ).rstrip("/")
 OPENROUTER_API_KEY: str = _clean(os.getenv("OPENROUTER_API_KEY"))
+
+VLLM_BASE_URL: str = (
+    _clean(os.getenv("VLLM_BASE_URL")) or DEFAULT_VLLM_BASE_URL
+).rstrip("/")
+VLLM_API_KEY: str = _clean(os.getenv("VLLM_API_KEY")) or "EMPTY"  # vLLM accepts any key unless started with --api-key
 
 # ---------------------------------------------------------------------------
 # OmniRoute bootstrap
@@ -387,6 +393,19 @@ def _build_one(spec: str, temperature, **kwargs):
             temperature=temperature,
             base_url=OMNIROUTER_BASE_URL,
             api_key=OMNIROUTER_API_KEY,
+            **kwargs,
+        )
+
+    if provider == "vllm":
+        from langchain_openai import ChatOpenAI
+        if "qwen3" in model.lower():
+            # Qwen3 thinks out loud by default, which breaks JSON output
+            kwargs.setdefault("extra_body", {"chat_template_kwargs": {"enable_thinking": False}})
+        return ChatOpenAI(
+            model=model,
+            temperature=temperature,
+            base_url=VLLM_BASE_URL,
+            api_key=VLLM_API_KEY,
             **kwargs,
         )
 
