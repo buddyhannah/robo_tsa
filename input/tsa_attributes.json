@@ -249,20 +249,45 @@
       ],
       "applies_to": [
         "battery_powered_wheel_chairs_and_mobility_devices",
-        "lithium_batteries_with_more_than_100_watt_hours",
-        "electronic_cigarettes_and_vaping_devices"
+        "electronic_cigarettes_and_vaping_devices",
+        "lighters_arc_lighters_electronic_lighters_e_lighters",
+        "lithium_batteries_with_more_than_100_watt_hours"
       ],
-      "description": "Chemistry of the battery in, or being, the item."
+      "description": "Chemistry of the battery. On a device (wheelchair, vape) it describes the battery installed in or powering that device; on a battery item (e.g. a spare lithium battery) it describes the item itself."
     },
     "battery_installed": {
       "group": "Batteries",
       "type": "boolean",
-      "description": "true = battery is installed in a device; false = spare or loose battery in carry-on",
+      "description": "true = the battery is still installed in the device it powers; false = it is removed/spare (spare lithium batteries must go in carry-on). Only ask for items where this varies (wheelchairs, power tools, non-spillable batteries, and the 'lithium batteries <=100 Wh' entry, which despite its name covers spare batteries).",
       "applies_to": [
         "battery_powered_wheel_chairs_and_mobility_devices",
         "lithium_batteries_with_100_watt_hours_or_less_in_a_device",
         "non_spillable_wet_batteries",
         "power_tools"
+      ]
+    },
+    "battery_securely_attached": {
+      "group": "Batteries",
+      "type": "boolean",
+      "description": "true = the battery is securely attached to the mobility device; false = not.",
+      "applies_to": [
+        "battery_powered_wheel_chairs_and_mobility_devices"
+      ]
+    },
+    "battery_terminals_protected": {
+      "group": "Batteries",
+      "type": "boolean",
+      "description": "true = battery terminals are protected from short circuit; false = not.",
+      "applies_to": [
+        "battery_powered_wheel_chairs_and_mobility_devices"
+      ]
+    },
+    "battery_upright": {
+      "group": "Batteries",
+      "type": "boolean",
+      "description": "true = the battery will remain upright when stowed on the aircraft; false = not.",
+      "applies_to": [
+        "battery_powered_wheel_chairs_and_mobility_devices"
       ]
     },
     "watt_hours": {
@@ -768,6 +793,14 @@
       "applies_to": [
         "weather_barometer_or_thermometer_mercury"
       ]
+    },
+    "realistic_replica": {
+      "group": "State and contents of the item",
+      "type": "boolean",
+      "description": "true = the item is a realistic replica of a firearm, weapon or explosive (e.g. a toy gun, toy sword or replica hand grenade); false = clearly a toy that doesn't resemble one.",
+      "applies_to": [
+        "toy_guns_and_weapons"
+      ]
     }
   },
   "implied_attributes": {
@@ -785,6 +818,12 @@
     },
     "water_for_babies": {
       "medically_necessary": true
+    },
+    "non_spillable_wet_batteries": {
+      "battery_chemistry": "non_spillable_wet"
+    },
+    "lithium_batteries_with_more_than_100_watt_hours": {
+      "battery_installed": false
     }
   },
   "definitions": {

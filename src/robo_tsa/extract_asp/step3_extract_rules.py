@@ -129,7 +129,7 @@ PARTS
 [s112] kind=bag_rule; context=carry_on; applies to=glow_sticks; statement=must comply with the 3-1-1 liquids rule
 OUTPUT
 {"rules": [{"id": "r1", "action": "forbid", "items": ["glow_sticks"], "context": "carry_on",
-  "conditions": [{"ref": "carry_on_liquid_violation"}],
+  "conditions": [{"ref": "liquid_limit_violation"}],
   "unmapped": [], "evidence": ["s112"]}]}
 
 ### 5. Exemption -> unconditional_permit with unmapped detail

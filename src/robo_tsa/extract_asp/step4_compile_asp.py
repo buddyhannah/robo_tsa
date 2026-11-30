@@ -201,6 +201,18 @@ def _slug_from_entry(entry: dict) -> str:
     return ""
 
 
+# TSA "No" cells that are coarser than the entry's own note
+TSA_NO_STUB_OVERRIDES = {
+    ("knives", "carry_on"),                                   # r0018: blunt/plastic OK
+    ("swiss_army_knife", "carry_on"),                         # r0018: blunt/plastic OK
+    ("safety_razor_with_blades_allowed_without_blade", "carry_on"),  # r0017: OK without blade
+    ("co2_cartridge", "carry_on"),                            # r0025: OK if empty
+    ("co2_cartridge", "checked"),
+    ("small_compressed_gas_cartridges", "carry_on"),          # r0026/r0027: OK if empty/medical
+    ("small_compressed_gas_cartridges", "checked"),
+}
+
+
 def find_unconditional_rules(tsa_entries: list[dict]) -> list[dict]:
     """Emit unconditional stubs: forbid for "No", permit for "Yes"."""
     out: list[dict] = []
@@ -210,6 +222,8 @@ def find_unconditional_rules(tsa_entries: list[dict]) -> list[dict]:
             continue
         item = const(slug)
         for bag in BAGS:
+            if (slug, bag) in TSA_NO_STUB_OVERRIDES:
+                continue
             val = (e.get(bag) or "").strip().lower()
             if val == "no":
                 action, tag = "forbid", "forbid"
