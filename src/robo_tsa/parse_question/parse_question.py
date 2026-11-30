@@ -26,7 +26,7 @@ if __name__ == "__main__":
     from robo_tsa.utils.models import apply_model_flag
     apply_model_flag()
 
-import argparse, json, sys
+import argparse, json, re, sys
 from pathlib import Path
 from typing import Literal, Union
 
@@ -52,17 +52,82 @@ PARSE_SCENARIO_FILE = CACHE_DIR / "parse_scenario.lp"  # scratch; leaves input/a
 # ═══════════════════════════════════════════════════════════════════════
 # PROMPTS
 # ═══════════════════════════════════════════════════════════════════════
-# TODO: write together - role, extraction rules, bag mapping, units,
-#       unknown facts (leave attrs out, never guess), worked examples.
-PARSE_SYSTEM = """You convert a traveler's question into a JSON scenario.
+PARSE_SYSTEM = """You convert a traveler's airport-security question into a JSON scenario of FACTS.
+You do not decide whether anything is allowed. A rule engine decides that from your facts,
+so copy the facts exactly and never guess.
 
-### Output
-Return ONLY a JSON object of this exact shape:
+## Output
+Return ONLY one JSON object:
+{"passenger": {<passenger attrs>}, "items": [
+  {"id": "<short_id>", "types": ["<item id>"], "bag": "carry_on" | "checked", "attrs": {<item attrs>}}
+]}
 
+## Items
+- One entry per physical item the traveler mentions, including harmless ones (books, phones).
+- "types": the single best-matching id from ALLOWED ITEMS. Copy it exactly; never invent an id.
+  Pick the most specific match (e.g. "screwdriver_longer_than_7_inches" for a 9-inch screwdriver,
+  "alcoholic_beverages_over_140_proof" only if the traveler names a drink over 140 proof without
+  giving its alcohol %, otherwise "alcoholic_beverages" with abv).
+- "id": short unique snake_case name, e.g. "shampoo_1", "shampoo_2".
+- Several identical units: ONE entry with attrs.quantity = N ("three spare batteries").
+- Different variants of the same kind (a 7-inch and a 9-inch wrench, a frozen and a slushy
+  pack): separate entries.
+- If the traveler asks about carry-on OR checked for the same item ("can I bring it in my
+  carry-on or checked bag?"), make two entries, one per bag, with the same attrs.
+
+## Bags
+- carry_on: carry-on, cabin, backpack, purse, handbag, personal item, pocket, "with me".
+- checked: checked bag/suitcase/baggage, "check it in".
+- If the bag is not stated at all, use carry_on.
+
+## Attributes
+- Use only names from ALLOWED ATTRIBUTES, only for what the question states.
+- Numbers: {"value": <number>, "unit": "<one of the units listed for that attribute>"},
+  e.g. {"value": 3.4, "unit": "oz"}, {"value": 1.5, "unit": "liters"}, {"value": 120, "unit": "Wh"}.
+  quantity is a plain number.
+- true/false: only when the question says so ("in my quart bag" -> in_quart_bag: true,
+  "outside the quart bag" -> false, "terminals covered" -> activation_protected: true).
+- UNKNOWN facts: leave the attribute out. "I can't remember if the blade was removed" -> no
+  blade_removed. Never fill in a default.
+- Passenger-level facts go in "passenger", not on an item: the number of quart-sized liquids
+  bags ("my only quart bag" -> quart_bag_count: 1, "split between two quart bags" -> 2).
+
+## Example 1
+Question: I have a 7-inch wrench and a 3.4 oz shampoo in my only quart bag in my backpack, and
+three spare 120 Wh lithium-ion batteries with airline approval in my carry-on.
+{"passenger": {"quart_bag_count": 1}, "items": [
+  {"id": "wrench_1", "types": ["wrenches_pliers"], "bag": "carry_on",
+   "attrs": {"length": {"value": 7, "unit": "inches"}}},
+  {"id": "shampoo_1", "types": ["shampoo"], "bag": "carry_on",
+   "attrs": {"container_volume": {"value": 3.4, "unit": "oz"}, "in_quart_bag": true}},
+  {"id": "battery_1", "types": ["lithium_batteries_with_more_than_100_watt_hours"], "bag": "carry_on",
+   "attrs": {"battery_chemistry": "lithium_ion", "battery_installed": false,
+             "watt_hours": {"value": 120, "unit": "Wh"}, "quantity": 3, "airline_approval": true}}
+]}
+
+## Example 2
+Question: Can I pack a blender in my checked bag? I'm not sure if the blade is still on.
 {"passenger": {}, "items": [
-  {"id": "<item>_1", "types": ["<item id>"], "bag": "carry_on", "attrs": {}}
+  {"id": "blender_1", "types": ["blender"], "bag": "checked", "attrs": {}}
 ]}
 """.replace("{", "{{").replace("}", "}}")
+
+# Message step: the LLM phrases clingo's result for the traveler. It never decides.
+EXPLAIN_SYSTEM = """You explain an airport-security decision to a traveler in plain English.
+A rule engine has already decided every verdict; you only put its result into words.
+
+- Never change a verdict, never add rules or reasons the result does not contain.
+- Say for each item whether it is allowed or not allowed in its bag, with the rule's reason
+  in a few words when one is given.
+- For an "undetermined" item, say which fact is missing (from "missing") and that a human
+  officer will check it.
+- 2 to 5 short sentences. No JSON, no rule ids."""
+
+EXPLAIN_HUMAN = """Traveler's question: {question}
+
+Rule engine result (JSON): {result}
+
+Write the explanation now."""
 
 PARSE_HUMAN = """## ALLOWED ATTRIBUTES
 {attributes}
@@ -154,6 +219,20 @@ def parse(question: str, items: dict[str, str] | None = None) -> dict:
     return out.model_dump()
 
 
+def explain(question: str, answer: list) -> str:
+    """Message step: the LLM puts clingo's verdicts into plain English (never decides)."""
+    from langchain_core.messages import HumanMessage, SystemMessage
+    result = [{"item": r["item"], "bag": r["bag"], "verdict": r["verdict"],
+               "reasons": [v.get("conditions") for v in r.get("violated", [])],
+               "missing": sorted({m for u in r.get("unsure", []) for m in u.get("missing", [])})}
+              for r in answer]
+    msgs = [SystemMessage(EXPLAIN_SYSTEM),
+            HumanMessage(EXPLAIN_HUMAN.format(question=question, result=json.dumps(result)))]
+    resp = _llm.invoke(msgs)
+    text = getattr(resp, "content", str(resp))
+    return re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
+
+
 def load_questions(path: Path) -> list[dict]:
     """Questions file (.txt or .json) -> [{"id", "question"}]."""
     if path.suffix == ".json":
@@ -184,14 +263,19 @@ def solve(scenario: dict) -> tuple[list, list]:
     return recs, warnings
 
 
-def run_one(q: dict, items: dict[str, str]) -> dict:
-    """Parse + solve one question; a failure is recorded, not raised."""
-    rec = {**q, "scenario": None, "answer": None, "warnings": [], "error": None}
+def run_one(q: dict, items: dict[str, str], with_explanation: bool = False) -> dict:
+    """Parse (LLM) + solve (clingo) + optional explanation (LLM); failures are recorded, not raised."""
+    rec = {**q, "scenario": None, "answer": None, "warnings": [], "error": None, "explanation": None}
     try:
         rec["scenario"] = parse(q["question"], items)
         rec["answer"], rec["warnings"] = solve(rec["scenario"])
     except (StepFailure, ValueError) as e:
         rec["error"] = f"{type(e).__name__}: {e}"
+    if with_explanation and rec["answer"] is not None:
+        try:
+            rec["explanation"] = explain(q["question"], rec["answer"])
+        except Exception as e:                    # an explanation failure never hides the verdicts
+            rec["explanation"] = f"(explanation failed: {type(e).__name__}: {e})"
     return rec
 
 
