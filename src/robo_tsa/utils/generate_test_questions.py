@@ -20,8 +20,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from robo_tsa.utils.config import (
-    SENTENCES_FILE, TSA_ITEMS_FILE, ATTRIBUTES_FILE, TEST_QUESTIONS_FILE,
-    BAGS,
+    SENTENCES_FILE, TSA_ITEMS_FILE, ATTRIBUTES_FILE, TEST_DIR, BAGS,
 )
 
 PASSENGER_LEVEL = {"quart_bag_count"}   # attrs that describe the passenger, not an item
@@ -379,7 +378,7 @@ if __name__ == "__main__":
     p.add_argument("--sentences",  default=str(SENTENCES_FILE))
     p.add_argument("--tsa-all",    default=str(TSA_ITEMS_FILE))
     p.add_argument("--attributes", default=str(ATTRIBUTES_FILE))
-    p.add_argument("--out",        default=str(TEST_QUESTIONS_FILE))
+    p.add_argument("--out", default=str(TEST_DIR / "test_questions.json"))
     p.add_argument("--n", type=int, default=50)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--mix", type=parse_mix, default="complete=0.35,edge=0.35,missing=0.3",

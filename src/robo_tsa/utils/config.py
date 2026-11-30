@@ -15,15 +15,14 @@ from robo_tsa.llm_config import (
 )
 
 
-# ---------------------------------------
-# FILE PATHS
-# ---------------------------------------
+# Project roots
 DATA_DIR = PROJECT_ROOT / "input"
-TEST_DIR = PROJECT_ROOT / "test"
-
+TEST_DIR = PROJECT_ROOT / "test" / "test_questions"
 _ARTIFACTS_BASE = (PROJECT_ROOT / "artifacts").resolve()
 
 
+# Cache directory with extension. 
+# For TSA --> ASP pipeline
 def _resolve_cache_dir(raw_ext: str | None) -> Path:
     """artifacts/ + a validated relative extension (empty → artifacts/)."""
     ext = (raw_ext or "").strip().replace("\\", "/")
@@ -48,45 +47,70 @@ def _resolve_cache_dir(raw_ext: str | None) -> Path:
             f"CACHE_EXT escapes artifacts/: {raw_ext!r} → {candidate}"
         )
     return candidate
-
-
 CACHE_DIR = _resolve_cache_dir(os.getenv("CACHE_EXT"))
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
-# Inputs
-SENTENCES_FILE  = DATA_DIR / "sentences.json"
-TSA_ITEMS_FILE  = DATA_DIR / "tsa_all.json"
-ATTRIBUTES_FILE = DATA_DIR / "tsa_attributes.json"
-RULES_FILE      = DATA_DIR / "rules.json"
 
-# Decompose into atomic sentences
+'''
+---------------------------
+Human maintained inputs
+---------------------------
+'''
+# For TSA --> ASP pipeline
+TSA_ITEMS_FILE  = DATA_DIR / "tsa_all.json"                 # Scraped TSA data
+ATTRIBUTES_FILE = DATA_DIR / "tsa_attributes.json"          # Schema of allowed attributes/rules
+GROUPINGS_FILE  = DATA_DIR / "tsa_properties_grouped.json"  # Groups of items by properties, used for validation
+
+
+# Golden rules
+GOLD_DIR = DATA_DIR / "golden_rules"
+GOLDEN_RULES_JSON      = GOLD_DIR / "rules.json"
+
+'''
+---------------------------
+Golden ASP rules 
+- Used by NeSy system
+---------------------------
+'''
+GOLDEN_ASP_DIR =  GOLD_DIR / "asp" 
+GOLDEN_ENCODING = GOLDEN_ASP_DIR / "encoding.lp"
+GOLDEN_RULES = GOLDEN_ASP_DIR  / "rules.lp"      # for clingo
+
+
+'''
+---------------------------
+Intermediate files for converting ASP --> TSA
+---------------------------
+'''
+# 1. Deduplicate tsa_all.json notes
+SENTENCES_FILE  = DATA_DIR / "sentences.json"
+
+# 2. Decompose notes into atomic sentences
 PARTS_RAW_FILE = CACHE_DIR / "parts_raw.json"     # unfiltered decomposition output
 PARTS_FILE     = CACHE_DIR / "parts.json"         # filtered parts + advisories + implications
 
-# Extract rules
-RULES_DRAFT_FILE = CACHE_DIR / "rules_draft.json" # {rules, clusters}
+# 3. Extract rules
+    # Rough
+RULES_DRAFT_FILE     = CACHE_DIR / "rules_draft.json"               # {rules, clusters}
+RULES_UNCONDITIONAL_FILE = CACHE_DIR / "rules_unconditional.json"   # {rules}
+    # Validated
+RULES_VALIDATED_FILE = CACHE_DIR / "rules_validated.json"           # {rules, review}
 
-
-# Compile to ASP
-ASP_DIR      = DATA_DIR / "asp"
+# 4. Compile to ASP 
+ASP_DIR       = CACHE_DIR / "asp"
 ENCODING_FILE = ASP_DIR / "encoding.lp"
 RULES_LP_FILE = ASP_DIR / "rules.lp"
-SCENARIO_FILE = ASP_DIR / "scenario.lp"
 
-# Test generation / querying
-TEST_QUESTIONS_FILE = TEST_DIR / "hannah_questions.json"
-TEST_ANSWERS_FILE   = TEST_DIR / "hannah_answers.json"
-
-
-# ---------------------------------------
-# SHARED DOMAIN CONSTANTS
-# ---------------------------------------
+'''
+---------------------------
+Settings for ASP --> TSA conversion
+---------------------------
+'''
+# Shared domain constraints
 SCALE = 1000                            # integers only in ASP: scale by 1000
 BAGS  = ("carry_on", "checked")         # the two transport contexts
 
-# ---------------------------------------
-# TUNING
-# ---------------------------------------
+# Tuning
 CLASSIFY_BATCH_CHARS = 3000  # max characters per classification batch
 HUB_SENTENCE_COUNT   = 10    # items appearing in <= this many parts are clustered together
 MAX_CLUSTER_ITEMS    = 8     # max distinct items per extraction cluster

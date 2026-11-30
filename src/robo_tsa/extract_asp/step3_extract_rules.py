@@ -1,27 +1,28 @@
 #!/usr/bin/env python3
 """
-Stage 2 — extract and compile.
+Extract and compile.
 
-Clusters filtered parts (union-find + bin-pack), then per cluster the LLM
+Clusters filtered parts, then per cluster the LLM
 extracts JSON rules from a data-driven schema slice. Verification happens
-in stage 3 (step4_validation.py).
+in step4_validation.py.
 
 Inputs : PARTS_FILE, SENTENCES_FILE
-Outputs: RULES_DRAFT_FILE = {"rules": [...], "clusters": [...]}
+Outputs: RULES_DRAFT_FILE         = {"rules": [...]}  conditional rules only
+         RULES_UNCONDITIONAL_FILE = {"rules": [...]}  forbid / permit with no conditions
 """
 import argparse, json, sys
 from collections import defaultdict
 from pathlib import Path
 
 from robo_tsa.utils.config import (
-    PARTS_FILE, SENTENCES_FILE, RULES_DRAFT_FILE, DATA_DIR,
+    PARTS_FILE, SENTENCES_FILE, RULES_DRAFT_FILE, RULES_UNCONDITIONAL_FILE, DATA_DIR,
     HUB_SENTENCE_COUNT, MAX_CLUSTER_ITEMS, MAX_CLUSTER_CHARS,
     LLM_SPEC, build_chat_model,
 )
 from robo_tsa.extract_asp.extract_common import (
     Part, Rule, Extraction, Step, StepFailure, digest,
     SCHEMA, fmt_attributes, fmt_refs, usable_refs,
-    normalize, compile_permits, merge_atoms,
+    normalize, compile_permits, merge_atoms, to_atoms,
 )
 
 
@@ -201,6 +202,15 @@ def fmt_sentences(c):
     return "\n\n".join(lines)
 
 
+def split_rules(atoms):
+    """atoms -> (conditional rules, unconditional rules); unconditional ids are u0001..."""
+    cond = merge_atoms([a for a in atoms if a[2].conditions])
+    unc  = merge_atoms([a for a in atoms if not a[2].conditions])
+    for n, r in enumerate(unc, 1):
+        r.id = f"u{n:04d}"
+    return cond, unc
+
+
 def build_clusters(parts):
     by_item = defaultdict(list)
     for p in parts:
@@ -276,7 +286,7 @@ def main(parts_path: Path, sentences_path: Path):
     ref_text  = fmt_refs(usable_refs(SCHEMA["definitions"]))
 
     print("Extracting rules...")
-    atoms = []
+    atoms, permits = [], []
     for c in clusters:
         sentences = fmt_sentences(c)
         valid_ids = sorted({s["id"].split(".", 1)[0] for s in c["sentences"]})
@@ -298,12 +308,15 @@ def main(parts_path: Path, sentences_path: Path):
             print(f"\n[extract] Failed cluster: {c['id']} (items: {c['items']})",
                   file=sys.stderr)
             raise
+        permits += [r for r in draft if r.action == "unconditional_permit"]
         atoms.extend(compile_permits(draft))
 
-    rules = merge_atoms(atoms)
-    RULES_DRAFT_FILE.write_text(json.dumps(
-        {"rules": [r.model_dump(exclude_none=True) for r in rules]}, indent=2))
-    print(f"  Wrote {len(rules)} draft rule(s) → {RULES_DRAFT_FILE}")
+    cond, unc = split_rules(atoms + to_atoms(permits))
+    for path, rs in ((RULES_DRAFT_FILE, cond), (RULES_UNCONDITIONAL_FILE, unc)):
+        path.write_text(json.dumps(
+            {"rules": [r.model_dump(exclude_none=True) for r in rs]}, indent=2))
+    print(f"  Wrote {len(cond)} conditional rule(s) → {RULES_DRAFT_FILE}")
+    print(f"  Wrote {len(unc)} unconditional rule(s) → {RULES_UNCONDITIONAL_FILE}")
 
 
 if __name__ == "__main__":

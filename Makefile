@@ -28,7 +28,7 @@ check:
 	@$(RUN) python -c "import chromadb, clingo, langchain, openai, pint, pydantic, robo_tsa; \
 print('chromadb', chromadb.__version__, '| clingo', clingo.__version__)"
 	@$(RUN) python -c "import clingo; c = clingo.Control(['0', '--warn=none']); \
-c.load('input/asp/encoding.lp'); c.load('input/asp/rules.lp'); c.ground([('base', [])]); \
+c.load('input/golden_rules/asp/encoding.lp'); c.load('input/golden_rules/asp/rules.lp'); c.ground([('base', [])]); \
 print('ASP knowledge base grounds OK')"
 
 # .env must exist even for scripts that never call an LLM

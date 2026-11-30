@@ -10,7 +10,7 @@
           "verdict": "forbidden",
           "violated": [
             {
-              "rule": "r0017",
+              "rule": "r0022",
               "action": "forbid",
               "evidence": [
                 "s027",
@@ -28,7 +28,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q031_item1 is in the carry_on bag",
+            "q031_item1 is of type blender",
+            "q031_item1.blade_removed = false"
+          ]
         }
       ]
     },
@@ -77,7 +82,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q033_item1 is in the carry_on bag",
+            "q033_item1 is of type honey",
+            "q033_item1.container_volume = 120 ml"
+          ]
         },
         {
           "item": "q033_item2",
@@ -103,13 +113,19 @@
             {
               "rule": "tsa_checked_forbid_butane_curling_irons_cordless",
               "action": "forbid",
-              "evidence": [],
+              "evidence": [
+                "tsa:butane_curling_irons_cordless:checked"
+              ],
               "unmapped": [],
               "conditions": []
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q034_item1 is in the checked bag",
+            "q034_item1 is of type butane_curling_irons_cordless"
+          ]
         },
         {
           "item": "q034_item2",
@@ -172,7 +188,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q035_item3 is in the carry_on bag",
+            "q035_item3 is of type peanut_butter",
+            "q035_item3.container_volume = 150 ml"
+          ]
         }
       ]
     },
@@ -194,7 +215,7 @@
           "verdict": "forbidden",
           "violated": [
             {
-              "rule": "r0019",
+              "rule": "r0024",
               "action": "forbid",
               "evidence": [
                 "s142",
@@ -206,7 +227,7 @@
                 {
                   "attr": "length",
                   "op": ">",
-                  "value": 7,
+                  "value": 7.0,
                   "unit": "inches",
                   "scope": "item"
                 }
@@ -214,7 +235,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q036_item2 is in the carry_on bag",
+            "q036_item2 is of type wrenches_pliers",
+            "q036_item2.length = 9 inches"
+          ]
         },
         {
           "item": "q036_item3",
@@ -267,7 +293,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q037_item2 is in the carry_on bag",
+            "q037_item2 is of type conditioner",
+            "q037_item2.in_quart_bag = false"
+          ]
         },
         {
           "item": "q037_item3",
@@ -291,7 +322,7 @@
           "verdict": "forbidden",
           "violated": [
             {
-              "rule": "r0068",
+              "rule": "r0065",
               "action": "forbid",
               "evidence": [
                 "s029",
@@ -309,7 +340,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q038_item1 is in the carry_on bag",
+            "q038_item1 is of type unused_syringes",
+            "q038_item1.with_medication = false"
+          ]
         },
         {
           "item": "q038_item2",
@@ -351,7 +387,7 @@
           "verdict": "forbidden",
           "violated": [
             {
-              "rule": "r0003",
+              "rule": "r0008",
               "action": "forbid",
               "evidence": [
                 "s099",
@@ -374,7 +410,13 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q039_item2 is in the carry_on bag",
+            "q039_item2 is of type freezer_packs",
+            "q039_item2.physical_state = liquid",
+            "q039_item2.container_volume = 250 ml"
+          ]
         },
         {
           "item": "q039_item3",
@@ -449,7 +491,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q040_item3 is in the carry_on bag",
+            "q040_item3 is of type lotion",
+            "q040_item3.container_volume = 110 ml"
+          ]
         },
         {
           "item": "q040_item4",
@@ -473,7 +520,7 @@
           "verdict": "forbidden",
           "violated": [
             {
-              "rule": "r0056",
+              "rule": "r0054",
               "action": "forbid",
               "evidence": [
                 "s170"
@@ -496,7 +543,13 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q041_item1 is in the checked bag",
+            "q041_item1 is of type power_tools",
+            "q041_item1.battery_installed = true",
+            "q041_item1.activation_protected = false"
+          ]
         },
         {
           "item": "q041_item2",
@@ -603,7 +656,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "passenger.quart_bag_count = 2 count",
+            "q043_item1 is in the carry_on bag",
+            "q043_item1 is of type soap_liquid"
+          ]
         },
         {
           "item": "q043_item2",
@@ -632,7 +690,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "passenger.quart_bag_count = 2 count",
+            "q043_item2 is in the carry_on bag",
+            "q043_item2 is of type salsa_and_sauces"
+          ]
         },
         {
           "item": "q043_item3",
@@ -661,7 +724,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "passenger.quart_bag_count = 2 count",
+            "q043_item3 is in the carry_on bag",
+            "q043_item3 is of type yogurt"
+          ]
         },
         {
           "item": "q043_item4",
@@ -748,7 +816,7 @@
           "violated": [],
           "unsure": [
             {
-              "rule": "r0017",
+              "rule": "r0022",
               "action": "forbid",
               "evidence": [
                 "s027",
@@ -817,7 +885,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q045_item4 is in the carry_on bag",
+            "q045_item4 is of type coffee_liquid",
+            "q045_item4.container_volume = 130 ml"
+          ]
         },
         {
           "item": "q045_item5",
@@ -863,13 +936,19 @@
             {
               "rule": "tsa_carry_on_forbid_screwdriver_longer_than_7_inches",
               "action": "forbid",
-              "evidence": [],
+              "evidence": [
+                "tsa:screwdriver_longer_than_7_inches:carry_on"
+              ],
               "unmapped": [],
               "conditions": []
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q046_item3 is in the carry_on bag",
+            "q046_item3 is of type screwdriver_longer_than_7_inches"
+          ]
         },
         {
           "item": "q046_item4",
@@ -938,7 +1017,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q047_item3 is in the carry_on bag",
+            "q047_item3 is of type honey",
+            "q047_item3.container_volume = 101 ml"
+          ]
         },
         {
           "item": "q047_item4",
@@ -984,13 +1068,19 @@
             {
               "rule": "tsa_carry_on_forbid_tent_spikes",
               "action": "forbid",
-              "evidence": [],
+              "evidence": [
+                "tsa:tent_spikes:carry_on"
+              ],
               "unmapped": [],
               "conditions": []
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q048_item1 is in the carry_on bag",
+            "q048_item1 is of type tent_spikes"
+          ]
         },
         {
           "item": "q048_item2",
@@ -1027,7 +1117,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q048_item3 is in the carry_on bag",
+            "q048_item3 is of type jam_and_jelly",
+            "q048_item3.container_volume = 150 ml"
+          ]
         },
         {
           "item": "q048_item4",
@@ -1100,7 +1195,7 @@
           "violated": [],
           "unsure": [
             {
-              "rule": "r0003",
+              "rule": "r0008",
               "action": "forbid",
               "evidence": [
                 "s099",
@@ -1184,7 +1279,7 @@
           "violated": [],
           "unsure": [
             {
-              "rule": "r0068",
+              "rule": "r0065",
               "action": "forbid",
               "evidence": [
                 "s029",
@@ -1214,13 +1309,19 @@
             {
               "rule": "tsa_checked_forbid_butane_curling_irons_cordless",
               "action": "forbid",
-              "evidence": [],
+              "evidence": [
+                "tsa:butane_curling_irons_cordless:checked"
+              ],
               "unmapped": [],
               "conditions": []
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "q050_item5 is in the checked bag",
+            "q050_item5 is of type butane_curling_irons_cordless"
+          ]
         },
         {
           "item": "q050_item6",

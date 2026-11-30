@@ -1,0 +1,69 @@
+{
+  "properties": [
+    {
+      "property": "lga",
+      "definition": "Liquid, gel, paste, cream, or aerosol.",
+      "items": ["aerosol_insecticide", "alcoholic_beverages", "alcoholic_beverages_over_140_proof", "baby_food", "baby_formula", "bear_spray", "biological_specimens_non_infectious_in_preservative_solutions", "bottled_water", "breast_milk", "bug_repellent", "canned_foods", "chocolate_liquid", "coffee_liquid", "cologne", "concealer", "conditioner", "contact_lens_solution", "cooking_spray", "cream", "creamy_dips_and_spreads", "deodorant_aerosol", "deodorant_liquid", "detergent_liquid", "dry_shampoo_aerosol", "e_liquids", "eye_drops", "eye_liners_liquid", "flammable_liquid_gel_or_aerosol_paint", "flammable_paints", "formaldehyde_solution_less_than_10_percent", "foundation", "freezer_packs", "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_liquid_corrosive_material", "fuels", "gasoline", "gel_ice_packs", "gel_filled_toys", "gel_type_candles", "gravy", "hair_gel", "hair_spray", "hair_texturizer_aerosol", "hand_sanitizers", "heating_pad_gel", "honey", "hummus", "ice_cream", "instant_hot_cold_packs", "jam_and_jelly", "juice_for_babies", "juices", "lighter_fluid", "liquid_bleach", "liquid_medications", "liquid_nitrogen_in_a_dry_shipper", "liquid_vitamins", "lotion", "magic_8_ball", "makeup_remover", "maple_syrup", "mascara", "medications_liquid", "nail_polish", "nail_polish_remover", "oils_and_vinegars", "peanut_butter", "pepper_spray", "perfume", "pet_food_wet", "prescription_wet_pet_food", "printer_ink", "salad_dressing", "salsa_and_sauces", "self_defense_sprays", "shampoo", "shaving_cream_aerosol", "snow_globes", "soap_liquid", "soda", "soups", "spray_paint", "spray_starch", "sunscreen", "tattoo_inks", "tear_gas", "toothpaste", "water_for_babies", "wet_wipes", "wine_bottle", "yogurt"]
+    },
+    {
+      "property": "alcohol",
+      "definition": "Liquid, gel, paste, cream, or aerosol.",
+      "items": ["alcoholic_beverages", "alcoholic_beverages_over_140_proof", "wine_bottle"]
+    },
+    {
+      "property": "large_electronic",
+      "definition": "Electronic device plausibly larger than a standard phone and potentially requiring separate X-ray screening.",
+      "items": ["airbrush_make_up_machine", "blender", "bread_machine", "coffee_espresso_maker", "desktop_computers", "digital_cameras", "disassembled_computer_computer_parts_external_hard_drives", "drones_unmanned_aircraft_systems_uas", "dvd_players", "electric_fans", "full_sized_video_game_consoles", "hair_dryers", "laptops", "metal_detector", "microwave", "mixer", "nebulizers_cpaps_bipaps_and_apaps", "playstation", "portable_oxygen_concentrators", "printer", "projectors", "sewing_machine", "tablets", "television", "vacuum_robots", "virtual_reality_unit", "waffle_iron", "xbox"]
+    },
+    {
+      "property": "battery_installed",
+      "definition": "Device commonly containing an installed/rechargeable lithium battery",
+      "items": ["cell_phones", "digital_cameras", "drones_unmanned_aircraft_systems_uas", "emergency_position_indicating_radiobeacons_epirb", "hoverboards", "ipod", "laptops", "lighters_arc_lighters_electronic_lighters_e_lighters", "lighters_lithium_battery_powered", "lithium_batteries_with_100_watt_hours_or_less_in_a_device", "portable_oxygen_concentrators", "segways", "smart_luggage", "tablets", "vacuum_robots", "virtual_reality_unit"]
+    },
+    {
+      "property": "battery_spare",
+      "definition": "Loose battery, power bank, or vape category covered by the supplied definition.",
+      "items": ["electronic_cigarettes_and_vaping_devices", "lithium_batteries_with_more_than_100_watt_hours", "power_banks"]
+    },
+    {
+      "property": "flammable_or_explosive",
+      "definition": "Item commonly involving flammable contents, fuel, ignition, pyrotechnics, explosives, or pressurized aerosol propellant.",
+      "items": ["aerosol_insecticide", "alcoholic_beverages_over_140_proof", "ammunition", "bang_snaps", "bear_bangers", "bear_spray", "blasting_caps", "butane", "butane_curling_irons_cordless", "cap_guns", "cooking_spray", "deodorant_aerosol", "dry_shampoo_aerosol", "dynamite", "engine_powered_equipment_with_residual_fuel", "engines_and_engine_powered_equipment_with_residual_fuel", "english_christmas_crackers", "firecracker", "fireworks", "flammable_liquid_gel_or_aerosol_paint", "flammable_paints", "flares", "fuels", "gas_torches", "gasoline", "gun_powder", "hair_spray", "hair_texturizer_aerosol", "hand_grenades", "lighter_fluid", "lighters_arc_lighters_electronic_lighters_e_lighters", "lighters_disposable_and_zippo", "lighters_gun", "lighters_lithium_battery_powered", "lighters_torch", "matches_safety_matches", "matches_strike_anywhere_matches", "nail_polish", "nail_polish_remover", "party_poppers", "pepper_spray", "propane", "self_defense_sprays", "shaving_cream_aerosol", "small_compressed_gas_cartridges", "sparklers", "spray_paint", "spray_starch", "tear_gas", "turpentine_and_paint_thinner", "vehicle_airbags"]
+    },
+    {
+      "property": "pressurized_gas",
+      "definition": "Gas cylinder, cartridge, compressed-gas device, or oxygen/gas container.",
+      "items": ["butane", "butane_curling_irons_cordless", "co2_cartridge", "co2_cartridge_for_life_vest", "compressed_air_guns", "fire_extinguishers_and_other_compressed_gas_cylinders", "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_gases_or_water_reactive_material", "gas_torches", "lighters_torch", "medically_necessary_personal_oxygen", "propane", "recreational_oxygen", "small_compressed_gas_cartridges"]
+    },
+    {
+      "property": "toxic_or_corrosive",
+      "definition": "Item involving toxic, corrosive, pesticide, chemical, or self-defense-agent contents.",
+      "items": ["aerosol_insecticide", "bear_spray", "chlorine_for_pools_and_spas", "formaldehyde_solution_less_than_10_percent", "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_liquid_corrosive_material", "liquid_bleach", "medical_clinical_thermometer_mercury", "non_spillable_wet_batteries", "pepper_spray", "self_defense_sprays", "spillable_batteries", "tear_gas", "turpentine_and_paint_thinner", "weather_barometer_or_thermometer_mercury"]
+    },
+    {
+      "property": "sharp_object",
+      "definition": "Blade, cutting edge, pointed blade-like item, razor, scissors, needle, or sharp sporting implement.",
+      "items": ["axes_and_hatchets", "bows_and_arrows", "box_cutters", "cigar_cutters", "corkscrews_with_blade", "crampons", "darts", "disposable_razor", "drills_and_drill_bits", "grater", "ice_axes_ice_picks", "knitting_needles", "knives", "meat_cleavers", "multi_tools", "nail_clippers", "pocket_knife", "razor_type_blades", "sabers", "safety_razor_with_blades_allowed_without_blade", "saws", "scissors", "sewing_needles", "small_fishing_lures", "spear_guns", "stick_pins", "swiss_army_knife", "swords", "throwing_stars", "utility_knives_knife"]
+    },
+    {
+      "property": "blunt_or_tool",
+      "definition": "Blunt weapon/object, hand tool, long tool, or sports implement.",
+      "items": ["axes_and_hatchets", "baseball_bats", "bicycle_pumps", "billy_clubs", "black_jacks_self_defense_weapons", "bottle_opener", "brass_knuckles", "canoe_kayak_paddles", "corkscrews_with_no_blade", "cricket_bats", "crowbars", "divot_tools", "drills_and_drill_bits", "golf_clubs", "hammers", "hiking_poles", "hockey_sticks", "kubatons", "lacrosse_sticks", "mallets", "martial_arts_weapons", "multi_tool_without_blades", "nail_file_metal", "nail_guns", "night_sticks", "nunchucks", "pickleball_paddle", "pool_cues", "power_tools", "saws", "screwdriver_longer_than_7_inches", "screwdrivers_shorter_than_7_inches", "ski_poles", "tape_measures", "tennis_rackets", "tent_poles", "tools", "walking_sticks", "wrenches_pliers"]
+    },
+    {
+      "property": "firearm_or_ammo",
+      "definition": "Firearm, gun-like weapon, ammunition, firearm component, or realistic firearm replica.",
+      "items": ["ammunition", "bb_guns", "cap_guns", "compressed_air_guns", "firearms_firearm_silencers_suppressors", "flare_guns", "parts_of_guns_and_firearms", "pellet_guns", "realistic_replicas_of_firearms", "rifles", "rocket_launcher", "shell_casings", "starter_pistols", "toy_guns_and_weapons"]
+    },
+    {
+      "property": "medical",
+      "definition": "Medical device, medication, medical supply, mobility aid, or medically necessary item.",
+      "items": ["battery_powered_wheel_chairs_and_mobility_devices", "blood_sugar_test_kit", "breast_milk", "breast_pump", "canes", "casts", "contact_lens_solution", "contact_lenses", "crutches", "epipens", "external_medical_devices", "eye_drops", "inhalers", "insulin", "insulin_pumps_and_glucose_monitors", "insulin_supplies", "liquid_medications", "medical_devices", "medical_marijuana", "medical_masks", "medical_clinical_thermometer_mercury", "medically_necessary_personal_oxygen", "medications_liquid", "medications_pills", "nebulizers_cpaps_bipaps_and_apaps", "nitroglycerine_pills", "portable_oxygen_concentrators", "prosthetics", "support_braces_knee_ankle_wrist_back", "tens_unit", "unused_syringes", "used_syringes", "walkers", "wheelchairs"]
+    },
+    {
+      "property": "infant",
+      "definition": "Infant/baby product, feeding item, or child-restraint/care item explicitly associated with babies or young children.",
+      "items": ["baby_carrier", "baby_food", "baby_formula", "baby_powder", "baby_wipes", "breast_milk", "breast_pump", "child_car_seat", "juice_for_babies", "water_for_babies"]
+    }
+  ]
+}

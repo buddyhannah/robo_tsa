@@ -4,12 +4,14 @@
 Compile structured rules JSON into ASP encoding.lp + rules.lp.
 """
 import json, sys
+from collections import defaultdict
 from pathlib import Path
 
 from robo_tsa.utils.ids import asp_const, slugify
+from robo_tsa.extract_asp.extract_common import Rule, compile_permits, merge_atoms, contradictory
 from robo_tsa.utils.config import (
-    ASP_DIR, ATTRIBUTES_FILE, RULES_FILE, TSA_ITEMS_FILE,
-    BAGS, SCALE,
+    ASP_DIR, ATTRIBUTES_FILE, TSA_ITEMS_FILE,
+    RULES_VALIDATED_FILE, BAGS, SCALE
 )
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -490,6 +492,24 @@ def compile_rules(rules: list[dict], schema: dict):
 # MAIN
 # ═══════════════════════════════════════════════════════════════════════
 
+# permit_only_if -> forbid
+def simplify(atoms):
+    """Drop contradictory conjunctions, exact duplicates, and forbids implied by a shorter one."""
+    by = defaultdict(dict)                       # (item, bag) -> {frozenset(conds): atom}
+    for item, bag, r in atoms:
+        keys = frozenset(c.model_dump_json() for c in r.conditions)
+        if not contradictory(r.conditions):
+            by[(item, bag)].setdefault(keys, (item, bag, r))
+    return [a for d in by.values() for ks, a in d.items()
+            if not any(o < ks for o in d)]
+
+
+def expand_permits(rules: list[dict]) -> list[dict]:
+    """Rules with permit_only_if -> forbid-only rules (a permit's exception list is negated)."""
+    atoms = simplify(compile_permits([Rule.model_validate(r) for r in rules]))
+    return [r.model_dump(exclude_none=True) for r in merge_atoms(atoms)]
+
+
 def load_rules(path: Path) -> list[dict]:
     data = json.load(open(path, encoding="utf-8"))
     return data["rules"] if isinstance(data, dict) else data
@@ -523,7 +543,7 @@ def main(rules_path: Path, schema_path: Path, tsa_path: Path, out_dir: Path):
     All four inputs are required; there is no "run without TSA_all" mode.
     """
     # 1. load rules and schema
-    rules = load_rules(rules_path)
+    rules = expand_permits(load_rules(rules_path))
     schema = json.load(open(schema_path, encoding="utf-8"))
 
     # 2. fold in TSA-derived unconditional rules (forbid/permit)
@@ -548,4 +568,4 @@ def main(rules_path: Path, schema_path: Path, tsa_path: Path, out_dir: Path):
 
 
 if __name__ == "__main__":
-    main(RULES_FILE, ATTRIBUTES_FILE, TSA_ITEMS_FILE, ASP_DIR)
+    main(RULES_VALIDATED_FILE, ATTRIBUTES_FILE, TSA_ITEMS_FILE, ASP_DIR)
