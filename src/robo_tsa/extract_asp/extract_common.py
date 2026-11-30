@@ -241,12 +241,25 @@ def _all_conditions(r):
     return r.conditions
 
 def normalize(r):
-    """Boolean-attr written as a ref becomes an attribute test"""
+    """Boolean-attr written as a ref becomes an attribute test; duplicate conditions are dropped."""
     for c in _all_conditions(r):
         a = SCHEMA["attributes"].get(c.ref or "")
         if a and a["type"] == "boolean":
             c.attr, c.op, c.value, c.ref = c.ref, "=", True, None
+    r.conditions = list({c.model_dump_json(): c for c in r.conditions}.values())
     return r
+
+
+def contradictory(conds):
+    """True if the conditions can never all hold (same attribute = two values, ref and not-ref)."""
+    eq, refs = {}, {}
+    for c in conds:
+        if c.ref:
+            if refs.setdefault(c.ref, bool(c.negate)) != bool(c.negate):
+                return True
+        elif c.op == "=" and eq.setdefault((c.attr, c.scope, c.agg), c.value) != c.value:
+            return True
+    return False
 
 
 def negate(c):

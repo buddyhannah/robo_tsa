@@ -11,7 +11,9 @@ from pathlib import Path
 STAGES = [
     "robo_tsa.extract_asp.step1_dedupe_sentences",
     "robo_tsa.extract_asp.step2_decompose_sentences",
-    "robo_tsa.extract_asp.step3_extract_rules"
+    "robo_tsa.extract_asp.step3_extract_rules",
+    "robo_tsa.extract_asp.step4_validation",
+    "robo_tsa.extract_asp.step4_compile_asp",
 ]
 
 # Must match the name read by robo_tsa/config.py

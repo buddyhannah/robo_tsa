@@ -31,7 +31,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "bug_repellent_1 is in the carry_on bag",
+            "bug_repellent_1 is of type bug_repellent",
+            "bug_repellent_1.container_volume = 177 ml"
+          ]
         }
       ]
     },
@@ -54,7 +59,7 @@
           "violated": [],
           "unsure": [
             {
-              "rule": "r0046",
+              "rule": "r0045",
               "action": "forbid",
               "evidence": [
                 "s136",
@@ -153,7 +158,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "wine_bottle_1 is in the carry_on bag",
+            "wine_bottle_1 is of type wine_bottle",
+            "wine_bottle_1.in_quart_bag = false"
+          ]
         }
       ]
     },
@@ -167,7 +177,7 @@
           "verdict": "forbidden",
           "violated": [
             {
-              "rule": "r0007",
+              "rule": "r0011",
               "action": "forbid",
               "evidence": [
                 "s007"
@@ -177,14 +187,14 @@
                 {
                   "attr": "abv",
                   "op": ">",
-                  "value": 24,
+                  "value": 24.0,
                   "unit": "percent",
                   "scope": "item"
                 },
                 {
                   "attr": "abv",
                   "op": "<=",
-                  "value": 70,
+                  "value": 70.0,
                   "unit": "percent",
                   "scope": "item"
                 },
@@ -198,7 +208,13 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "alcoholic_beverages_1 is in the checked bag",
+            "alcoholic_beverages_1 is of type alcoholic_beverages",
+            "alcoholic_beverages_1.abv = 40 percent",
+            "alcoholic_beverages_1.retail_packaging = false"
+          ]
         }
       ]
     },
@@ -274,7 +290,7 @@
           "verdict": "forbidden",
           "violated": [
             {
-              "rule": "r0081",
+              "rule": "r0075",
               "action": "forbid",
               "evidence": [
                 "s078"
@@ -291,7 +307,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "dry_ice_1 is in the carry_on bag",
+            "dry_ice_1 is of type dry_ice",
+            "dry_ice_1.airline_approval = false"
+          ]
         },
         {
           "item": "binoculars_d",
@@ -345,7 +366,7 @@
           "verdict": "forbidden",
           "violated": [
             {
-              "rule": "r0059",
+              "rule": "r0057",
               "action": "forbid",
               "evidence": [
                 "s095",
@@ -364,7 +385,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "starter_pistols_1 is in the checked bag",
+            "starter_pistols_1 is of type starter_pistols",
+            "starter_pistols_1.declared_to_airline = false"
+          ]
         }
       ]
     },
@@ -423,7 +449,12 @@
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "makeup_remover_1 is in the carry_on bag",
+            "makeup_remover_1 is of type makeup_remover",
+            "makeup_remover_1.in_quart_bag = false"
+          ]
         },
         {
           "item": "pickleball_paddle_d",
@@ -577,13 +608,19 @@
             {
               "rule": "tsa_carry_on_forbid_starter_pistols",
               "action": "forbid",
-              "evidence": [],
+              "evidence": [
+                "tsa:starter_pistols:carry_on"
+              ],
               "unmapped": [],
               "conditions": []
             }
           ],
           "unsure": [],
-          "caveats": []
+          "caveats": [],
+          "mus": [
+            "starter_pistols_1 is in the carry_on bag",
+            "starter_pistols_1 is of type starter_pistols"
+          ]
         },
         {
           "item": "starter_pistols_2",
@@ -592,7 +629,7 @@
           "violated": [],
           "unsure": [
             {
-              "rule": "r0057",
+              "rule": "r0055",
               "action": "forbid",
               "evidence": [
                 "s095",
@@ -613,7 +650,7 @@
               ]
             },
             {
-              "rule": "r0058",
+              "rule": "r0056",
               "action": "forbid",
               "evidence": [
                 "s095",

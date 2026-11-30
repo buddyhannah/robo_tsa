@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Stage 1 - prepare parts.
+Prepare parts.
 
-Runs the semantic decomposition of sentences into atomic policy parts,
+Run the semantic decomposition of sentences into atomic policy parts,
 then filters advice / unclear / redundant parts and saves artifacts.
 
 Inputs : SENTENCES_FILE, TSA_ITEMS_FILE
@@ -23,6 +23,8 @@ from robo_tsa.extract_asp.extract_common import (
     Kind, Ctx, Part, Classification, Step, StepFailure,
 )
 
+import os
+from robo_tsa.utils.config import PARTS_RAW_FILE, CACHE_DIR
 # ═══════════════════════════════════════════════════════════════════════
 # PROMPTS
 # ═══════════════════════════════════════════════════════════════════════
