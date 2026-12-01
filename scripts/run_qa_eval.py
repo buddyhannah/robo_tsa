@@ -74,10 +74,11 @@ class NeSyBaseline:
 
     name = "nesy"
 
-    def __init__(self, asp_dir: str | Path):
+    def __init__(self, asp_dir: str | Path, explain: str = "deletion"):
         from robo_tsa.answer_questions.run_ask_nesy import _setup
 
         self.asp_dir = Path(asp_dir)
+        self.explain = explain
         self.items, self.rules_by_id = _setup(self.asp_dir)
 
     def answer(self, question: str, item: dict, env: dict) -> dict:
@@ -85,11 +86,11 @@ class NeSyBaseline:
             from robo_tsa.answer_questions.run_ask_nesy import run_one
 
             rec = run_one({"id": item.get("id"), "question": question},
-                          self.items, self.rules_by_id, self.asp_dir)
+                          self.items, self.rules_by_id, self.asp_dir, self.explain)
             return {
                 "answer": rec["answer"],
                 "formal": {"scenario": rec["scenario"], "asp": rec["asp"]},
-                "meta": {"warnings": rec["warnings"]},
+                "meta": {"warnings": rec["warnings"], "explain": self.explain},
                 "error": rec["error"],
             }
         except Exception as e:
@@ -109,7 +110,7 @@ def build_baseline(name: str, args):
         return ChunkRetrievalBaseline(args.context_token_limit)
 
     if name == "nesy":
-        return NeSyBaseline(args.asp_dir)
+        return NeSyBaseline(args.asp_dir, args.explain)
 
     if name == "llm_kb":
         return LLMKBBaseline()
@@ -347,6 +348,13 @@ def main():
     )
     parser.add_argument("--model", help=model_help())
     parser.add_argument("--limit", type=int, default=0, help="only the first N questions")
+    parser.add_argument(
+        "--explain",
+        choices=["deletion", "smallest"],
+        default="deletion",
+        help="nesy MUS for forbidden items: deletion (subset-minimal) or smallest "
+             "(minimum, Algorithm 1 of Vasileiou et al. AAAI-21)",
+    )
     parser.add_argument(
         "--no-verdicts",
         action="store_true",

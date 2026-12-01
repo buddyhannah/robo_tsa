@@ -39,7 +39,8 @@ def load_questions(path: Path) -> list[dict]:
             for n, q in enumerate((l for l in lines if l and not l.startswith("#")), 1)]
 
 
-def run_one(q: dict, items: dict, rules_by_id: dict, asp_dir: Path) -> dict:
+def run_one(q: dict, items: dict, rules_by_id: dict, asp_dir: Path,
+            explain: str = "deletion") -> dict:
     """Question -> scenario -> verdicts -> answer (one record)."""
     rec = {**q, "scenario": None, "asp": None, "warnings": [], "answer": None, "error": None}
     try:
@@ -47,7 +48,7 @@ def run_one(q: dict, items: dict, rules_by_id: dict, asp_dir: Path) -> dict:
         # step2 keeps the scenario in memory — nothing is written
         rec["asp"], rec["warnings"] = step2.run(
             rec["scenario"], SCHEMA, rules_by_id,
-            asp_dir / "encoding.lp", asp_dir / "rules.lp")
+            asp_dir / "encoding.lp", asp_dir / "rules.lp", explain=explain)
         rec["answer"] = step3.translate(q["question"], rec["scenario"], rec["asp"])
     except (StepFailure, ValueError, KeyError) as e:
         rec["error"] = f"{type(e).__name__}: {e}"
@@ -82,16 +83,16 @@ def _print_result(rec: dict, q: dict, index=None) -> None:
     print(f"\nANSWER:\n{rec['answer']}")
 
 
-def main(questions: list[dict], asp_dir: Path) -> None:
+def main(questions: list[dict], asp_dir: Path, explain: str = "deletion") -> None:
     """Batch mode: run every question in order."""
     items, rules_by_id = _setup(asp_dir)
     for n, q in enumerate(questions, 1):
-        rec = run_one(q, items, rules_by_id, asp_dir)
+        rec = run_one(q, items, rules_by_id, asp_dir, explain)
         _print_result(rec, q, index=f"{n}/{len(questions)}")
     # No file writes: everything above goes to stdout / stderr only.
 
 
-def _interactive_loop(asp_dir: Path) -> None:
+def _interactive_loop(asp_dir: Path, explain: str = "deletion") -> None:
     """Prompt one question at a time, print each answer immediately.
 
     Exits on blank line, 'exit'/'quit', Ctrl-D (EOF), or Ctrl-C.
@@ -113,7 +114,7 @@ def _interactive_loop(asp_dir: Path) -> None:
             break
         n += 1
         q = {"id": f"q{n:03d}", "question": text}
-        _print_result(run_one(q, items, rules_by_id, asp_dir), q, index=n)
+        _print_result(run_one(q, items, rules_by_id, asp_dir, explain), q, index=n)
     print(f"[done] {n} question(s) processed.", file=sys.stderr)
 
 
@@ -128,6 +129,9 @@ if __name__ == "__main__":
                    help=f"ASP directory with encoding.lp/rules.lp "
                         f"(default: {GOLDEN_ASP_DIR})")
     p.add_argument("--model", default=None, help=model_help())
+    p.add_argument("--explain", choices=sorted(step2.EXPLAIN), default="deletion",
+                   help="MUS for forbidden items: deletion (subset-minimal) or "
+                        "smallest (minimum, Algorithm 1 of Vasileiou et al. AAAI-21)")
     a = p.parse_args()
 
     asp_dir = Path(a.asp_dir) if a.asp_dir else GOLDEN_ASP_DIR
@@ -136,8 +140,8 @@ if __name__ == "__main__":
         questions = load_questions(Path(a.file))
         if not questions:
             sys.exit("no questions provided")
-        main(questions, asp_dir)
+        main(questions, asp_dir, a.explain)
     elif a.question:
-        main([{"id": "p001", "question": a.question}], asp_dir)
+        main([{"id": "p001", "question": a.question}], asp_dir, a.explain)
     else:
-        _interactive_loop(asp_dir)
+        _interactive_loop(asp_dir, a.explain)
