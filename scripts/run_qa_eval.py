@@ -1,15 +1,38 @@
 #!/usr/bin/env python3
-"""Run QA evaluation across selected baselines."""
+"""Run QA evaluation across selected baselines.
 
+
+uv run scripts/run_qa_eval.py \
+    --questions test/test_questions/nirali_questions.json \
+    --baselines nesy llm chunk_retrieval \
+    --context-token-limit 4000 \
+    --model openrouter/nvidia/nemotron-3.5-lightning:free \
+    --judge-model openrouter/nvidia/nemotron-3.5-lightning:free \
+    --out artifacts/eval/nirali_questions
+
+"""
 from __future__ import annotations
+
+if __name__ == "__main__":
+    # --model must set LLM_MODELS before robo_tsa.utils.config is imported
+    from robo_tsa.utils.models import apply_model_flag
+    apply_model_flag()
 
 import argparse
 import json
+import re
 from pathlib import Path
 from typing import Any
 
+from pydantic import BaseModel, Field
+
 from robo_tsa.baselines.llm import LLMBaseline
-from robo_tsa.utils.config import build_chat_model
+from robo_tsa.utils.config import LLM_SPEC, LLM_TEMPERATURE
+from robo_tsa.llm_config.config import _build_one
+from robo_tsa.utils.models import model_help
+from robo_tsa.extract_asp.extract_common import Step, StepFailure
+
+DEFAULT_CONTEXT_TOKEN_LIMIT = 4000
 
 
 def get_question(item: dict) -> str:
@@ -43,7 +66,10 @@ def get_reference_answer(item: dict) -> str:
 
 
 class ChunkRetrievalBaseline:
-    """Placeholder for the chunk-retrieval baseline."""
+    """Placeholder for the chunk-retrieval (RAG) baseline.
+
+    The context token limit belongs to this baseline only.
+    """
 
     name = "chunk_retrieval"
 
@@ -63,6 +89,7 @@ class ChunkRetrievalBaseline:
         }
 
 
+
 class NeSyBaseline:
     """Wrapper around the existing NeSy implementation."""
 
@@ -71,29 +98,38 @@ class NeSyBaseline:
     def __init__(self, asp_dir: str | Path):
         from robo_tsa.answer_questions.run_ask_nesy import _setup
 
-        self.env = _setup(Path(asp_dir))
+        self.asp_dir = Path(asp_dir)
+
+        # Load the NeSy environment only once.
+        self.items, self.rules_by_id = _setup(self.asp_dir)
 
     def answer(self, question: str, item: dict, env: dict) -> dict:
         try:
             from robo_tsa.answer_questions.run_ask_nesy import run_one
 
-            result = run_one(question, self.env)
+            # run_one expects a question dictionary, not a string.
+            q = {
+                "id": item.get("id", "unknown"),
+                "question": question,
+            }
 
-            if isinstance(result, dict):
-                answer = result.get("answer")
-                return {
-                    "answer": answer if answer is not None else str(result),
-                    "formal": result.get("formal"),
-                    "meta": result.get("meta", {}),
-                    "error": result.get("error"),
-                }
+            result = run_one(
+                q,
+                self.items,
+                self.rules_by_id,
+                self.asp_dir,
+            )
 
             return {
-                "answer": str(result),
-                "formal": None,
-                "meta": {},
-                "error": None,
+                "answer": result.get("answer"),
+                "formal": result.get("asp"),
+                "meta": {
+                    "scenario": result.get("scenario"),
+                    "warnings": result.get("warnings", []),
+                },
+                "error": result.get("error"),
             }
+
         except Exception as e:
             return {
                 "answer": None,
@@ -116,74 +152,80 @@ def build_baseline(name: str, args):
     raise ValueError(f"Unknown baseline: {name}")
 
 
+# ═══════════════════════════════════════════════════════════════════════
+# JUDGE (only built when --judge-model is given)
+# ═══════════════════════════════════════════════════════════════════════
+class Judgment(BaseModel):
+    score: float = Field(ge=0, le=1)
+    feedback: str
+
+
+JUDGE_SYSTEM = """You evaluate an answer to a TSA baggage-rule question.
+
+Scoring:
+- 1: The overall verdict is correct, and the explanation correctly pinpoints the issue
+- 0.5: The verdict is correct, but the explanation is missing or misstating important details
+- 0: Incorrect, irrelevant, or does not answer the question
+
+Do not require identical wording. Judge factual correctness.
+Return ONLY a JSON object: {"score": 0.0, "feedback": "brief explanation"}
+""".replace("{", "{{").replace("}", "}}")
+
+JUDGE_HUMAN = """## QUESTION
+{question}
+
+## REFERENCE ANSWER
+{reference}
+
+## PREDICTED ANSWER
+{predicted}"""
+
+
+def make_judge_step(spec: str) -> Step:
+    """Judge Step on its own model, independent of --model.
+
+    Builds a single model for `spec` (no fallback chain), the same way
+    build_chat_model builds each entry of LLM_SPECS.
+
+    The model spec is part of the step name, so each judge model gets its own
+    cache file and a cached verdict is never reused across judge models.
+    """
+    name = "judge_" + re.sub(r"[^A-Za-z0-9]+", "_", spec).strip("_")
+    return Step(name, JUDGE_SYSTEM, JUDGE_HUMAN, _build_one(spec, LLM_TEMPERATURE), Judgment)
+
 
 def judge_answer(
-    judge_llm,
+    judge_step: Step,
     question: str,
     reference_answer: str,
     predicted_answer: str,
 ) -> dict:
     """Judge only the final natural-language answer."""
-
-    prompt = f"""You are evaluating an answer to a TSA baggage-rule question.
-
-Question:
-{question}
-
-Reference answer:
-{reference_answer}
-
-Predicted answer:
-{predicted_answer}
-
-Evaluate the predicted answer against the reference answer.
-
-Scoring:
-- 1.0: Correct and sufficiently complete.
-- 0.5: Partially correct, but missing or misstating important details.
-- 0.0: Incorrect, irrelevant, or does not answer the question.
-
-Do not require identical wording. Judge factual correctness.
-
-Return ONLY valid JSON in this format:
-{{
-  "score": 0.0,
-  "feedback": "Brief explanation"
-}}
-"""
-
     try:
-        response = judge_llm.invoke(prompt)
-        content = response.content
-
-        # Handle responses returned as text.
-        if isinstance(content, str):
-            result = json.loads(content)
-        elif isinstance(content, dict):
-            result = content
-        else:
-            raise ValueError(
-                f"Unexpected judge response type: {type(content).__name__}"
-            )
-
-        score = float(result.get("score", 0))
-        score = max(0.0, min(1.0, score))
-
-        return {
-            "score": score,
-            "feedback": str(result.get("feedback", "")),
-        }
-
-    except Exception as e:
-        print(f"\n[JUDGE ERROR] {type(e).__name__}: {e}")
-        return {
-            "score": 0.0,
-            "feedback": f"Judge error: {type(e).__name__}: {e}",
-        }
+        j = judge_step.run([{"question": question,
+                             "reference": reference_answer,
+                             "predicted": predicted_answer}])[0]
+        return {"score": j.score, "feedback": j.feedback}
+    except StepFailure as e:
+        print(f"\n[JUDGE ERROR] {e}")
+        return {"score": 0.0, "feedback": f"Judge error: {e}"}
 
 
-def run_eval(items: list[dict], baselines: list[str], args):
-    judge_llm = build_chat_model()
+def summarize(rows: list[dict], judged: bool) -> dict:
+    summary = {
+        "count": len(rows),
+        "answered": sum(bool(r["answer"]) for r in rows),
+        "errors": sum(bool(r["error"]) for r in rows),
+    }
+    if judged:
+        scores = [r["score"] for r in rows]
+        summary["average_score"] = sum(scores) / len(scores) if scores else 0.0
+        summary["full_marks"] = sum(s == 1.0 for s in scores)
+    return summary
+
+
+def run_eval(items: list[dict], baselines: list[str], args, judge_step: Step | None):
+    judged = judge_step is not None
 
     output_dir = Path(args.out)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -206,12 +248,20 @@ def run_eval(items: list[dict], baselines: list[str], args):
 
             predicted_answer = result.get("answer") or ""
 
-            judgment = judge_answer(
-                judge_llm,
-                question,
-                reference_answer,
-                predicted_answer,
-            )
+            if not judged:
+                judgment = {"score": None, "feedback": None}
+            elif not predicted_answer:
+                judgment = {
+                    "score": 0.0,
+                    "feedback": f"No answer produced: {result.get('error')}",
+                }
+            else:
+                judgment = judge_answer(
+                    judge_step,
+                    question,
+                    reference_answer,
+                    predicted_answer,
+                )
 
             row = {
                 "id": item.get("id", index),
@@ -233,14 +283,17 @@ def run_eval(items: list[dict], baselines: list[str], args):
                 }
             )
 
-        scores = [row["score"] for row in baseline_results]
-        average = sum(scores) / len(scores) if scores else 0.0
-        full_marks = sum(score == 1.0 for score in scores)
-
-        print(
-            f"{baseline_name}: average={average:.3f}, "
-            f"full marks={full_marks}/{len(scores)}"
-        )
+        s = summarize(baseline_results, judged)
+        if judged:
+            print(
+                f"{baseline_name}: average={s['average_score']:.3f}, "
+                f"full marks={s['full_marks']}/{s['count']}"
+            )
+        else:
+            print(
+                f"{baseline_name}: answered={s['answered']}/{s['count']}, "
+                f"errors={s['errors']} (judge not run)"
+            )
 
         result_path = output_dir / f"{baseline_name}_results.json"
         with result_path.open("w", encoding="utf-8") as f:
@@ -250,17 +303,13 @@ def run_eval(items: list[dict], baselines: list[str], args):
         for row in all_results:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
-    summary = {}
+    summary = {
+        "models": {"answerer": LLM_SPEC, "judge": args.judge_model},
+    }
 
     for baseline_name in baselines:
         rows = [row for row in all_results if row["baseline"] == baseline_name]
-        scores = [row["score"] for row in rows]
-
-        summary[baseline_name] = {
-            "count": len(scores),
-            "average_score": sum(scores) / len(scores) if scores else 0.0,
-            "full_marks": sum(score == 1.0 for score in scores),
-        }
+        summary[baseline_name] = summarize(rows, judged)
 
     summary_path = output_dir / "summary.json"
     with summary_path.open("w", encoding="utf-8") as f:
@@ -284,10 +333,21 @@ def main():
         choices=["llm", "chunk_retrieval", "nesy"],
     )
     parser.add_argument(
+        "--model",
+        required=True,
+        help="Answerer model for the selected baselines. " + model_help(),
+    )
+    parser.add_argument(
+        "--judge-model",
+        default=None,
+        help="Judge model. If omitted, answers are not judged and no scores are produced.",
+    )
+    parser.add_argument(
         "--context-token-limit",
         type=int,
-        default=4000,
-        help="Maximum context tokens for chunk retrieval.",
+        default=None,
+        help="Maximum context tokens for chunk retrieval "
+             f"(only with the chunk_retrieval baseline; default {DEFAULT_CONTEXT_TOKEN_LIMIT}).",
     )
     parser.add_argument(
         "--asp-dir",
@@ -300,6 +360,11 @@ def main():
 
     args = parser.parse_args()
 
+    if args.context_token_limit is not None and "chunk_retrieval" not in args.baselines:
+        parser.error("--context-token-limit only applies to the chunk_retrieval baseline")
+    if "chunk_retrieval" in args.baselines and args.context_token_limit is None:
+        args.context_token_limit = DEFAULT_CONTEXT_TOKEN_LIMIT
+
     with open(args.questions, "r", encoding="utf-8") as f:
         data = json.load(f)
 
@@ -308,10 +373,16 @@ def main():
     if not isinstance(items, list):
         raise ValueError("The questions JSON must contain a list of questions.")
 
+    judge_step = make_judge_step(args.judge_model) if args.judge_model else None
+
     print(f"{len(items)} questions")
     print(f"Baselines: {', '.join(args.baselines)}")
+    print(f"Answerer model: {LLM_SPEC}")
+    print(f"Judge model: {args.judge_model or 'none (judging skipped)'}")
+    if "chunk_retrieval" in args.baselines:
+        print(f"Chunk retrieval context token limit: {args.context_token_limit}")
 
-    run_eval(items, args.baselines, args)
+    run_eval(items, args.baselines, args, judge_step)
 
 
 if __name__ == "__main__":

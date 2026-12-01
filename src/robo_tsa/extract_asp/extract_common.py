@@ -69,12 +69,19 @@ class EmptySentenceError(ValueError):
 # ═══════════════════════════════════════════════════════════════════════
 # UTILITIES
 # ═══════════════════════════════════════════════════════════════════════
+_DECODER = json.JSONDecoder()
+
+
 def strip_fences_and_parse(text: str) -> dict:
-    text = text.strip()
-    if text.startswith("```"):
-        lines = text.split("\n")
-        text = "\n".join(lines[1:-1] if lines[-1] == "```" else lines[1:])
-    return json.loads(text)
+    """First JSON object in a model reply.
+
+    Tolerates code fences, prose before the object, and trailing text. An empty reply raises a readable ValueError.
+    """
+    text = re.sub(r"```(?:json)?", "", text or "", flags=re.I)
+    start = text.find("{")
+    if start == -1:
+        raise ValueError(f"no JSON object in model output: {text.strip()[:200]!r}")
+    return _DECODER.raw_decode(text[start:])[0]   # ignores anything after the object
 
 
 def digest(*parts) -> str:

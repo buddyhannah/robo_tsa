@@ -80,7 +80,8 @@ def standardize(name: str, raw) -> AttrValue:
     value, unit = raw["value"], raw.get("unit") or canon
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{name}: value must be numeric, got {value!r}")
-    return {"value": round(value * factor(unit, canon), 6), "unit": canon}
+    conv = 1.0 if unit == canon else factor(unit, canon)
+    return {"value": round(value * conv, 6), "unit": canon}
 
 
 class ScenarioItem(BaseModel):
