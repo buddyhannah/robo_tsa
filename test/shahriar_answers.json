@@ -1,0 +1,1135 @@
+{
+  "questions": [
+    {
+      "id": "q051",
+      "question": "Quick question before my flight. In my checked suitcase I have a pair of scissors with 6-inch blades, a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag and my phone. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+      "answer": [
+        {
+          "item": "scissors_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "rum_1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0005",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s009"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "abv",
+                  "op": ">",
+                  "value": 70,
+                  "unit": "percent",
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "phone_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q052",
+      "question": "I'm checking my bags for a flight next week. In my carry-on I have my laptop. In my checked suitcase I have a torch lighter and a power bank. Can I bring all of this?",
+      "answer": [
+        {
+          "item": "torch_lighter_1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_checked_forbid_lighters_torch",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "power_bank_1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_checked_forbid_power_banks",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "laptop_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q053",
+      "question": "I'm flying out tomorrow. In my carry-on I have a pack of sparklers and a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag. In my checked suitcase I have a pair of scissors with 4.5-inch blades. I'm only bringing one quart-sized liquids bag. Which of these can I take?",
+      "answer": [
+        {
+          "item": "sparklers_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_carry_on_forbid_sparklers",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "scissors_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "rum_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            },
+            {
+              "rule": "r0005",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s009"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "abv",
+                  "op": ">",
+                  "value": 70,
+                  "unit": "percent",
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q054",
+      "question": "Quick question before my flight. In my carry-on I have a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag and my phone. In my checked suitcase I have a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+      "answer": [
+        {
+          "item": "rum_1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0005",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s009"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "abv",
+                  "op": ">",
+                  "value": 70,
+                  "unit": "percent",
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "wine_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "phone_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q055",
+      "question": "I'm packing for a domestic trip. In my carry-on I have a power bank and a 150 ml bottle of shampoo, in my quart-sized liquids bag. In my checked suitcase I have a 6 oz tube of toothpaste, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?",
+      "answer": [
+        {
+          "item": "power_bank_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "toothpaste_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "shampoo_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q056",
+      "question": "Quick question before my flight. In my carry-on I have a pack of sparklers. In my checked suitcase I have a 6 oz tube of toothpaste, not in a quart-sized bag, a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag and a kitchen knife. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+      "answer": [
+        {
+          "item": "toothpaste_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "sparklers_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_carry_on_forbid_sparklers",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "rum_1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0005",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s009"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "abv",
+                  "op": ">",
+                  "value": 70,
+                  "unit": "percent",
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "knife_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q057",
+      "question": "I'm packing for a domestic trip. In my carry-on I have a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag and a pair of scissors with 6-inch blades. In my checked suitcase I have a 6 oz tube of toothpaste, not in a quart-sized bag and a kitchen knife. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+      "answer": [
+        {
+          "item": "toothpaste_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "knife_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "wine_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "scissors_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0020",
+              "action": "forbid",
+              "evidence": [
+                "s155",
+                "s180"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "length",
+                  "op": ">=",
+                  "value": 4,
+                  "unit": "inches",
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q058",
+      "question": "Quick question before my flight. In my carry-on I have a kitchen knife, my phone and my laptop. In my checked suitcase I have a torch lighter. Can I bring all of this?",
+      "answer": [
+        {
+          "item": "knife_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_carry_on_forbid_knives",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "phone_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "torch_lighter_1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_checked_forbid_lighters_torch",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "laptop_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q059",
+      "question": "I'm checking my bags for a flight next week. In my carry-on I have a kitchen knife and a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag. In my checked suitcase I have a torch lighter and my laptop. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+      "answer": [
+        {
+          "item": "torch_lighter_1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_checked_forbid_lighters_torch",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "laptop_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "knife_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_carry_on_forbid_knives",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "wine_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q060",
+      "question": "Quick question before my flight. In my carry-on I have a torch lighter, a pack of sparklers and a power bank. In my checked suitcase I have a 150 ml bottle of shampoo, in my quart-sized liquids bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?",
+      "answer": [
+        {
+          "item": "torch_lighter_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_carry_on_forbid_lighters_torch",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "sparklers_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_carry_on_forbid_sparklers",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "shampoo_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "power_bank_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q061",
+      "question": "Quick question before my flight. In my carry-on I have a pair of scissors with 6-inch blades, a 6 oz tube of toothpaste, in my quart-sized liquids bag and a torch lighter. In my checked suitcase I have a 8 oz bottle of shampoo, in my quart-sized liquids bag and a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+      "answer": [
+        {
+          "item": "shampoo_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "wine_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "scissors_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0020",
+              "action": "forbid",
+              "evidence": [
+                "s155",
+                "s180"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "length",
+                  "op": ">=",
+                  "value": 4,
+                  "unit": "inches",
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "toothpaste_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "torch_lighter_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_carry_on_forbid_lighters_torch",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q062",
+      "question": "I'm checking my bags for a flight next week. In my carry-on I have a kitchen knife, a 8 oz bottle of shampoo, not in a quart-sized bag, a pair of scissors with 4.5-inch blades and a 6 oz tube of toothpaste, not in a quart-sized bag. In my checked suitcase I have a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?",
+      "answer": [
+        {
+          "item": "knife_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_carry_on_forbid_knives",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "wine_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "shampoo_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "scissors_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0020",
+              "action": "forbid",
+              "evidence": [
+                "s155",
+                "s180"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "length",
+                  "op": ">=",
+                  "value": 4,
+                  "unit": "inches",
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "toothpaste_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q063",
+      "question": "Quick question before my flight. In my carry-on I have my phone, a 50 ml bottle of shampoo, not in a quart-sized bag and a pack of sparklers. In my checked suitcase I have a torch lighter and a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?",
+      "answer": [
+        {
+          "item": "phone_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "shampoo_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "sparklers_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_carry_on_forbid_sparklers",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "torch_lighter_1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_checked_forbid_lighters_torch",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "wine_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q064",
+      "question": "I'm packing for a domestic trip. In my carry-on I have a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag, a 2 oz tube of toothpaste, in my quart-sized liquids bag and a kitchen knife. In my checked suitcase I have my phone and my laptop. I'm only bringing one quart-sized liquids bag. Which of these can I take?",
+      "answer": [
+        {
+          "item": "rum_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            },
+            {
+              "rule": "r0005",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s009"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "attr": "abv",
+                  "op": ">",
+                  "value": 70,
+                  "unit": "percent",
+                  "scope": "item"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "phone_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "toothpaste_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "laptop_1",
+          "bag": "checked",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "knife_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_carry_on_forbid_knives",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    },
+    {
+      "id": "q065",
+      "question": "I'm flying out tomorrow. In my carry-on I have my laptop, a power bank and a 6 oz tube of toothpaste, in my quart-sized liquids bag. In my checked suitcase I have a torch lighter and a pack of sparklers. I'm only bringing one quart-sized liquids bag. Which of these can I take?",
+      "answer": [
+        {
+          "item": "laptop_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "torch_lighter_1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_checked_forbid_lighters_torch",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "power_bank_1",
+          "bag": "carry_on",
+          "verdict": "allowed",
+          "violated": [],
+          "unsure": [],
+          "caveats": [
+            "explicitly permitted by an unconditional-permit rule"
+          ]
+        },
+        {
+          "item": "toothpaste_1",
+          "bag": "carry_on",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "r0001",
+              "action": "forbid",
+              "evidence": [
+                "s007",
+                "s038",
+                "s111",
+                "s112",
+                "s117",
+                "s163",
+                "s192"
+              ],
+              "unmapped": [],
+              "conditions": [
+                {
+                  "scope": "item",
+                  "ref": "liquid_limit_violation"
+                }
+              ]
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        },
+        {
+          "item": "sparklers_1",
+          "bag": "checked",
+          "verdict": "forbidden",
+          "violated": [
+            {
+              "rule": "tsa_checked_forbid_sparklers",
+              "action": "forbid",
+              "evidence": [],
+              "unmapped": [],
+              "conditions": []
+            }
+          ],
+          "unsure": [],
+          "caveats": []
+        }
+      ]
+    }
+  ]
+}

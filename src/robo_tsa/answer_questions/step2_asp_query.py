@@ -204,8 +204,11 @@ def scenario_facts(lp: str) -> list[str]:
     return list(dict.fromkeys(f.strip() for f in text.split(".") if f.strip()))
 
 
-def mus(files: list[Path], facts: list[str], item: str, bag: str) -> list[str]:
-    """Minimal subset of `facts` still forcing forbidden(item, bag)."""
+def forced_oracle(files: list[Path], facts: list[str], item: str, bag: str):
+    """Ground once; forced(present) is True iff `present` (a subset of facts) still
+    forces forbidden(item, bag). Facts are soft (#external); the rules and
+    ¬φ (`:- target, forbidden(item, bag).`) are hard, so forced(S) means S ∧ ¬φ is UNSAT.
+    forced.calls counts solver calls."""
     import clingo
     ctl = clingo.Control(["--warn=none"])
     for f in files:
@@ -217,10 +220,22 @@ def mus(files: list[Path], facts: list[str], item: str, bag: str) -> list[str]:
     sym = {x: clingo.parse_term(x) for x in facts + [target]}
 
     def forced(present):
+        forced.calls += 1
         for x in facts + [target]:
             ctl.assign_external(sym[x], x == target or x in present)
         return not ctl.solve().satisfiable
+    forced.calls = 0
+    return forced
 
+
+def mus(files: list[Path], facts: list[str], item: str, bag: str) -> list[str]:
+    """Minimal subset of `facts` still forcing forbidden(item, bag)."""
+    return deletion_mus(forced_oracle(files, facts, item, bag), facts)
+
+
+def deletion_mus(forced, facts: list[str], stats: dict | None = None) -> list[str]:
+    """Deletion-based MUS: drop each fact that is not needed. Subset-minimal, not
+    necessarily smallest; which MUS you get depends on the order of `facts`."""
     cur = list(facts)
     if not forced(cur):
         return []
@@ -228,6 +243,66 @@ def mus(files: list[Path], facts: list[str], item: str, bag: str) -> list[str]:
         if forced([x for x in cur if x != f]):
             cur.remove(f)
     return cur
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# Smallest support: Algorithm 1 of Vasileiou, Previti & Yeoh, "On Exploiting
+# Hitting Sets for Model Reconciliation" (AAAI-21), following the CSCI 5750
+# SAT lecture (sat.py: min_hitting_set, get_mcs, compute_smallest_support).
+#
+#   H ← ∅
+#   loop:  seed ← minHS(H)                  minimum hitting set of MCSes so far
+#          if seed ∧ ¬φ is UNSAT: return seed  (a smallest support)
+#          H ← H ∪ { getMCS(seed, KB^s ∧ ¬φ^h) }
+#
+# Here KB^s = scenario facts (soft), ¬φ and the rules are hard. The minimum
+# guarantee assumes monotonicity: dropping facts never creates forbidden(...).
+# The encoding derives some atoms from `not ...`, so in rare scenarios that can
+# fail; the loop still terminates, because each new MCS is disjoint from its seed.
+# ═══════════════════════════════════════════════════════════════════════
+def min_hitting_set(collection: list[set[int]], n: int) -> set[int]:
+    """Minimum-cardinality hitting set over fact indices 0..n-1, as MaxSAT:
+    hard = pick an index from every set, soft = prefer not to pick each index."""
+    if not collection:
+        return set()
+    from pysat.formula import WCNF
+    from pysat.examples.rc2 import RC2
+    wcnf = WCNF()
+    for S in collection:
+        wcnf.append([i + 1 for i in sorted(S)])     # hard
+    for i in range(n):
+        wcnf.append([-(i + 1)], weight=1)           # soft
+    with RC2(wcnf) as optimizer:
+        model = set(optimizer.compute())
+    return {i for i in range(n) if i + 1 in model}
+
+
+def get_mcs(forced, facts: list[str], seed: set[int]) -> set[int]:
+    """Grow seed to a maximal satisfiable subset (seed ∧ ¬φ stays SAT); the MCS is
+    what is left over. Always disjoint from seed, so always new."""
+    mss = set(seed)
+    for i in range(len(facts)):
+        if i not in mss and not forced([facts[j] for j in sorted(mss | {i})]):
+            mss.add(i)
+    return set(range(len(facts))) - mss
+
+
+def smallest_support(forced, facts: list[str], stats: dict | None = None) -> list[str]:
+    """Algorithm 1: a cardinality-minimum subset of `facts` forcing the verdict."""
+    if not forced(facts):
+        return []
+    H: list[set[int]] = []                          # MCSes learned so far
+    while True:
+        seed = min_hitting_set(H, len(facts))
+        epsilon = [facts[i] for i in sorted(seed)]
+        if forced(epsilon):                         # ε ∧ ¬φ UNSAT, so ε ⊨ φ
+            if stats is not None:
+                stats["mcses"] = len(H)
+            return epsilon
+        H.append(get_mcs(forced, facts, seed))
+
+
+EXPLAIN = {"deletion": deletion_mus, "smallest": smallest_support}
 
 
 def fmt_fact(f: str, attrs: dict) -> str:
@@ -255,8 +330,10 @@ def load_rules_by_id(schema: dict, rules_json: Path = GOLDEN_RULES_JSON,
     return {const(r["id"]): r for r in rules}
 
 
-def run(scn: dict, schema: dict, rules_by_id: dict, encoding: Path, rules: Path):
-    """Scenario -> (verdict records incl. MUS, warnings). Nothing is written to disk."""
+def run(scn: dict, schema: dict, rules_by_id: dict, encoding: Path, rules: Path,
+        explain: str = "deletion"):
+    """Scenario -> (verdict records incl. MUS, warnings). Nothing is written to disk.
+    explain: "deletion" (subset-minimal MUS) or "smallest" (Algorithm 1, AAAI-21)."""
     lp, warnings = scenario_to_lp(scn, schema)
     recs = report(solve([encoding, rules], extra=lp), rules_by_id, scn,
                   defs=schema.get("definitions"))
@@ -268,9 +345,13 @@ def run(scn: dict, schema: dict, rules_by_id: dict, encoding: Path, rules: Path)
     facts = scenario_facts(lp)
     for r in recs:
         if r["verdict"] == "forbidden":
-            core = mus([encoding, rules], facts, const(r["item"]), r["bag"])
+            forced = forced_oracle([encoding, rules], facts, const(r["item"]), r["bag"])
+            stats = {}
+            core = EXPLAIN[explain](forced, facts, stats)
             r["mus"] = [fmt_fact(f, schema["attributes"])
                         for f in core if not f.startswith("item(")]
+            if explain != "deletion":
+                r["mus_stats"] = {"method": explain, "solver_calls": forced.calls, **stats}
     return recs, warnings
 
 
@@ -301,7 +382,8 @@ def main(a):
     schema = json.load(open(a.schema, encoding="utf-8"))
     scn = json.load(open(a.scenario, encoding="utf-8"))
     rules_by_id = load_rules_by_id(schema, Path(a.rules), Path(a.tsa))
-    recs, warnings = run(scn, schema, rules_by_id, asp / "encoding.lp", asp / "rules.lp")
+    recs, warnings = run(scn, schema, rules_by_id, asp / "encoding.lp", asp / "rules.lp",
+                         explain=a.explain)
     for w in warnings:
         print(f"warning: {w}", file=sys.stderr)
     if a.json:
@@ -323,4 +405,7 @@ if __name__ == "__main__":
     p.add_argument("--tsa",    default=str(TSA_ITEMS_FILE))
     p.add_argument("--item", action="append", help="only report this item id (repeatable)")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--explain", choices=sorted(EXPLAIN), default="deletion",
+                   help="MUS method for forbidden items: deletion (subset-minimal) or "
+                        "smallest (Algorithm 1, Vasileiou et al. AAAI-21)")
     main(p.parse_args())

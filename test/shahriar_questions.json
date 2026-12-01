@@ -1,0 +1,821 @@
+{
+  "questions": [
+    {
+      "id": "q051",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "scissors_1",
+            "type": "scissors",
+            "bag": "checked",
+            "attrs": {
+              "length": {
+                "value": 6,
+                "unit": "inches"
+              }
+            }
+          },
+          {
+            "id": "rum_1",
+            "type": "alcoholic_beverages",
+            "bag": "checked",
+            "attrs": {
+              "abv": {
+                "value": 75.5,
+                "unit": "percent"
+              },
+              "net_volume": {
+                "value": 1,
+                "unit": "liters"
+              },
+              "container_volume": {
+                "value": 1000,
+                "unit": "ml"
+              },
+              "in_quart_bag": false,
+              "retail_packaging": true
+            }
+          },
+          {
+            "id": "phone_1",
+            "type": "cell_phones",
+            "bag": "checked",
+            "attrs": {}
+          }
+        ]
+      },
+      "question_nl": "Quick question before my flight. In my checked suitcase I have a pair of scissors with 6-inch blades, a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag and my phone. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+      "answer": "Scissors and phone: yes. Rum: no, over 70% alcohol, not allowed in either bag.",
+      "notes": "Synthetic (template). 3 items, checked baggage; 1 forbidden. (synthetic id s001)"
+    },
+    {
+      "id": "q052",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "torch_lighter_1",
+            "type": "lighters_torch",
+            "bag": "checked",
+            "attrs": {}
+          },
+          {
+            "id": "power_bank_1",
+            "type": "power_banks",
+            "bag": "checked",
+            "attrs": {}
+          },
+          {
+            "id": "laptop_1",
+            "type": "laptops",
+            "bag": "carry_on",
+            "attrs": {}
+          }
+        ]
+      },
+      "question_nl": "I'm checking my bags for a flight next week. In my carry-on I have my laptop. In my checked suitcase I have a torch lighter and a power bank. Can I bring all of this?",
+      "answer": "Laptop: yes. Torch lighter: no, not allowed in checked baggage. Power bank: no, not allowed in checked baggage.",
+      "notes": "Synthetic (template). 3 items, carry-on and checked; 2 forbidden. (synthetic id s002)"
+    },
+    {
+      "id": "q053",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "sparklers_1",
+            "type": "sparklers",
+            "bag": "carry_on",
+            "attrs": {}
+          },
+          {
+            "id": "scissors_1",
+            "type": "scissors",
+            "bag": "checked",
+            "attrs": {
+              "length": {
+                "value": 4.5,
+                "unit": "inches"
+              }
+            }
+          },
+          {
+            "id": "rum_1",
+            "type": "alcoholic_beverages",
+            "bag": "carry_on",
+            "attrs": {
+              "abv": {
+                "value": 75.5,
+                "unit": "percent"
+              },
+              "net_volume": {
+                "value": 1,
+                "unit": "liters"
+              },
+              "container_volume": {
+                "value": 1000,
+                "unit": "ml"
+              },
+              "in_quart_bag": false,
+              "retail_packaging": true
+            }
+          }
+        ]
+      },
+      "question_nl": "I'm flying out tomorrow. In my carry-on I have a pack of sparklers and a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag. In my checked suitcase I have a pair of scissors with 4.5-inch blades. I'm only bringing one quart-sized liquids bag. Which of these can I take?",
+      "answer": "Scissors: yes. Sparklers: no, not allowed in carry-on. Rum: no, over 70% alcohol, not allowed in either bag.",
+      "notes": "Synthetic (template). 3 items, carry-on and checked; 2 forbidden. (synthetic id s003)"
+    },
+    {
+      "id": "q054",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "rum_1",
+            "type": "alcoholic_beverages",
+            "bag": "checked",
+            "attrs": {
+              "abv": {
+                "value": 75.5,
+                "unit": "percent"
+              },
+              "net_volume": {
+                "value": 1,
+                "unit": "liters"
+              },
+              "container_volume": {
+                "value": 1000,
+                "unit": "ml"
+              },
+              "in_quart_bag": false,
+              "retail_packaging": true
+            }
+          },
+          {
+            "id": "wine_1",
+            "type": "alcoholic_beverages",
+            "bag": "carry_on",
+            "attrs": {
+              "abv": {
+                "value": 13,
+                "unit": "percent"
+              },
+              "net_volume": {
+                "value": 0.75,
+                "unit": "liters"
+              },
+              "container_volume": {
+                "value": 750,
+                "unit": "ml"
+              },
+              "in_quart_bag": false,
+              "retail_packaging": true
+            }
+          },
+          {
+            "id": "phone_1",
+            "type": "cell_phones",
+            "bag": "carry_on",
+            "attrs": {}
+          }
+        ]
+      },
+      "question_nl": "Quick question before my flight. In my carry-on I have a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag and my phone. In my checked suitcase I have a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+      "answer": "Phone: yes. Rum: no, over 70% alcohol, not allowed in either bag. Wine: no, exceeds 100 ml and not in the quart bag.",
+      "notes": "Synthetic (template). 3 items, carry-on and checked; 2 forbidden. (synthetic id s004)"
+    },
+    {
+      "id": "q055",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "power_bank_1",
+            "type": "power_banks",
+            "bag": "carry_on",
+            "attrs": {}
+          },
+          {
+            "id": "toothpaste_1",
+            "type": "toothpaste",
+            "bag": "checked",
+            "attrs": {
+              "container_volume": {
+                "value": 6,
+                "unit": "oz"
+              },
+              "in_quart_bag": false
+            }
+          },
+          {
+            "id": "shampoo_1",
+            "type": "shampoo",
+            "bag": "carry_on",
+            "attrs": {
+              "container_volume": {
+                "value": 150,
+                "unit": "ml"
+              },
+              "in_quart_bag": true
+            }
+          }
+        ]
+      },
+      "question_nl": "I'm packing for a domestic trip. In my carry-on I have a power bank and a 150 ml bottle of shampoo, in my quart-sized liquids bag. In my checked suitcase I have a 6 oz tube of toothpaste, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?",
+      "answer": "Power bank and toothpaste: yes. Shampoo: no, exceeds 100 ml.",
+      "notes": "Synthetic (template). 3 items, carry-on and checked; 1 forbidden. (synthetic id s005)"
+    },
+    {
+      "id": "q056",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "toothpaste_1",
+            "type": "toothpaste",
+            "bag": "checked",
+            "attrs": {
+              "container_volume": {
+                "value": 6,
+                "unit": "oz"
+              },
+              "in_quart_bag": false
+            }
+          },
+          {
+            "id": "sparklers_1",
+            "type": "sparklers",
+            "bag": "carry_on",
+            "attrs": {}
+          },
+          {
+            "id": "rum_1",
+            "type": "alcoholic_beverages",
+            "bag": "checked",
+            "attrs": {
+              "abv": {
+                "value": 75.5,
+                "unit": "percent"
+              },
+              "net_volume": {
+                "value": 1,
+                "unit": "liters"
+              },
+              "container_volume": {
+                "value": 1000,
+                "unit": "ml"
+              },
+              "in_quart_bag": false,
+              "retail_packaging": true
+            }
+          },
+          {
+            "id": "knife_1",
+            "type": "knives",
+            "bag": "checked",
+            "attrs": {}
+          }
+        ]
+      },
+      "question_nl": "Quick question before my flight. In my carry-on I have a pack of sparklers. In my checked suitcase I have a 6 oz tube of toothpaste, not in a quart-sized bag, a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag and a kitchen knife. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+      "answer": "Toothpaste and knife: yes. Sparklers: no, not allowed in carry-on. Rum: no, over 70% alcohol, not allowed in either bag.",
+      "notes": "Synthetic (template). 4 items, carry-on and checked; 2 forbidden. (synthetic id s006)"
+    },
+    {
+      "id": "q057",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "toothpaste_1",
+            "type": "toothpaste",
+            "bag": "checked",
+            "attrs": {
+              "container_volume": {
+                "value": 6,
+                "unit": "oz"
+              },
+              "in_quart_bag": false
+            }
+          },
+          {
+            "id": "knife_1",
+            "type": "knives",
+            "bag": "checked",
+            "attrs": {}
+          },
+          {
+            "id": "wine_1",
+            "type": "alcoholic_beverages",
+            "bag": "carry_on",
+            "attrs": {
+              "abv": {
+                "value": 13,
+                "unit": "percent"
+              },
+              "net_volume": {
+                "value": 0.75,
+                "unit": "liters"
+              },
+              "container_volume": {
+                "value": 750,
+                "unit": "ml"
+              },
+              "in_quart_bag": false,
+              "retail_packaging": true
+            }
+          },
+          {
+            "id": "scissors_1",
+            "type": "scissors",
+            "bag": "carry_on",
+            "attrs": {
+              "length": {
+                "value": 6,
+                "unit": "inches"
+              }
+            }
+          }
+        ]
+      },
+      "question_nl": "I'm packing for a domestic trip. In my carry-on I have a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag and a pair of scissors with 6-inch blades. In my checked suitcase I have a 6 oz tube of toothpaste, not in a quart-sized bag and a kitchen knife. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+      "answer": "Toothpaste and knife: yes. Wine: no, exceeds 100 ml and not in the quart bag. Scissors: no, blades 4 inches or longer.",
+      "notes": "Synthetic (template). 4 items, carry-on and checked; 2 forbidden. (synthetic id s007)"
+    },
+    {
+      "id": "q058",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "knife_1",
+            "type": "knives",
+            "bag": "carry_on",
+            "attrs": {}
+          },
+          {
+            "id": "phone_1",
+            "type": "cell_phones",
+            "bag": "carry_on",
+            "attrs": {}
+          },
+          {
+            "id": "torch_lighter_1",
+            "type": "lighters_torch",
+            "bag": "checked",
+            "attrs": {}
+          },
+          {
+            "id": "laptop_1",
+            "type": "laptops",
+            "bag": "carry_on",
+            "attrs": {}
+          }
+        ]
+      },
+      "question_nl": "Quick question before my flight. In my carry-on I have a kitchen knife, my phone and my laptop. In my checked suitcase I have a torch lighter. Can I bring all of this?",
+      "answer": "Phone and laptop: yes. Knife: no, not allowed in carry-on. Torch lighter: no, not allowed in checked baggage.",
+      "notes": "Synthetic (template). 4 items, carry-on and checked; 2 forbidden. (synthetic id s008)"
+    },
+    {
+      "id": "q059",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "torch_lighter_1",
+            "type": "lighters_torch",
+            "bag": "checked",
+            "attrs": {}
+          },
+          {
+            "id": "laptop_1",
+            "type": "laptops",
+            "bag": "checked",
+            "attrs": {}
+          },
+          {
+            "id": "knife_1",
+            "type": "knives",
+            "bag": "carry_on",
+            "attrs": {}
+          },
+          {
+            "id": "wine_1",
+            "type": "alcoholic_beverages",
+            "bag": "carry_on",
+            "attrs": {
+              "abv": {
+                "value": 13,
+                "unit": "percent"
+              },
+              "net_volume": {
+                "value": 0.75,
+                "unit": "liters"
+              },
+              "container_volume": {
+                "value": 750,
+                "unit": "ml"
+              },
+              "in_quart_bag": false,
+              "retail_packaging": true
+            }
+          }
+        ]
+      },
+      "question_nl": "I'm checking my bags for a flight next week. In my carry-on I have a kitchen knife and a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag. In my checked suitcase I have a torch lighter and my laptop. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+      "answer": "Laptop: yes. Torch lighter: no, not allowed in checked baggage. Knife: no, not allowed in carry-on. Wine: no, exceeds 100 ml and not in the quart bag.",
+      "notes": "Synthetic (template). 4 items, carry-on and checked; 3 forbidden. (synthetic id s009)"
+    },
+    {
+      "id": "q060",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "torch_lighter_1",
+            "type": "lighters_torch",
+            "bag": "carry_on",
+            "attrs": {}
+          },
+          {
+            "id": "sparklers_1",
+            "type": "sparklers",
+            "bag": "carry_on",
+            "attrs": {}
+          },
+          {
+            "id": "shampoo_1",
+            "type": "shampoo",
+            "bag": "checked",
+            "attrs": {
+              "container_volume": {
+                "value": 150,
+                "unit": "ml"
+              },
+              "in_quart_bag": true
+            }
+          },
+          {
+            "id": "power_bank_1",
+            "type": "power_banks",
+            "bag": "carry_on",
+            "attrs": {}
+          }
+        ]
+      },
+      "question_nl": "Quick question before my flight. In my carry-on I have a torch lighter, a pack of sparklers and a power bank. In my checked suitcase I have a 150 ml bottle of shampoo, in my quart-sized liquids bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?",
+      "answer": "Shampoo and power bank: yes. Torch lighter: no, not allowed in carry-on. Sparklers: no, not allowed in carry-on.",
+      "notes": "Synthetic (template). 4 items, carry-on and checked; 2 forbidden. (synthetic id s010)"
+    },
+    {
+      "id": "q061",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "shampoo_1",
+            "type": "shampoo",
+            "bag": "checked",
+            "attrs": {
+              "container_volume": {
+                "value": 8,
+                "unit": "oz"
+              },
+              "in_quart_bag": true
+            }
+          },
+          {
+            "id": "wine_1",
+            "type": "alcoholic_beverages",
+            "bag": "checked",
+            "attrs": {
+              "abv": {
+                "value": 13,
+                "unit": "percent"
+              },
+              "net_volume": {
+                "value": 0.75,
+                "unit": "liters"
+              },
+              "container_volume": {
+                "value": 750,
+                "unit": "ml"
+              },
+              "in_quart_bag": false,
+              "retail_packaging": true
+            }
+          },
+          {
+            "id": "scissors_1",
+            "type": "scissors",
+            "bag": "carry_on",
+            "attrs": {
+              "length": {
+                "value": 6,
+                "unit": "inches"
+              }
+            }
+          },
+          {
+            "id": "toothpaste_1",
+            "type": "toothpaste",
+            "bag": "carry_on",
+            "attrs": {
+              "container_volume": {
+                "value": 6,
+                "unit": "oz"
+              },
+              "in_quart_bag": true
+            }
+          },
+          {
+            "id": "torch_lighter_1",
+            "type": "lighters_torch",
+            "bag": "carry_on",
+            "attrs": {}
+          }
+        ]
+      },
+      "question_nl": "Quick question before my flight. In my carry-on I have a pair of scissors with 6-inch blades, a 6 oz tube of toothpaste, in my quart-sized liquids bag and a torch lighter. In my checked suitcase I have a 8 oz bottle of shampoo, in my quart-sized liquids bag and a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+      "answer": "Shampoo and wine: yes. Scissors: no, blades 4 inches or longer. Toothpaste: no, exceeds 100 ml. Torch lighter: no, not allowed in carry-on.",
+      "notes": "Synthetic (template). 5 items, carry-on and checked; 3 forbidden. (synthetic id s011)"
+    },
+    {
+      "id": "q062",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "knife_1",
+            "type": "knives",
+            "bag": "carry_on",
+            "attrs": {}
+          },
+          {
+            "id": "wine_1",
+            "type": "alcoholic_beverages",
+            "bag": "checked",
+            "attrs": {
+              "abv": {
+                "value": 13,
+                "unit": "percent"
+              },
+              "net_volume": {
+                "value": 0.75,
+                "unit": "liters"
+              },
+              "container_volume": {
+                "value": 750,
+                "unit": "ml"
+              },
+              "in_quart_bag": false,
+              "retail_packaging": true
+            }
+          },
+          {
+            "id": "shampoo_1",
+            "type": "shampoo",
+            "bag": "carry_on",
+            "attrs": {
+              "container_volume": {
+                "value": 8,
+                "unit": "oz"
+              },
+              "in_quart_bag": false
+            }
+          },
+          {
+            "id": "scissors_1",
+            "type": "scissors",
+            "bag": "carry_on",
+            "attrs": {
+              "length": {
+                "value": 4.5,
+                "unit": "inches"
+              }
+            }
+          },
+          {
+            "id": "toothpaste_1",
+            "type": "toothpaste",
+            "bag": "carry_on",
+            "attrs": {
+              "container_volume": {
+                "value": 6,
+                "unit": "oz"
+              },
+              "in_quart_bag": false
+            }
+          }
+        ]
+      },
+      "question_nl": "I'm checking my bags for a flight next week. In my carry-on I have a kitchen knife, a 8 oz bottle of shampoo, not in a quart-sized bag, a pair of scissors with 4.5-inch blades and a 6 oz tube of toothpaste, not in a quart-sized bag. In my checked suitcase I have a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?",
+      "answer": "Wine: yes. Knife: no, not allowed in carry-on. Shampoo: no, exceeds 100 ml and not in the quart bag. Scissors: no, blades 4 inches or longer. Toothpaste: no, exceeds 100 ml and not in the quart bag.",
+      "notes": "Synthetic (template). 5 items, carry-on and checked; 4 forbidden. (synthetic id s012)"
+    },
+    {
+      "id": "q063",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "phone_1",
+            "type": "cell_phones",
+            "bag": "carry_on",
+            "attrs": {}
+          },
+          {
+            "id": "shampoo_1",
+            "type": "shampoo",
+            "bag": "carry_on",
+            "attrs": {
+              "container_volume": {
+                "value": 50,
+                "unit": "ml"
+              },
+              "in_quart_bag": false
+            }
+          },
+          {
+            "id": "sparklers_1",
+            "type": "sparklers",
+            "bag": "carry_on",
+            "attrs": {}
+          },
+          {
+            "id": "torch_lighter_1",
+            "type": "lighters_torch",
+            "bag": "checked",
+            "attrs": {}
+          },
+          {
+            "id": "wine_1",
+            "type": "alcoholic_beverages",
+            "bag": "checked",
+            "attrs": {
+              "abv": {
+                "value": 13,
+                "unit": "percent"
+              },
+              "net_volume": {
+                "value": 0.75,
+                "unit": "liters"
+              },
+              "container_volume": {
+                "value": 750,
+                "unit": "ml"
+              },
+              "in_quart_bag": false,
+              "retail_packaging": true
+            }
+          }
+        ]
+      },
+      "question_nl": "Quick question before my flight. In my carry-on I have my phone, a 50 ml bottle of shampoo, not in a quart-sized bag and a pack of sparklers. In my checked suitcase I have a torch lighter and a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?",
+      "answer": "Phone and wine: yes. Shampoo: no, not in the quart bag. Sparklers: no, not allowed in carry-on. Torch lighter: no, not allowed in checked baggage.",
+      "notes": "Synthetic (template). 5 items, carry-on and checked; 3 forbidden. (synthetic id s013)"
+    },
+    {
+      "id": "q064",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "rum_1",
+            "type": "alcoholic_beverages",
+            "bag": "carry_on",
+            "attrs": {
+              "abv": {
+                "value": 75.5,
+                "unit": "percent"
+              },
+              "net_volume": {
+                "value": 1,
+                "unit": "liters"
+              },
+              "container_volume": {
+                "value": 1000,
+                "unit": "ml"
+              },
+              "in_quart_bag": false,
+              "retail_packaging": true
+            }
+          },
+          {
+            "id": "phone_1",
+            "type": "cell_phones",
+            "bag": "checked",
+            "attrs": {}
+          },
+          {
+            "id": "toothpaste_1",
+            "type": "toothpaste",
+            "bag": "carry_on",
+            "attrs": {
+              "container_volume": {
+                "value": 2,
+                "unit": "oz"
+              },
+              "in_quart_bag": true
+            }
+          },
+          {
+            "id": "laptop_1",
+            "type": "laptops",
+            "bag": "checked",
+            "attrs": {}
+          },
+          {
+            "id": "knife_1",
+            "type": "knives",
+            "bag": "carry_on",
+            "attrs": {}
+          }
+        ]
+      },
+      "question_nl": "I'm packing for a domestic trip. In my carry-on I have a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag, a 2 oz tube of toothpaste, in my quart-sized liquids bag and a kitchen knife. In my checked suitcase I have my phone and my laptop. I'm only bringing one quart-sized liquids bag. Which of these can I take?",
+      "answer": "Phone, toothpaste and laptop: yes. Rum: no, over 70% alcohol, not allowed in either bag. Knife: no, not allowed in carry-on.",
+      "notes": "Synthetic (template). 5 items, carry-on and checked; 2 forbidden. (synthetic id s014)"
+    },
+    {
+      "id": "q065",
+      "scenario": {
+        "passenger": {
+          "quart_bag_count": 1
+        },
+        "items": [
+          {
+            "id": "laptop_1",
+            "type": "laptops",
+            "bag": "carry_on",
+            "attrs": {}
+          },
+          {
+            "id": "torch_lighter_1",
+            "type": "lighters_torch",
+            "bag": "checked",
+            "attrs": {}
+          },
+          {
+            "id": "power_bank_1",
+            "type": "power_banks",
+            "bag": "carry_on",
+            "attrs": {}
+          },
+          {
+            "id": "toothpaste_1",
+            "type": "toothpaste",
+            "bag": "carry_on",
+            "attrs": {
+              "container_volume": {
+                "value": 6,
+                "unit": "oz"
+              },
+              "in_quart_bag": true
+            }
+          },
+          {
+            "id": "sparklers_1",
+            "type": "sparklers",
+            "bag": "checked",
+            "attrs": {}
+          }
+        ]
+      },
+      "question_nl": "I'm flying out tomorrow. In my carry-on I have my laptop, a power bank and a 6 oz tube of toothpaste, in my quart-sized liquids bag. In my checked suitcase I have a torch lighter and a pack of sparklers. I'm only bringing one quart-sized liquids bag. Which of these can I take?",
+      "answer": "Laptop and power bank: yes. Torch lighter: no, not allowed in checked baggage. Toothpaste: no, exceeds 100 ml. Sparklers: no, not allowed in checked baggage.",
+      "notes": "Synthetic (template). 5 items, carry-on and checked; 3 forbidden. (synthetic id s015)"
+    }
+  ]
+}

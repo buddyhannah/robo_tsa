@@ -1,0 +1,12 @@
+# Conda environment for robo_tsa. Python packages come from pyproject.toml
+# (installed editable), so add new dependencies there, not here.
+#   make env      # create
+#   make update   # re-sync after pyproject.toml changes
+name: robo-tsa
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -e .
