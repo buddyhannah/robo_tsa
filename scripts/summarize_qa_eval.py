@@ -37,7 +37,7 @@ def mean_std(xs: list[float]) -> dict:
 
 def main(dirs: list[Path]) -> None:
     runs = [json.loads((d / "summary.json").read_text()) for d in dirs]
-    baselines = sorted({b for s in runs for b in s})
+    baselines = sorted({b for s in runs for b in s if b != "models"})  # "models": answerer/judge specs
     out = {}
     for b in baselines:
         row = {}
