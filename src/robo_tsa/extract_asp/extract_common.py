@@ -335,31 +335,55 @@ def compile_permits(rules):
     for (item, bag), ps in only_if.items():
         ev = sorted({e for p in ps for e in p.evidence})
         um = sorted({u for p in ps for u in p.unmapped})
+        src_id = min((p.id for p in ps if p.id), default="")   # keep the permit's id
         for pick in itertools.product(*[p.conditions for p in ps]):
-            out.append((item, bag, Rule(id="", action="forbid", items=[item], context=bag,
+            out.append((item, bag, Rule(id=src_id, action="forbid", items=[item], context=bag,
                                         conditions=[negate(c) for c in pick],
                                         unmapped=um, evidence=ev)))
     return out
 
-def merge_atoms(atoms):
-    """Merge identical rules across items and bags; renumber ids."""
+def _merge_groups(atoms):
+    """Merge identical rules across items and bags -> [(rule, source ids)]."""
     by = {}
     for item, bag, r in atoms:
         e = by.setdefault(r.model_dump_json(exclude={"id", "items", "context", "evidence"}),
-                          {"rule": r, "bags": defaultdict(set), "ev": set()})
+                          {"rule": r, "bags": defaultdict(set), "ev": set(), "ids": defaultdict(set)})
         e["bags"][item].add(bag)
         e["ev"].update(r.evidence)
+        if r.id:
+            e["ids"][item].add(r.id)
     out = []
     for e in by.values():
         groups = defaultdict(list)
         for item, bags in e["bags"].items():
             groups[frozenset(bags)].append(item)
         for bags, items in groups.items():
-            out.append(e["rule"].model_copy(update={
+            rule = e["rule"].model_copy(update={
                 "items": sorted(items), "evidence": sorted(e["ev"]),
-                "context": "both" if len(bags) == 2 else next(iter(bags))}))
+                "context": "both" if len(bags) == 2 else next(iter(bags))})
+            out.append((rule, sorted(set().union(*(e["ids"][i] for i in items)))))
+    return out
+
+def merge_atoms(atoms):
+    """Merge identical rules across items and bags; renumber ids."""
+    out = [r for r, _ in _merge_groups(atoms)]
     for n, r in enumerate(out, 1):
         r.id = f"r{n:04d}"
+    return out
+
+def merge_atoms_keep_ids(atoms):
+    """Like merge_atoms, but a merged rule keeps its lowest source id instead of
+    being renumbered, so compiled ids match the rules JSON. Returns
+    [(rule, merged_from)], merged_from = the other source ids it absorbed.
+    A rule whose items end up in different bag groups is split; the extra
+    parts get the id suffix _2, _3, ...
+    """
+    out, seen = [], defaultdict(int)
+    for rule, ids in _merge_groups(atoms):
+        base = ids[0] if ids else "r_unnamed"
+        seen[base] += 1
+        rule.id = base if seen[base] == 1 else f"{base}_{seen[base]}"
+        out.append((rule, ids[1:]))
     return out
 
 

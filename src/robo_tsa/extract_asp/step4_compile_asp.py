@@ -8,7 +8,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from robo_tsa.utils.ids import asp_const, slugify
-from robo_tsa.extract_asp.extract_common import Rule, compile_permits, merge_atoms, contradictory
+from robo_tsa.extract_asp.extract_common import Rule, compile_permits, merge_atoms_keep_ids, contradictory
 from robo_tsa.utils.config import (
     ASP_DIR, ATTRIBUTES_FILE, TSA_ITEMS_FILE,
     RULES_VALIDATED_FILE, BAGS, SCALE
@@ -452,6 +452,8 @@ class Compiler:
         if r.get("exceptions"):
             self.warn(f"{R}: `exceptions` are not supported; ignored")
 
+        if r.get("merged_from"):
+            self.emit(f"% {R} also covers {', '.join(r['merged_from'])} (identical conditions)")
         self.emit(f"rule({R}). raction({R},{act}).")
         for b in _bags_for_ctx(r["context"]):
             self.emit(f"rbag({R},{b}).")
@@ -505,9 +507,20 @@ def simplify(atoms):
 
 
 def expand_permits(rules: list[dict]) -> list[dict]:
-    """Rules with permit_only_if -> forbid-only rules (a permit's exception list is negated)."""
+    """Rules with permit_only_if -> forbid-only rules (a permit's exception list is negated).
+
+    Rule ids are kept from the rules JSON (no renumbering), so an id means the same
+    rule in rules.json and rules.lp. Rules with identical conditions are merged under
+    the lowest id; the other ids are listed in `merged_from`.
+    """
     atoms = simplify(compile_permits([Rule.model_validate(r) for r in rules]))
-    return [r.model_dump(exclude_none=True) for r in merge_atoms(atoms)]
+    out = []
+    for r, merged_from in merge_atoms_keep_ids(atoms):
+        d = r.model_dump(exclude_none=True)
+        if merged_from:
+            d["merged_from"] = merged_from
+        out.append(d)
+    return out
 
 
 def load_rules(path: Path) -> list[dict]:
