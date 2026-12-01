@@ -15,6 +15,12 @@ CONVERT = {
         "kg": 1, "mg": 1e-6, "g": 0.001, "t": 1000,
         "lb": 0.45359237, "oz": 0.028349523125,
     },
+    "g": {
+        "g": 1, "mg": 0.001, "kg": 1000, "lb": 453.59237, "oz": 28.349523125,
+    },
+    "lb": {
+        "lb": 1, "oz": 1 / 16, "kg": 1 / 0.45359237, "g": 1 / 453.59237,
+    },
     "in": {
         "in": 1, "mm": 1 / 25.4, "cm": 1 / 2.54, "ft": 12, "yd": 36, "m": 39.3701,
     },
@@ -25,8 +31,16 @@ CONVERT = {
 }
 
 
+# Spellings the schema (tsa_attributes.json) uses -> the table keys above
+ALIASES = {
+    "inches": "in", "inch": "in", "percent": "%", "Wh": "wh", "volts": "v",
+    "grams": "g", "gram": "g", "liters": "l", "liter": "l", "pounds": "lb",
+}
+
+
 def factor(unit: str, canon: str) -> float:
     """Multiplier that converts `unit` to `canon`. Raises on unknown units."""
+    unit, canon = ALIASES.get(unit, unit), ALIASES.get(canon, canon)
     table = CONVERT.get(canon)
     if table is None:
         raise ValueError(f"unknown canonical unit {canon!r}")
