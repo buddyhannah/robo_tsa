@@ -28,6 +28,8 @@ from pydantic import BaseModel, Field
 
 from robo_tsa.baselines.llm import LLMBaseline
 from robo_tsa.baselines.llm_kb import LLMKBBaseline
+from robo_tsa.baselines.rag import RAGBaseline
+from robo_tsa.baselines.rag_split import VARIANTS as RAG_SPLIT, RAGSplitBaseline
 from robo_tsa.eval import verdicts as V
 from robo_tsa.utils.config import LLM_SPEC, LLM_TEMPERATURE, build_chat_model
 from robo_tsa.llm_config.config import _build_one
@@ -65,31 +67,6 @@ def get_reference_answer(item: dict) -> str:
         )
 
     return str(answer)
-
-
-class ChunkRetrievalBaseline:
-    """Placeholder for the chunk-retrieval (RAG) baseline.
-
-    The context token limit belongs to this baseline only.
-    """
-
-    name = "chunk_retrieval"
-
-    def __init__(self, context_token_limit: int):
-        self.context_token_limit = context_token_limit
-
-    def answer(self, question: str, item: dict, env: dict) -> dict:
-        # TODO: Replace this placeholder with the actual retrieval implementation.
-        return {
-            "answer": None,
-            "formal": None,
-            "meta": {
-                "context_token_limit": self.context_token_limit,
-                "status": "not_implemented",
-            },
-            "error": "Chunk retrieval baseline is not implemented yet.",
-        }
-
 
 
 class NeSyBaseline:
@@ -149,7 +126,7 @@ def build_baseline(name: str, args):
         return LLMBaseline()
 
     if name == "chunk_retrieval":
-        return ChunkRetrievalBaseline(args.context_token_limit)
+        return RAGBaseline(args.context_token_limit)
 
     if name == "nesy":
         return NeSyBaseline(args.asp_dir, args.explain)
@@ -157,10 +134,14 @@ def build_baseline(name: str, args):
     if name == "llm_kb":
         return LLMKBBaseline()
 
+    if name in RAG_SPLIT:
+        return RAGSplitBaseline(name, args.context_token_limit)
+
     raise ValueError(f"Unknown baseline: {name}")
 
 
-BASELINES = ["llm", "llm_kb", "chunk_retrieval", "nesy"]
+BASELINES = ["llm", "llm_kb", "chunk_retrieval", *RAG_SPLIT, "nesy"]
+RETRIEVAL = {"chunk_retrieval", *RAG_SPLIT}   # baselines that use --context-token-limit
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -258,6 +239,12 @@ def summarize(rows: list[dict], judged: bool) -> dict:
         scores = [r["score"] for r in rows]
         summary["average_score"] = sum(scores) / len(scores) if scores else 0.0
         summary["full_marks"] = sum(s == 1.0 for s in scores)
+    recall = [r["meta"]["retrieval_recall"] for r in rows if "retrieval_recall" in (r.get("meta") or {})]
+    if recall:
+        summary["retrieval_recall"] = sum(recall) / len(recall)   # gold item types retrieved (RAG)
+    rule_recall = [r["meta"]["rule_recall"] for r in rows if (r.get("meta") or {}).get("rule_recall") is not None]
+    if rule_recall:
+        summary["rule_recall"] = sum(rule_recall) / len(rule_recall)  # gold-item rules retrieved (design 2)
     verdict_rows = [r["verdicts"] for r in rows if r.get("verdicts")]
     if verdict_rows:
         # verdicts transcribed from the plain-English answer
@@ -440,9 +427,9 @@ def main():
 
     args = parser.parse_args()
 
-    if args.context_token_limit is not None and "chunk_retrieval" not in args.baselines:
+    if args.context_token_limit is not None and not RETRIEVAL & set(args.baselines):
         parser.error("--context-token-limit only applies to the chunk_retrieval baseline")
-    if "chunk_retrieval" in args.baselines and args.context_token_limit is None:
+    if RETRIEVAL & set(args.baselines) and args.context_token_limit is None:
         args.context_token_limit = DEFAULT_CONTEXT_TOKEN_LIMIT
 
     items = []
@@ -462,7 +449,7 @@ def main():
     print(f"Baselines: {', '.join(args.baselines)}")
     print(f"Answerer model: {LLM_SPEC}")
     print(f"Judge model: {args.judge_model or 'none (judging skipped)'}")
-    if "chunk_retrieval" in args.baselines:
+    if RETRIEVAL & set(args.baselines):
         print(f"Chunk retrieval context token limit: {args.context_token_limit}")
 
     run_eval(items, args.baselines, args, judge_step)
