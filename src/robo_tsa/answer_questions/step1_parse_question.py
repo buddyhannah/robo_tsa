@@ -12,7 +12,7 @@ from typing import Literal, Union
 from pydantic import BaseModel, Field, ValidationInfo, model_validator
 
 from robo_tsa.utils.config import TSA_ITEMS_FILE, build_chat_model
-from robo_tsa.utils.ids import slugify
+from robo_tsa.utils.ids import slugify, asp_const
 from robo_tsa.utils.units import factor
 from robo_tsa.extract_asp.extract_common import SCHEMA, Step
 
@@ -91,6 +91,30 @@ class ScenarioItem(BaseModel):
     attrs: dict[str, AttrValue] = Field(default_factory=dict)
 
 
+def normalize_item_ids(items: list[ScenarioItem]) -> None:
+    """Resolve item ID collisions before ASP conversion."""
+    reserved = {asp_const(item.id) for item in items}
+    used = set()
+
+    for item in items:
+        key = asp_const(item.id)
+
+        if key in used:
+            base = key
+            suffix = 2
+            candidate = f"{base}_{suffix}"
+
+            while candidate in reserved or candidate in used:
+                suffix += 1
+                candidate = f"{base}_{suffix}"
+
+            item.id = candidate
+            key = asp_const(candidate)
+            reserved.add(key)
+
+        used.add(key)
+
+
 class ParsedScenario(BaseModel):
     passenger: dict[str, AttrValue] = Field(default_factory=dict)
     items: list[ScenarioItem]
@@ -121,6 +145,8 @@ class ParsedScenario(BaseModel):
                         errors.append(f"{owner}: {e}")
         if errors:
             raise ValueError("; ".join(errors[:10]))
+
+        normalize_item_ids(self.items)
         return self
 
 
