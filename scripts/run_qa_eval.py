@@ -20,7 +20,10 @@ if __name__ == "__main__":
 
 import argparse
 import json
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -371,6 +374,46 @@ def run_eval(items: list[dict], baselines: list[str], args, judge_step: Step | N
     print(f"\nResults saved to: {output_dir}")
 
 
+def _without(argv: list[str], *flags: str) -> list[str]:
+    """argv minus the given options and their values (--flag v and --flag=v)."""
+    out, skip = [], False
+    for a in argv:
+        if skip:
+            skip = False
+        elif a in flags:
+            skip = True
+        elif not any(a.startswith(f + "=") for f in flags):
+            out.append(a)
+    return out
+
+
+def repeat_runs(args) -> None:
+    """Run this script args.runs times, each in a fresh process with its own cache.
+
+    The Step cache (parser, judge) is keyed on model + prompts + input, with no run
+    number, and its folder (CACHE_DIR, from CACHE_EXT) is fixed at import. Reusing
+    one cache makes later runs copy earlier parses/judgments and understates
+    variance, so each run gets CACHE_EXT=eval_runs/<out name>/run<k>.
+    """
+    out = Path(args.out)
+    base_argv = _without(sys.argv[1:], "--runs", "--out")
+    done = []
+    for k in range(1, args.runs + 1):
+        run_out = out / f"run{k}"
+        cache_ext = f"eval_runs/{out.name}/run{k}"
+        print(f"\n=== run {k}/{args.runs}: --out {run_out} | CACHE_EXT={cache_ext}", flush=True)
+        result = subprocess.run([sys.executable, __file__, *base_argv, "--out", str(run_out)],
+                                env={**os.environ, "CACHE_EXT": cache_ext})
+        if result.returncode == 0:
+            done.append(str(run_out))
+        else:
+            print(f"run {k} failed (exit {result.returncode}); continuing", flush=True)
+    if done:
+        summarize = Path(__file__).with_name("summarize_qa_eval.py")
+        subprocess.run([sys.executable, str(summarize), *done])
+    print(f"\n{len(done)}/{args.runs} runs finished -> {out}")
+
+
 def main():
     parser = argparse.ArgumentParser()
 
@@ -424,8 +467,23 @@ def main():
         "--out",
         default="artifacts/eval",
     )
+    parser.add_argument(
+        "--runs",
+        type=int,
+        default=None,
+        help="Independent repeats. Each run is a separate process with its own LLM cache "
+             "(CACHE_EXT=eval_runs/<out name>/run<k>), so no run reuses another run's parses "
+             "or judgments. Results go to <out>/run1..runN plus summary_runs.json (mean ± std). "
+             "Without --runs, one run in this process with the current cache (as before).",
+    )
 
     args = parser.parse_args()
+
+    if args.runs is not None:
+        if args.runs < 1:
+            parser.error("--runs must be at least 1")
+        repeat_runs(args)
+        return
 
     if args.context_token_limit is not None and not RETRIEVAL & set(args.baselines):
         parser.error("--context-token-limit only applies to the chunk_retrieval baseline")
