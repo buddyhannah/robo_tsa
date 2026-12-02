@@ -115,6 +115,78 @@ def normalize_item_ids(items: list[ScenarioItem]) -> None:
         used.add(key)
 
 
+# Reviewed singular/plural aliases for TSA item identifiers.
+# Only normalize when the target exists in the allowed vocabulary.
+ITEM_TYPE_ALIASES = {
+    "book": "books",
+    "comic_book": "comic_books",
+    "flashlight": "flashlights",
+    "sandwich": "sandwiches",
+    "blenders": "blender",
+    "digital_camera": "digital_cameras",
+    "phone_charger": "phone_chargers",
+    "cell_phone": "cell_phones",
+    "laptop": "laptops",
+    "desktop_computer": "desktop_computers",
+    "tablet": "tablets",
+    "headphone": "headphones",
+    "speaker": "speakers",
+    "power_bank": "power_banks",
+    "projector": "projectors",
+    "printers": "printer",
+    "televisions": "television",
+    "football_helmet": "football_helmets",
+    "wallet_chain": "wallet_chains",
+    "bicycle": "bicycles",
+    "bicycle_pump": "bicycle_pumps",
+    "golf_ball": "golf_balls",
+    "golf_club": "golf_clubs",
+    "tennis_racket": "tennis_rackets",
+    "pickleball_paddles": "pickleball_paddle",
+    "skateboard": "skateboards",
+    "snowboard": "snowboards",
+    "yoga_mats": "yoga_mat",
+    "pillow": "pillows",
+    "blanket": "blankets",
+    "umbrella": "umbrellas",
+    "sleeping_bags": "sleeping_bag",
+    "tents": "tent",
+    "water_for_baby": "water_for_babies",
+    "baby_carriers": "baby_carrier",
+    "baby_wipe": "baby_wipes",
+    "shampoos": "shampoo",
+    "conditioners": "conditioner",
+    "toothbrushes": "toothbrush",
+    "toothpastes": "toothpaste",
+    "lotions": "lotion",
+    "perfumes": "perfume",
+    "sunscreens": "sunscreen",
+    "lipstick": "lipsticks",
+    "nail_clipper": "nail_clippers",
+    "hair_dryer": "hair_dryers",
+    "crutch": "crutches",
+    "wheelchair": "wheelchairs",
+    "medical_mask": "medical_masks",
+    "inhaler": "inhalers",
+}
+
+
+def normalize_item_type(
+    name: str,
+    valid_items: set[str],
+) -> str:
+    """Resolve reviewed aliases without guessing unknown item types."""
+    if name in valid_items:
+        return name
+
+    target = ITEM_TYPE_ALIASES.get(name)
+
+    if target is not None and target in valid_items:
+        return target
+
+    return name
+
+
 class ParsedScenario(BaseModel):
     passenger: dict[str, AttrValue] = Field(default_factory=dict)
     items: list[ScenarioItem]
@@ -125,6 +197,10 @@ class ParsedScenario(BaseModel):
         valid_items = set((info.context or {}).get("valid_items") or {})
         errors = []
         for it in self.items:
+            it.types = [
+                normalize_item_type(t, valid_items)
+                for t in it.types
+            ]
             errors += [f"{it.id}: unknown item type {t!r}"
                        for t in it.types if valid_items and t not in valid_items]
             errors += [f"{it.id}: unknown attribute {a!r}" for a in it.attrs if a not in ATTRS]
