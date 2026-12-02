@@ -372,6 +372,11 @@ def _build_one(spec: str, temperature, **kwargs):
 
     if provider == "ollama":
         from langchain_ollama import ChatOllama
+
+        if model == "qwen3:8b":
+            kwargs.setdefault("reasoning", False)
+            kwargs.setdefault("num_predict", 512)
+
         return ChatOllama(model=model, temperature=temperature, **kwargs)
 
     if provider == "mistral":
