@@ -269,7 +269,9 @@ def run_eval(items: list[dict], baselines: list[str], args, judge_step: Step | N
     # Gold verdicts: clingo on each gold scenario (computed once, shared by baselines).
     gold = {}
     if not args.no_verdicts:
-        convert_llm = build_chat_model(temperature=0.0)
+        # Converter: --convert-model if given (keep it fixed across answer models), else the answerer
+        convert_llm = (_build_one(args.convert_model, 0.0) if args.convert_model
+                       else build_chat_model(temperature=0.0))
         for index, item in enumerate(items):
             if item.get("scenario"):
                 gold[index] = V.gold_verdicts(item["scenario"])
@@ -361,7 +363,8 @@ def run_eval(items: list[dict], baselines: list[str], args, judge_step: Step | N
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     summary = {
-        "models": {"answerer": LLM_SPEC, "judge": args.judge_model, "seed": LLM_SEED},
+        "models": {"answerer": LLM_SPEC, "judge": args.judge_model,
+                   "converter": args.convert_model or LLM_SPEC, "seed": LLM_SEED},
     }
 
     for baseline_name in baselines:
@@ -443,6 +446,13 @@ def main():
         "--model",
         required=True,
         help="Answerer model for the selected baselines. " + model_help(),
+    )
+    parser.add_argument(
+        "--convert-model",
+        default=None,
+        help="Model that transcribes answers into verdicts for scoring (temperature 0). "
+             "Default: the answerer. Set it (e.g. vllm/Qwen/Qwen3-8B) to keep verdict "
+             "scoring identical across answer models.",
     )
     parser.add_argument(
         "--judge-model",
