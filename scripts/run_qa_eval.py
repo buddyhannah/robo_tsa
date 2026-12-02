@@ -35,6 +35,7 @@ from robo_tsa.baselines.rag import RAGBaseline
 from robo_tsa.baselines.rag_split import VARIANTS as RAG_SPLIT, RAGSplitBaseline
 from robo_tsa.eval import verdicts as V
 from robo_tsa.utils.config import LLM_SPEC, LLM_TEMPERATURE, build_chat_model
+from robo_tsa.llm_config.config import LLM_SEED
 from robo_tsa.llm_config.config import _build_one
 from robo_tsa.utils.models import model_help
 from robo_tsa.extract_asp.extract_common import Step, StepFailure
@@ -360,7 +361,7 @@ def run_eval(items: list[dict], baselines: list[str], args, judge_step: Step | N
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     summary = {
-        "models": {"answerer": LLM_SPEC, "judge": args.judge_model},
+        "models": {"answerer": LLM_SPEC, "judge": args.judge_model, "seed": LLM_SEED},
     }
 
     for baseline_name in baselines:
@@ -375,43 +376,52 @@ def run_eval(items: list[dict], baselines: list[str], args, judge_step: Step | N
 
 
 def _without(argv: list[str], *flags: str) -> list[str]:
-    """argv minus the given options and their values (--flag v and --flag=v)."""
-    out, skip = [], False
+    """argv minus the given options and all their values
+    (--flag v, --flag v1 v2 ... up to the next option, and --flag=v)."""
+    out, skipping = [], False
     for a in argv:
-        if skip:
-            skip = False
-        elif a in flags:
-            skip = True
-        elif not any(a.startswith(f + "=") for f in flags):
+        if a in flags:
+            skipping = True
+        elif skipping and not a.startswith("--"):
+            continue                      # a value of the option being removed
+        elif any(a.startswith(f + "=") for f in flags):
+            skipping = False
+        else:
+            skipping = False
             out.append(a)
     return out
 
 
-def repeat_runs(args) -> None:
-    """Run this script args.runs times, each in a fresh process with its own cache.
+MAX_SEEDS = 10
 
-    The Step cache (parser, judge) is keyed on model + prompts + input, with no run
-    number, and its folder (CACHE_DIR, from CACHE_EXT) is fixed at import. Reusing
-    one cache makes later runs copy earlier parses/judgments and understates
-    variance, so each run gets CACHE_EXT=eval_runs/<out name>/run<k>.
+
+def repeat_runs(args) -> None:
+    """One run per seed, each in a fresh process with its own cache.
+
+    Every LLM call in run <k> uses seed <k> (LLM_SEED, passed to the model
+    builder), so a run can be reproduced. The Step cache (parser, judge) is
+    keyed on model + prompts + input, with no run number or seed, and its folder
+    (CACHE_DIR, from CACHE_EXT) is fixed at import; a shared cache would make
+    later runs copy earlier parses/judgments, so each seed gets
+    CACHE_EXT=eval_runs/<out name>/seed<k> and writes <out>/seed<k>.
     """
     out = Path(args.out)
-    base_argv = _without(sys.argv[1:], "--runs", "--out")
+    base_argv = _without(sys.argv[1:], "--runs", "--seeds", "--out")
     done = []
-    for k in range(1, args.runs + 1):
-        run_out = out / f"run{k}"
-        cache_ext = f"eval_runs/{out.name}/run{k}"
-        print(f"\n=== run {k}/{args.runs}: --out {run_out} | CACHE_EXT={cache_ext}", flush=True)
+    for i, seed in enumerate(args.seeds, 1):
+        run_out = out / f"seed{seed}"
+        cache_ext = f"eval_runs/{out.name}/seed{seed}"
+        print(f"\n=== run {i}/{len(args.seeds)} (seed {seed}): --out {run_out} | CACHE_EXT={cache_ext}", flush=True)
         result = subprocess.run([sys.executable, __file__, *base_argv, "--out", str(run_out)],
-                                env={**os.environ, "CACHE_EXT": cache_ext})
+                                env={**os.environ, "CACHE_EXT": cache_ext, "LLM_SEED": str(seed)})
         if result.returncode == 0:
             done.append(str(run_out))
         else:
-            print(f"run {k} failed (exit {result.returncode}); continuing", flush=True)
+            print(f"seed {seed} failed (exit {result.returncode}); continuing", flush=True)
     if done:
         summarize = Path(__file__).with_name("summarize_qa_eval.py")
         subprocess.run([sys.executable, str(summarize), *done])
-    print(f"\n{len(done)}/{args.runs} runs finished -> {out}")
+    print(f"\n{len(done)}/{len(args.seeds)} seeded runs finished -> {out}")
 
 
 def main():
@@ -471,17 +481,33 @@ def main():
         "--runs",
         type=int,
         default=None,
-        help="Independent repeats. Each run is a separate process with its own LLM cache "
-             "(CACHE_EXT=eval_runs/<out name>/run<k>), so no run reuses another run's parses "
-             "or judgments. Results go to <out>/run1..runN plus summary_runs.json (mean ± std). "
-             "Without --runs, one run in this process with the current cache (as before).",
+        help=f"Seeded repeats with seeds 1..N (N <= {MAX_SEEDS}); same as --seeds 1 .. N.",
+    )
+    parser.add_argument(
+        "--seeds",
+        type=int,
+        nargs="+",
+        default=None,
+        help=f"Seeded runs, e.g. --seeds 1 2 3 (up to {MAX_SEEDS}). Each seed is a separate "
+             "process with its own LLM cache (CACHE_EXT=eval_runs/<out name>/seed<k>) and "
+             "LLM_SEED=<k> on every LLM call; results go to <out>/seed<k> plus "
+             "summary_runs.json (mean ± std). Without --runs/--seeds, one run in this process "
+             "with the current cache and LLM_SEED from the environment (as before).",
     )
 
     args = parser.parse_args()
 
+    if args.runs is not None and args.seeds is not None:
+        parser.error("use either --runs or --seeds, not both")
     if args.runs is not None:
-        if args.runs < 1:
-            parser.error("--runs must be at least 1")
+        if not 1 <= args.runs <= MAX_SEEDS:
+            parser.error(f"--runs must be between 1 and {MAX_SEEDS}")
+        args.seeds = list(range(1, args.runs + 1))
+    if args.seeds is not None:
+        if not 1 <= len(args.seeds) <= MAX_SEEDS:
+            parser.error(f"--seeds takes 1 to {MAX_SEEDS} seeds")
+        if len(set(args.seeds)) != len(args.seeds):
+            parser.error("--seeds must not repeat a seed")
         repeat_runs(args)
         return
 

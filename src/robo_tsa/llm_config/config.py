@@ -22,13 +22,14 @@ from langchain_core.runnables import Runnable
 from .backoff import aretry_call, backoff_settings, retry_call
 
 
-SUPPORTED_PROVIDERS = ("ollama", "mistral", "openrouter", "omnirouter", "vllm")
+SUPPORTED_PROVIDERS = ("ollama", "mistral", "openai", "openrouter", "omnirouter", "vllm")
 DEFAULT_OMNIROUTER_BASE_URL = "http://localhost:20128/v1"
 DEFAULT_OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_VLLM_BASE_URL = "http://localhost:8000/v1"
 
 PROVIDER_KEY_VARS = {
     "mistral":    "MISTRAL_API_KEY",
+    "openai":     "OPENAI_API_KEY",
     "openrouter": "OPENROUTER_API_KEY",
     "omnirouter": "OMNIROUTER_API_KEY",
 }
@@ -125,6 +126,8 @@ def _temperature() -> Optional[float]:
 LLM_SPECS: list[str] = _resolve_specs()
 LLM_SPEC: str = LLM_SPECS[0]
 LLM_TEMPERATURE: Optional[float] = _temperature()
+# Sampling seed for every model built here (LLM_SEED env; set per run by run_qa_eval --seeds)
+LLM_SEED: Optional[int] = int(os.environ["LLM_SEED"]) if _clean(os.getenv("LLM_SEED")) else None
 PROVIDER: str = LLM_SPEC.split("/", 1)[0]
 LLM_PROVIDERS: list[str] = list(dict.fromkeys(s.split("/", 1)[0] for s in LLM_SPECS))
 OMNIROUTER_MODELS: list[str] = [
@@ -139,6 +142,8 @@ OPENROUTER_BASE_URL: str = (
     _clean(os.getenv("OPENROUTER_BASE_URL")) or DEFAULT_OPENROUTER_BASE_URL
 ).rstrip("/")
 OPENROUTER_API_KEY: str = _clean(os.getenv("OPENROUTER_API_KEY"))
+
+OPENAI_API_KEY: str = _clean(os.getenv("OPENAI_API_KEY"))
 
 VLLM_BASE_URL: str = (
     _clean(os.getenv("VLLM_BASE_URL")) or DEFAULT_VLLM_BASE_URL
@@ -362,6 +367,8 @@ def _build_one(spec: str, temperature, **kwargs):
     provider, _, model = spec.partition("/")
     if not model:
         raise ValueError(f"Bad LLM spec {spec!r}; expected '<provider>/<model>'")
+    if LLM_SEED is not None and provider != "mistral":   # OpenAI-compatible APIs and Ollama take `seed`
+        kwargs.setdefault("seed", LLM_SEED)
 
     if provider == "ollama":
         from langchain_ollama import ChatOllama
@@ -370,6 +377,15 @@ def _build_one(spec: str, temperature, **kwargs):
     if provider == "mistral":
         from langchain_mistralai import ChatMistralAI
         return ChatMistralAI(model=model, temperature=temperature, **kwargs)
+
+    if provider == "openai":
+        from langchain_openai import ChatOpenAI
+        if not OPENAI_API_KEY:
+            raise ValueError(
+                "OPENAI_API_KEY is not set but LLM_MODELS contains "
+                "an openai/* spec"
+            )
+        return ChatOpenAI(model=model, temperature=temperature, api_key=OPENAI_API_KEY, **kwargs)
 
     if provider == "openrouter":
         from langchain_openai import ChatOpenAI

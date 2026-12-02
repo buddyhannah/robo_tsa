@@ -14,7 +14,12 @@ MODEL_ALIASES = {
     "mistral-7b": "mistralai/Mistral-7B-Instruct-v0.3",
 }
 
-PROVIDERS = ("ollama", "mistral", "openrouter", "omnirouter", "vllm")
+# Aliases that map to a full "<provider>/<model>" spec (not served by vLLM)
+API_ALIASES = {
+    "gpt-4o-mini": "openai/gpt-4o-mini",
+}
+
+PROVIDERS = ("ollama", "mistral", "openai", "openrouter", "omnirouter", "vllm")
 
 
 def resolve_model(name: str) -> str:
@@ -24,6 +29,8 @@ def resolve_model(name: str) -> str:
 
 def model_spec(name: str) -> str:
     """Alias / HF ID -> "vllm/<id>"; a "<provider>/<model>" spec passes through."""
+    if name in API_ALIASES:
+        return API_ALIASES[name]
     if name.split("/", 1)[0] in PROVIDERS:
         return name
     return f"vllm/{resolve_model(name)}"
@@ -32,7 +39,7 @@ def model_spec(name: str) -> str:
 def model_help() -> str:
     return ("Model alias, full HF model ID, or '<provider>/<model>' spec. "
             "Overrides LLM_MODELS in .env. Aliases: "
-            + ", ".join(f"{k} ({v})" for k, v in MODEL_ALIASES.items()))
+            + ", ".join(f"{k} ({v})" for k, v in {**MODEL_ALIASES, **API_ALIASES}.items()))
 
 
 def apply_model_flag(argv=None) -> str | None:
