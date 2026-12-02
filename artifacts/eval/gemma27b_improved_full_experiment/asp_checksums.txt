@@ -1,0 +1,2 @@
+d239aba692fe9e637679b774f20a802d3de740f9cbbb4c54363b1abaac40d261  input/golden_rules/asp/encoding.lp
+a0fd46abe553a11ca628f1ba0ae20e386b2964b20e00641e5f9269f8322dff8b  input/golden_rules/asp/rules.lp

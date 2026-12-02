@@ -1,0 +1,30 @@
+  Model
+    architecture        gemma3         
+    parameters          27.0B          
+    context length      131072         
+    embedding length    5376           
+    quantization        Q4_K_M         
+    requires            0.30.0         
+    template source     go_template    
+
+  Capabilities
+    completion    
+    vision        
+
+  Projector
+    architecture        clip       
+    parameters          423.06M    
+    embedding length    1152       
+    dimensions          5376       
+
+  Parameters
+    stop           "<end_of_turn>"    
+    temperature    1                  
+    top_k          64                 
+    top_p          0.95               
+
+  License
+    Gemma Terms of Use                  
+    Last modified: February 21, 2024    
+    ...                                 
+

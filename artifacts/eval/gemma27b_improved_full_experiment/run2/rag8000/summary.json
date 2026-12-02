@@ -1,0 +1,19 @@
+{
+  "models": {
+    "answerer": "ollama/gemma3:27b",
+    "judge": "ollama/qwen3:8b"
+  },
+  "chunk_retrieval": {
+    "count": 60,
+    "answered": 60,
+    "errors": 0,
+    "average_score": 0.6166666666666667,
+    "full_marks": 33,
+    "retrieval_recall": 0.9263888888888889,
+    "converted": {
+      "question_accuracy": 0.6166666666666667,
+      "item_accuracy": 0.8579234972677595
+    },
+    "formal": {}
+  }
+}

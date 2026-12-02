@@ -1,0 +1,61 @@
+{
+  "models": {
+    "answerer": "ollama/gemma3:27b",
+    "judge": "ollama/qwen3:8b"
+  },
+  "llm": {
+    "count": 60,
+    "answered": 60,
+    "errors": 0,
+    "average_score": 0.5083333333333333,
+    "full_marks": 29,
+    "converted": {
+      "question_accuracy": 0.38333333333333336,
+      "item_accuracy": 0.7049180327868853
+    },
+    "formal": {}
+  },
+  "llm_kb": {
+    "count": 60,
+    "answered": 60,
+    "errors": 0,
+    "average_score": 0.21666666666666667,
+    "full_marks": 13,
+    "converted": {
+      "question_accuracy": 0.5166666666666667,
+      "item_accuracy": 0.7868852459016393
+    },
+    "formal": {
+      "question_accuracy": 0.5,
+      "item_accuracy": 0.7868852459016393
+    }
+  },
+  "chunk_retrieval": {
+    "count": 60,
+    "answered": 60,
+    "errors": 0,
+    "average_score": 0.675,
+    "full_marks": 38,
+    "retrieval_recall": 0.9069444444444444,
+    "converted": {
+      "question_accuracy": 0.6333333333333333,
+      "item_accuracy": 0.8360655737704918
+    },
+    "formal": {}
+  },
+  "nesy": {
+    "count": 60,
+    "answered": 59,
+    "errors": 1,
+    "average_score": 0.7916666666666666,
+    "full_marks": 45,
+    "converted": {
+      "question_accuracy": 0.7333333333333333,
+      "item_accuracy": 0.8852459016393442
+    },
+    "formal": {
+      "question_accuracy": 0.6440677966101694,
+      "item_accuracy": 0.8547486033519553
+    }
+  }
+}

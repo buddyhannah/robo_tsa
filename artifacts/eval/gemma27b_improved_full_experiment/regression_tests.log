@@ -1,0 +1,26 @@
+test_asp_identifier_collision (test_parser_reliability.TestItemIdNormalization.test_asp_identifier_collision) ... ok
+test_duplicate_ids (test_parser_reliability.TestItemIdNormalization.test_duplicate_ids) ... ok
+test_empty_items (test_parser_reliability.TestItemIdNormalization.test_empty_items) ... ok
+test_existing_suffix_collision (test_parser_reliability.TestItemIdNormalization.test_existing_suffix_collision) ... ok
+test_multiple_duplicate_ids (test_parser_reliability.TestItemIdNormalization.test_multiple_duplicate_ids) ... ok
+test_unique_ids_unchanged (test_parser_reliability.TestItemIdNormalization.test_unique_ids_unchanged) ... ok
+/home/npatel/projects/robo_tsa/src/robo_tsa/answer_questions/step1_parse_question.py:243: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/npatel/projects/robo_tsa/input/tsa_all.json' mode='r' encoding='utf-8'>
+  return {slugify(e["item"]): e["item"] for e in json.load(open(path, encoding="utf-8"))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_combined_normalization_and_asp (test_parser_reliability.TestParserIntegration.test_combined_normalization_and_asp) ... ok
+test_multiple_item_types (test_parser_reliability.TestParserIntegration.test_multiple_item_types) ... ok
+test_unknown_vocabulary_rejected (test_parser_reliability.TestParserIntegration.test_unknown_vocabulary_rejected) ... ok
+test_validation_without_vocabulary_context (test_parser_reliability.TestParserIntegration.test_validation_without_vocabulary_context) ... ok
+test_empty_vocabulary (test_parser_reliability.TestVocabularyNormalization.test_empty_vocabulary) ... ok
+test_exact_match_priority (test_parser_reliability.TestVocabularyNormalization.test_exact_match_priority) ... ok
+test_idempotence (test_parser_reliability.TestVocabularyNormalization.test_idempotence) ... ok
+test_known_regression_aliases (test_parser_reliability.TestVocabularyNormalization.test_known_regression_aliases) ... ok
+test_missing_target (test_parser_reliability.TestVocabularyNormalization.test_missing_target) ... ok
+test_original_vocabulary_preserved (test_parser_reliability.TestVocabularyNormalization.test_original_vocabulary_preserved) ... ok
+test_reviewed_aliases (test_parser_reliability.TestVocabularyNormalization.test_reviewed_aliases) ... ok
+test_unknown_and_unsafe_aliases (test_parser_reliability.TestVocabularyNormalization.test_unknown_and_unsafe_aliases) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.005s
+
+OK

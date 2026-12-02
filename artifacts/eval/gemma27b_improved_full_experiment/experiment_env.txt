@@ -1,0 +1,3 @@
+LLM_MODELS=ollama/gemma3:27b
+LLM_TEMPERATURE=0.2
+OLLAMA_BASE_URL=http://localhost:11434

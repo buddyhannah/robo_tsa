@@ -1,0 +1,23 @@
+diff --git a/src/robo_tsa/llm_config/config.py b/src/robo_tsa/llm_config/config.py
+index 2e379c6..a3b307f 100644
+--- a/src/robo_tsa/llm_config/config.py
++++ b/src/robo_tsa/llm_config/config.py
+@@ -365,6 +365,11 @@ def _build_one(spec: str, temperature, **kwargs):
+ 
+     if provider == "ollama":
+         from langchain_ollama import ChatOllama
++
++        if model == "qwen3:8b":
++            kwargs.setdefault("reasoning", False)
++            kwargs.setdefault("num_predict", 512)
++
+         return ChatOllama(model=model, temperature=temperature, **kwargs)
+ 
+     if provider == "mistral":
+@@ -418,4 +423,4 @@ def build_chat_model(temperature=None, **kwargs):
+     models = [_build_one(spec, temp, **kwargs) for spec in specs]
+     if len(models) == 1:
+         return models[0]
+-    return _ModelFallback(models)
+\ No newline at end of file
++    return _ModelFallback(models)

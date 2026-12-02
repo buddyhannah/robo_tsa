@@ -1,0 +1,133 @@
+60 questions
+Baselines: chunk_retrieval
+Answerer model: ollama/gemma3:27b
+Judge model: ollama/qwen3:8b
+Chunk retrieval context token limit: 8000
+
+--- chunk_retrieval ---
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15561.88it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[1/60] I bringing a 177 ml can of skin-applied bug spray in my carry-on. The nozzle has a cap, and I'm putting it in a quart-sized bag.
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[2/60] Electric wheelchair, going to checked. Its 120 Wh lithium-ion battery is taken out and secured in a Fire-containment bag, to go to carry on.
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[3/60] I'm bringing four 1.7 oz bottles of regular contact lens solution, all in my carry-on. They fit in one quart-sized bag. Is that allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[4/60] A wine bottle, 750 ml, seal untouched, is what I'd like to have in the cabin with me. I own one quart bag, though this bottle sits outside it.
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[5/60] I want to put a 1.75 liter bottle of 40% ABV vodka in my checked bag, but I've already opened it. Is that allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[6/60] I'm flying to Denver next Tuesday for my cousin's wedding and I'm a nervous packer. I'm bringing a blanket and my crutches in the carry-on, plus golf balls and a bicycle pump in the checked bag. I'm also packing two pairs of sewing scissors, each measuring 3.9 inches from the pivot point in my carry-on bag.
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[7/60] My flight to Phoenix leaves Friday morning and I'm taking fresh seafood home and want 5.4 pounds of dry ice in my carry-on to keep it cold, in a vented, marked package. I'm also bringing binoculars, a tape measure, and some light bulbs in the carry-on, and a yoga mat in my checked bag. Can I take the dry ice like that?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[8/60] A passenger is checking a small collection of starter pistols in their checked baggage for an important sporting event. The passenger ensured every pistol was totally unloaded and safely locked in a hard case. They have not told the airline about the pistols.
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[9/60] I'm bringing a stainless steel pot in my carry-on and a nonstick pan in my checked bag. Neither one is cast iron.
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[10/60] I'm flying to Seattle next weekend to visit my brother, and we're planning on pickleball. I'm packing a pickleball paddle, a toothbrush, and a small stapler in my carry-on and a yoga mat in my checked bag. I'm also bringing a 1.5 oz bottle of makeup remover in my carry-on in a secured toiletry pouch
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[11/60] I'm travelling with two sealed 12-volt gel-cell batteries, each rated at 100 Wh. They're non-spillable, maintenance-free units, and I'm carrying them as spare batteries in my checked suitcase rather than using them to power any equipment. I've also taken precautions to prevent them from being switched on accidentally during transport. Since each battery is within the stated voltage and energy limits, and the cases are sealed against leakage, would it be acceptable to pack both batteries together in checked baggage?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[12/60] I have two small 10 ml insulin vials for my diabetes. One is in my carry-on for immediate access during the flight, while the other is packed in my checked suitcase as a backup in case I lose the first one. Both are prescription medication, but since I have already packed my ordinary toiletries in my single quart-sized liquids bag I'd like to get away with leaving both insulin vials outside the quart bag
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[13/60] I'm flying to Albuquerque next Saturday and want to make sure I'm packing everything correctly. In my carry-on, I have two spare fuel-cell cartridges for my portable electronic charger, both marked by the manufacturer as approved for transport. I'm also carrying my football helmet and a pair of binoculars. In my checked luggage, I've packed a wallet chain.
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[14/60] I'm putting an air mattress with a built-in pump in my checked suitcase. Is that allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[15/60] I'll have a hair dryer, bobby pins and a shoe horn in the checked suitcase and boxing gloves in my backpack. For the meets I own two starter pistols, one in my backpack and one in my checked suitcase, and I'll tell the airline about both at check-in. Is that a problem?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[16/60] I am flying to New York next weekend to visit my brother. I have packed a BB gun in my carry-on as a birthday gift for him. Am I allowed to bring it?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[17/60] Can I pack one spare CO2 cartridge for an inflatable life vest in my checked bag without bringing the life vest?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[18/60] I need to travel with a permeation device for calibrating air quality. It contains 2 ml of hazardous material and weighs 31 kg with its packaging. Can I bring it in my carry-on or checked baggage?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[19/60] I am going to Arizona for a three-day vacation. My hotel room might be too warm, so I want to bring a small plug-in electric fan in my carry-on. It fits under the airplane seat. Is this allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[20/60] I am traveling with my baby and have packed a 6 oz jar of baby food, some medical masks, a pillow, and a solid candle in my checked suitcase. Are these items allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[21/60] I have three spare 120 Wh lithium-ion batteries for my professional camera. I have received airline approval to transport the batteries. Can I bring all three batteries in my carry-on?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[22/60] Can I bring an electronic cigarette with a built-in 10 Wh lithium-ion battery in my carry-on? I have locked the power button to prevent it from turning on accidentally.
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[23/60] I drained the gasoline from my leaf blower, but there are still traces of fuel inside the engine. Can I pack it in my checked suitcase?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[24/60] I removed a 15 Wh lithium-ion battery from my camera and covered its terminals to prevent a short circuit. Can I pack the spare battery in my carry-on or checked bag?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[25/60] I have some used medical syringes in a soft plastic bag. I do not have a sharps disposal container or any other hard-sided container. Can I bring them in my carry-on?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[26/60] I bought a new engine piston for my car. It has no gasoline or oil on it. My friend packed it for me, and I do not know whether it is in its original box. Can I bring it in my checked baggage?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[27/60] I bought a sealed 50 ml bottle of 151-proof rum containing 75.5% alcohol as a souvenir. It fits inside my quart-sized liquids bag. Can I bring it in my carry-on or checked baggage?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[28/60] I am traveling to Colorado for a camping trip with my friends. I want to bring a six-inch multi-tool that has pliers, a screwdriver, and a folding knife blade in my carry-on. Is this allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[29/60] I am packing for a family trip. My checked suitcase contains a 150 ml bottle of breast milk, shoe inserts, disinfecting wipes, and a sleeping bag. Are all these items allowed in checked baggage?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[30/60] I have two 59 ml containers of pepper spray. Both contain 1 percent tear gas by mass and have safety mechanisms to prevent accidental discharge. Can I bring both containers in my checked baggage?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[31/60] Can I bring a blender in my carry-on if its blade is still attached?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[32/60] I have a 100 ml tube of toothpaste in my only quart-sized liquids bag. Can I take it in my carry-on?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[33/60] My carry-on contains a 120 ml jar of honey in my only quart bag and a loaf of bread. Which can I bring?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[34/60] I packed a cordless butane curling iron in my checked suitcase and a bar of soap in my carry-on. Are both allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[35/60] For a domestic flight from Texas to Colorado, my carry-on has an apple, a sandwich and a 150 ml jar of peanut butter in my only quart bag. Which are allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[36/60] I have a 7-inch assembled wrench, a 9-inch assembled pair of pliers and a book in my carry-on. Which can stay?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[37/60] My carry-on has a 90 ml bottle of shampoo in my only quart bag, a 90 ml bottle of conditioner outside that bag and a pair of headphones. Which are allowed as packed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[38/60] I have unused syringes in my carry-on without injectable medication, plus nail clippers and tweezers. Which items are allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[39/60] My carry-on has a 250 ml freezer pack that is frozen solid, a second 250 ml freezer pack that is slushy, a bag of cookies and an empty coffee thermos. Both packs are in my only quart bag. Which can I bring?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[40/60] I am visiting a friend for a weekend. My carry-on has a laptop, a tablet, a 110 ml bottle of lotion in my only quart bag and a tennis racket. Which can I take?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[41/60] My checked bag contains a cordless power drill with its battery installed and its trigger not protected against accidental activation, a securely wrapped pair of knitting needles, a bicycle chain and a helmet. Which are allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[42/60] I packed a blender with its blade removed, a 60 ml jar of jam in my only quart bag, a digital camera and a stuffed animal in my carry-on. Are these allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[43/60] My carry-on contains a 50 ml bottle of liquid soap, a 75 ml jar of salsa, a 100 ml jar of yogurt, a bar of solid chocolate and a bag of dry tea. The three liquids are split between two quart-sized bags. Which are allowed as packed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[44/60] My carry-on has blunt-tipped hiking poles, a 90 ml jar of creamy cheese in my only quart bag, a block of solid cheese, a pair of snowshoes and a camera monopod. Which are allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[45/60] My carry-on has a blender, but I cannot remember whether its blade was removed. I also packed a flashlight, a book, a 130 ml bottle of liquid coffee in my only quart bag and a sandwich. Which can I bring?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[46/60] I am flying to a craft workshop. My carry-on contains crochet hooks, a 7-inch assembled screwdriver, a 9-inch assembled screwdriver, a 50 ml bottle of conditioner in my only quart bag and a comic book. Which are allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[47/60] My carry-on has a 90 ml bottle of shampoo, a 100 ml tube of toothpaste and a 101 ml jar of honey, all in my only quart bag. My checked suitcase has a tennis racket, a bread machine and a bar of soap. Which are allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[48/60] I am packing for a camping trip. My carry-on contains tent spikes, a pair of blunt-tipped hiking poles and a 150 ml jar of jam in my only quart bag. My checked bag contains securely wrapped crochet hooks, a helmet and a bicycle chain. Which are allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[49/60] My carry-on contains a 90 ml jar of peanut butter in my only quart bag, an empty coffee thermos, a pair of headphones and a freezer pack that is slushy. I do not know its container capacity, but it is in the same quart bag. My checked bag contains a sewing machine and a tennis racket. Which are allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[50/60] My carry-on contains a blender with its blade removed, a 7-inch assembled wrench, a 100 ml jar of salsa in my only quart bag and unused syringes. I cannot remember whether I packed injectable medication with the syringes. My checked bag contains a cordless butane curling iron and a bag of coffee beans. Which are allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[51/60] Quick question before my flight. In my checked suitcase I have a pair of scissors with 6-inch blades, a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag and my phone. I'm only bringing one quart-sized liquids bag. Is all of that allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[52/60] I'm checking my bags for a flight next week. In my carry-on I have my laptop. In my checked suitcase I have a torch lighter and a power bank. Can I bring all of this?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[53/60] I'm flying out tomorrow. In my carry-on I have a pack of sparklers and a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag. In my checked suitcase I have a pair of scissors with 4.5-inch blades. I'm only bringing one quart-sized liquids bag. Which of these can I take?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[54/60] I'm packing for a domestic trip. In my carry-on I have a power bank and a 150 ml bottle of shampoo, in my quart-sized liquids bag. In my checked suitcase I have a 6 oz tube of toothpaste, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[55/60] Quick question before my flight. In my carry-on I have a pack of sparklers. In my checked suitcase I have a 6 oz tube of toothpaste, not in a quart-sized bag, a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag and a kitchen knife. I'm only bringing one quart-sized liquids bag. Is all of that allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[56/60] I'm packing for a domestic trip. In my carry-on I have a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag and a pair of scissors with 6-inch blades. In my checked suitcase I have a 6 oz tube of toothpaste, not in a quart-sized bag and a kitchen knife. I'm only bringing one quart-sized liquids bag. Is all of that allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[57/60] Quick question before my flight. In my carry-on I have a torch lighter, a pack of sparklers and a power bank. In my checked suitcase I have a 150 ml bottle of shampoo, in my quart-sized liquids bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[58/60] Quick question before my flight. In my carry-on I have a pair of scissors with 6-inch blades, a 6 oz tube of toothpaste, in my quart-sized liquids bag and a torch lighter. In my checked suitcase I have a 8 oz bottle of shampoo, in my quart-sized liquids bag and a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Is all of that allowed?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[59/60] Quick question before my flight. In my carry-on I have my phone, a 50 ml bottle of shampoo, not in a quart-sized bag and a pack of sparklers. In my checked suitcase I have a torch lighter and a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+[60/60] I'm flying out tomorrow. In my carry-on I have my laptop, a power bank and a 6 oz tube of toothpaste, in my quart-sized liquids bag. In my checked suitcase I have a torch lighter and a pack of sparklers. I'm only bringing one quart-sized liquids bag. Which of these can I take?
+  [judge_ollama_qwen3_8b] 1 call(s) (0 cached)
+chunk_retrieval: average=0.625, full marks=37/60
+chunk_retrieval: verdicts converted={'question_accuracy': 0.6333333333333333, 'item_accuracy': 0.8579234972677595} formal={}
+
+Results saved to: artifacts/eval/gemma27b_improved_full_experiment/run1/rag8000

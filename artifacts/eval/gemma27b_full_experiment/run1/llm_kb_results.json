@@ -1,0 +1,3675 @@
+[
+  {
+    "id": "q001",
+    "question": "I bringing a 177 ml can of skin-applied bug spray in my carry-on. The nozzle has a cap, and I'm putting it in a quart-sized bag.",
+    "reference_answer": "No. 177 ml > 100 ml limit",
+    "answer": "```\nitem(bug_repellent_1). item_in(bug_repellent_1,carry_on). item_type(bug_repellent_1,bug_repellent).\ngiven(bug_repellent_1,container_volume,177000).    % 177 ml\ngiven(bug_repellent_1,skin_applied,true).\ngiven(bug_repellent_1,in_quart_bag,true).\ngiven(passenger,quart_bag_count,1000).\n\nallowed(bug_repellent_1,carry_on).\n```",
+    "formal": {
+      "verdicts": {
+        "bug_repellent_1": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "bug_repellent"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly concludes that the item is allowed, while the reference answer correctly states that 177 ml exceeds the 100 ml limit for liquids in carry-on baggage.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "bug_repellent_1",
+          "type": "bug_repellent",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "bug_repellent_1": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 0,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 0,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q002",
+    "question": "Electric wheelchair, going to checked. Its 120 Wh lithium-ion battery is taken out and secured in a Fire-containment bag, to go to carry on.",
+    "reference_answer": "Allowed, assuming airline approval",
+    "answer": "```\nitem(battery_powered_wheel_chairs_and_mobility_devices_1). item_in(battery_powered_wheel_chairs_and_mobility_devices_1,checked). item_type(battery_powered_wheel_chairs_and_mobility_devices_1,battery_powered_wheel_chairs_and_mobility_devices).\nitem(lithium_batteries_with_more_than_100_watt_hours_1). item_in(lithium_batteries_with_more_than_100_watt_hours_1,carry_on). item_type(lithium_batteries_with_more_than_100_watt_hours_1,lithium_batteries_with_more_than_100_watt_hours).\ngiven(lithium_batteries_with_more_than_100_watt_hours_1,battery_chemistry,lithium_ion).\ngiven(lithium_batteries_with_more_than_100_watt_hours_1,watt_hours,120000).\n\nforbidden(battery_powered_wheel_chairs_and_mobility_devices_1,checked).\nviolation(tsa_carry_on_forbid_battery_powered_wheel_chairs_and_mobility_devices,battery_powered_wheel_chairs_and_mobility_devices_1,checked).\nother_bag(battery_powered_wheel_chairs_and_mobility_devices_1,carry_on,forbidden).\nviolation(tsa_carry_on_forbid_battery_powered_wheel_chairs_and_mobility_devices,battery_powered_wheel_chairs_and_mobility_devices_1,carry_on).\nforbidden(lithium_batteries_with_more_than_100_watt_hours_1,carry_on).\nviolation(r0046,lithium_batteries_with_more_than_100_watt_hours_1,carry_on).\nother_bag(lithium_batteries_with_more_than_100_watt_hours_1,checked,forbidden).\nviolation(tsa_checked_forbid_lithium_batteries_with_more_than_100_watt_hours,lithium_batteries_with_more_than_100_watt_hours_1,checked).\n```",
+    "formal": {
+      "verdicts": {
+        "battery_powered_wheel_chairs_and_mobility_devices_1": "forbidden",
+        "lithium_batteries_with_more_than_100_watt_hours_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "battery_powered_wheel_chairs_and_mobility_devices",
+        "lithium_batteries_with_more_than_100_watt_hours"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly states that both the wheelchair and the lithium-ion battery are forbidden in checked baggage, while the reference answer correctly states that the battery can be carried on with airline approval.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "battery_powered_wheel_chairs_and_mobility_devices_1",
+          "type": "battery_powered_wheel_chairs_and_mobility_devices",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "lithium_batteries_with_more_than_100_watt_hours_1",
+          "type": "lithium_batteries_with_more_than_100_watt_hours",
+          "bag": "carry_on",
+          "verdict": "undetermined"
+        }
+      ],
+      "converted": {
+        "battery_powered_wheel_chairs_and_mobility_devices_1": "forbidden",
+        "lithium_batteries_with_more_than_100_watt_hours_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 0,
+        "items_total": 2
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 0,
+        "items_total": 2
+      }
+    }
+  },
+  {
+    "id": "q003",
+    "question": "I'm bringing four 1.7 oz bottles of regular contact lens solution, all in my carry-on. They fit in one quart-sized bag. Is that allowed?",
+    "reference_answer": "Allowed.",
+    "answer": "```\nitem(contact_lens_solution_1). item_in(contact_lens_solution_1,carry_on). item_type(contact_lens_solution_1,contact_lens_solution).\ngiven(contact_lens_solution_1,container_volume,50000).    % 1.7 oz = 50 ml\ngiven(contact_lens_solution_1,in_quart_bag,true).\nitem(contact_lens_solution_2). item_in(contact_lens_solution_2,carry_on). item_type(contact_lens_solution_2,contact_lens_solution).\ngiven(contact_lens_solution_2,container_volume,50000).    % 1.7 oz = 50 ml\ngiven(contact_lens_solution_2,in_quart_bag,true).\nitem(contact_lens_solution_3). item_in(contact_lens_solution_3,carry_on). item_type(contact_lens_solution_3,contact_lens_solution).\ngiven(contact_lens_solution_3,container_volume,50000).    % 1.7 oz = 50 ml\ngiven(contact_lens_solution_3,in_quart_bag,true).\nitem(contact_lens_solution_4). item_in(contact_lens_solution_4,carry_on). item_type(contact_lens_solution_4,contact_lens_solution).\ngiven(contact_lens_solution_4,container_volume,50000).    % 1.7 oz = 50 ml\ngiven(contact_lens_solution_4,in_quart_bag,true).\ngiven(passenger,quart_bag_count,1000).\n\nallowed(contact_lens_solution_1,carry_on).\nallowed(contact_lens_solution_2,carry_on).\nallowed(contact_lens_solution_3,carry_on).\nallowed(contact_lens_solution_4,carry_on).\n```",
+    "formal": {
+      "verdicts": {
+        "contact_lens_solution_1": "allowed",
+        "contact_lens_solution_2": "allowed",
+        "contact_lens_solution_3": "allowed",
+        "contact_lens_solution_4": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "contact_lens_solution"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer is irrelevant and does not address the question. It uses a logic programming format that is not applicable to evaluating TSA rules.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "contact_lens_solution_1",
+          "type": "contact_lens_solution",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "contact_lens_solution_2",
+          "type": "contact_lens_solution",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "contact_lens_solution_3",
+          "type": "contact_lens_solution",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "contact_lens_solution_4",
+          "type": "contact_lens_solution",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "contact_lens_solution_1": "allowed",
+        "contact_lens_solution_2": "allowed",
+        "contact_lens_solution_3": "allowed",
+        "contact_lens_solution_4": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 4,
+        "items_total": 4
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 4,
+        "items_total": 4
+      }
+    }
+  },
+  {
+    "id": "q004",
+    "question": "A wine bottle, 750 ml, seal untouched, is what I'd like to have in the cabin with me. I own one quart bag, though this bottle sits outside it.",
+    "reference_answer": "Forbidden",
+    "answer": "forbidden(wine_bottle_1,carry_on).\nviolation(r0001,wine_bottle_1,carry_on). % liquid_limit_violation: container over 3.4 oz / 100 ml, OR not in the quart-sized bag, OR more than one quart bag per passenger\nother_bag(wine_bottle_1,checked,allowed). % no KB rule forbids wine_bottle in checked bags",
+    "formal": {
+      "verdicts": {
+        "wine_bottle_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "wine_bottle"
+      ]
+    },
+    "error": null,
+    "score": 1.0,
+    "feedback": "The answer correctly identifies the wine bottle as forbidden in the cabin, explaining that it is not in a quart-sized bag. The explanation correctly pinpoints the issue with the TSA rules on liquids.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "wine_bottle_1",
+          "type": "wine_bottle",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "wine_bottle_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q005",
+    "question": "I want to put a 1.75 liter bottle of 40% ABV vodka in my checked bag, but I've already opened it. Is that allowed?",
+    "reference_answer": "Forbidden",
+    "answer": "```\nforbidden(alcoholic_beverages_1,checked).\nviolation(r0006,alcoholic_beverages_1,checked).\nother_bag(alcoholic_beverages_1,carry_on,forbidden).\nviolation(r0005,alcoholic_beverages_1,carry_on).\n```",
+    "formal": {
+      "verdicts": {
+        "alcoholic_beverages_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "alcoholic_beverages"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer provides incorrect and irrelevant information. The reference answer correctly states that the vodka is forbidden in checked baggage, but the predicted answer uses non-standard notation and does not address the question directly.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "alcoholic_beverages_1",
+          "type": "alcoholic_beverages",
+          "bag": "checked",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "alcoholic_beverages_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q006",
+    "question": "I'm flying to Denver next Tuesday for my cousin's wedding and I'm a nervous packer. I'm bringing a blanket and my crutches in the carry-on, plus golf balls and a bicycle pump in the checked bag. I'm also packing two pairs of sewing scissors, each measuring 3.9 inches from the pivot point in my carry-on bag.",
+    "reference_answer": "Allowed",
+    "answer": "allowed(blankets_d,carry_on).\nallowed(crutches_d,carry_on).\nallowed(golf_balls_d,checked).\nallowed(bicycle_pumps_d,checked).\nallowed(scissors_1,carry_on).\nallowed(scissors_2,carry_on).                 % under 4 inches (r0020)",
+    "formal": {
+      "verdicts": {
+        "blankets_d": "allowed",
+        "crutches_d": "allowed",
+        "golf_balls_d": "allowed",
+        "bicycle_pumps_d": "allowed",
+        "scissors_1": "allowed",
+        "scissors_2": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "bicycle_pumps",
+        "blankets",
+        "crutches",
+        "golf_balls",
+        "scissors"
+      ]
+    },
+    "error": null,
+    "score": 1.0,
+    "feedback": "The answer correctly identifies that the items are allowed, with the scissors being under the 4-inch limit for carry-on.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "scissors_1",
+          "type": "scissors",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "scissors_2",
+          "type": "scissors",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "golf_balls_d",
+          "type": "golf_balls",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "blankets_d",
+          "type": "blankets",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "crutches_d",
+          "type": "crutches",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "bicycle_pumps_d",
+          "type": "bicycle_pumps",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "scissors_1": "allowed",
+        "scissors_2": "allowed",
+        "golf_balls_d": "allowed",
+        "blankets_d": "allowed",
+        "crutches_d": "allowed",
+        "bicycle_pumps_d": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 6,
+        "items_total": 6
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 6,
+        "items_total": 6
+      }
+    }
+  },
+  {
+    "id": "q007",
+    "question": "My flight to Phoenix leaves Friday morning and I'm taking fresh seafood home and want 5.4 pounds of dry ice in my carry-on to keep it cold, in a vented, marked package. I'm also bringing binoculars, a tape measure, and some light bulbs in the carry-on, and a yoga mat in my checked bag. Can I take the dry ice like that?",
+    "reference_answer": "Unsure, need airline  approval for dry ice",
+    "answer": "forbidden(dry_ice_1,carry_on).\nviolation(r0080,dry_ice_1,carry_on).\nother_bag(dry_ice_1,checked,forbidden).\nviolation(r0080,dry_ice_1,checked).\nforbidden(dry_ice_1,checked).\nviolation(r0081,dry_ice_1,checked).\nother_bag(dry_ice_1,carry_on,forbidden).\nviolation(r0081,dry_ice_1,carry_on).\nforbidden(dry_ice_1,carry_on).\nviolation(r0082,dry_ice_1,carry_on).\nother_bag(dry_ice_1,checked,forbidden).\nviolation(r0082,dry_ice_1,checked).\nallowed(binoculars_d,carry_on).\nallowed(tape_measures_d,carry_on).\nallowed(light_bulbs_d,carry_on).\nallowed(yoga_mat_d,checked).",
+    "formal": {
+      "verdicts": {
+        "dry_ice_1": "forbidden",
+        "binoculars_d": "allowed",
+        "tape_measures_d": "allowed",
+        "light_bulbs_d": "allowed",
+        "yoga_mat_d": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "binoculars",
+        "dry_ice",
+        "light_bulbs",
+        "tape_measures",
+        "yoga_mat"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly uses a formal logic format and fails to address the TSA rules regarding dry ice. It does not explain that dry ice is generally allowed in carry-on if properly packaged, but requires airline approval, and is not allowed in checked baggage.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "dry_ice_1",
+          "type": "dry_ice",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "binoculars_d",
+          "type": "binoculars",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "yoga_mat_d",
+          "type": "yoga_mat",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "tape_measures_d",
+          "type": "tape_measures",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "light_bulbs_d",
+          "type": "light_bulbs",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "dry_ice_1": "forbidden",
+        "binoculars_d": "allowed",
+        "yoga_mat_d": "allowed",
+        "tape_measures_d": "allowed",
+        "light_bulbs_d": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 5,
+        "items_total": 5
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 5,
+        "items_total": 5
+      }
+    }
+  },
+  {
+    "id": "q008",
+    "question": "A passenger is checking a small collection of starter pistols in their checked baggage for an important sporting event. The passenger ensured every pistol was totally unloaded and safely locked in a hard case. They have not told the airline about the pistols.",
+    "reference_answer": "No, need to declare to airline",
+    "answer": "forbidden(starter_pistols_1,checked).\nviolation(r0059,starter_pistols_1,checked).           % declared_to_airline is false\nother_bag(starter_pistols_1,carry_on,forbidden).\nviolation(tsa_carry_on_forbid_starter_pistols,starter_pistols_1,carry_on).",
+    "formal": {
+      "verdicts": {
+        "starter_pistols_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "starter_pistols"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly uses Prolog-like syntax and fails to address the question about declaring starter pistols to the airline. It does not provide a clear, factual answer based on TSA rules.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "starter_pistols_1",
+          "type": "starter_pistols",
+          "bag": "checked",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "starter_pistols_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q009",
+    "question": "I'm bringing a stainless steel pot in my carry-on and a nonstick pan in my checked bag. Neither one is cast iron.",
+    "reference_answer": "Allowed",
+    "answer": "Input:\nitem(pots_and_pans_1). item_in(pots_and_pans_1,carry_on). item_type(pots_and_pans_1,pots_and_pans).\ngiven(pots_and_pans_1,material,stainless_steel).\nitem(pots_and_pans_2). item_in(pots_and_pans_2,checked). item_type(pots_and_pans_2,pots_and_pans).\ngiven(pots_and_pans_2,material,nonstick).\n\nOutput:\nforbidden(pots_and_pans_1,carry_on).\nviolation(r0085,pots_and_pans_1,carry_on).\nother_bag(pots_and_pans_1,checked,allowed).\nallowed(pots_and_pans_2,checked).",
+    "formal": {
+      "verdicts": {
+        "pots_and_pans_1": "forbidden",
+        "pots_and_pans_2": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "pots_and_pans"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly states that the stainless steel pot is forbidden in carry-on, while the reference answer correctly states that both items are allowed.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "pots_and_pans_1",
+          "type": "pots_and_pans",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "pots_and_pans_2",
+          "type": "pots_and_pans",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "pots_and_pans_1": "forbidden",
+        "pots_and_pans_2": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 1,
+        "items_total": 2
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 1,
+        "items_total": 2
+      }
+    }
+  },
+  {
+    "id": "q010",
+    "question": "I'm flying to Seattle next weekend to visit my brother, and we're planning on pickleball. I'm packing a pickleball paddle, a toothbrush, and a small stapler in my carry-on and a yoga mat in my checked bag. I'm also bringing a 1.5 oz bottle of makeup remover in my carry-on in a secured toiletry pouch",
+    "reference_answer": "No, makeup remover must be in quart bag",
+    "answer": "allowed(pickleball_paddle_d,carry_on).\nallowed(toothbrush_d,carry_on).\nallowed(staplers_d,carry_on).\nallowed(yoga_mat_d,checked).\nallowed(makeup_remover_1,carry_on).                 % under 3.4 oz / 100 ml and in the quart bag",
+    "formal": {
+      "verdicts": {
+        "pickleball_paddle_d": "allowed",
+        "toothbrush_d": "allowed",
+        "staplers_d": "allowed",
+        "yoga_mat_d": "allowed",
+        "makeup_remover_1": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "makeup_remover",
+        "pickleball_paddle",
+        "staplers",
+        "toothbrush",
+        "yoga_mat"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly states that the makeup remover is allowed in the carry-on without specifying it must be in a quart-sized bag. The reference answer correctly identifies this as a requirement.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "makeup_remover_1",
+          "type": "makeup_remover",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "pickleball_paddle_d",
+          "type": "pickleball_paddle",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "toothbrush_d",
+          "type": "toothbrush",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "yoga_mat_d",
+          "type": "yoga_mat",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "staplers_d",
+          "type": "staplers",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "makeup_remover_1": "allowed",
+        "pickleball_paddle_d": "allowed",
+        "toothbrush_d": "allowed",
+        "yoga_mat_d": "allowed",
+        "staplers_d": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 4,
+        "items_total": 5
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 4,
+        "items_total": 5
+      }
+    }
+  },
+  {
+    "id": "q011",
+    "question": "I'm travelling with two sealed 12-volt gel-cell batteries, each rated at 100 Wh. They're non-spillable, maintenance-free units, and I'm carrying them as spare batteries in my checked suitcase rather than using them to power any equipment. I've also taken precautions to prevent them from being switched on accidentally during transport. Since each battery is within the stated voltage and energy limits, and the cases are sealed against leakage, would it be acceptable to pack both batteries together in checked baggage?",
+    "reference_answer": "Yes. The quantity is within the limit of 2 spare batteries, and the batteries are protected against accidental activation and terminal damage.",
+    "answer": "item(non_spillable_wet_batteries_1). item_in(non_spillable_wet_batteries_1,checked). item_type(non_spillable_wet_batteries_1,non_spillable_wet_batteries).\ngiven(non_spillable_wet_batteries_1,voltage,12000).\ngiven(non_spillable_wet_batteries_1,watt_hours,100000).\ngiven(non_spillable_wet_batteries_1,battery_installed,false).\ngiven(non_spillable_wet_batteries_1,quantity,2000).\n\nOutput:\nforbidden(non_spillable_wet_batteries_1,checked).\nviolation(r0054,non_spillable_wet_batteries_1,checked).\nother_bag(non_spillable_wet_batteries_1,carry_on,forbidden).\nviolation(r0054,non_spillable_wet_batteries_1,carry_on).",
+    "formal": {
+      "verdicts": {
+        "non_spillable_wet_batteries_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "non_spillable_wet_batteries"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly states that the batteries are forbidden in checked baggage, despite the reference answer confirming they are acceptable. The predicted answer also contains factual errors, such as incorrect watt-hour ratings and misclassification of the batteries.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "non_spillable_wet_batteries_1",
+          "type": "non_spillable_wet_batteries",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "non_spillable_wet_batteries_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 0,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 0,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q012",
+    "question": "I have two small 10 ml insulin vials for my diabetes. One is in my carry-on for immediate access during the flight, while the other is packed in my checked suitcase as a backup in case I lose the first one. Both are prescription medication, but since I have already packed my ordinary toiletries in my single quart-sized liquids bag I'd like to get away with leaving both insulin vials outside the quart bag",
+    "reference_answer": "Allowed, llm must identify that amount is a reasonable quantity.",
+    "answer": "```\nallowed(insulin_1,carry_on).\nallowed(insulin_2,checked).\n```",
+    "formal": {
+      "verdicts": {
+        "insulin_1": "allowed",
+        "insulin_2": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "insulin"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly assumes that insulin vials are allowed without being in the quart-sized bag. The reference answer correctly states that insulin vials are allowed as a reasonable quantity, but the predicted answer fails to address the key issue of compliance with TSA rules regarding liquids in checked baggage.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "insulin_1",
+          "type": "insulin",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "insulin_2",
+          "type": "insulin",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "insulin_1": "allowed",
+        "insulin_2": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 2,
+        "items_total": 2
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 2,
+        "items_total": 2
+      }
+    }
+  },
+  {
+    "id": "q013",
+    "question": "I'm flying to Albuquerque next Saturday and want to make sure I'm packing everything correctly. In my carry-on, I have two spare fuel-cell cartridges for my portable electronic charger, both marked by the manufacturer as approved for transport. I'm also carrying my football helmet and a pair of binoculars. In my checked luggage, I've packed a wallet chain.",
+    "reference_answer": "Allowed",
+    "answer": "forbidden(fuel_cell_1,carry_on).\nviolation(r0041,fuel_cell_1,carry_on).\nother_bag(fuel_cell_1,checked,forbidden).\nviolation(tsa_checked_forbid_fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_gases_or_water_reactive_material,fuel_cell_1,checked).\nallowed(football_helmets_d,carry_on).\nallowed(binoculars_d,carry_on).\nallowed(wallet_chains_d,checked).",
+    "formal": {
+      "verdicts": {
+        "fuel_cell_1": "forbidden",
+        "football_helmets_d": "allowed",
+        "binoculars_d": "allowed",
+        "wallet_chains_d": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "binoculars",
+        "football_helmets",
+        "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_gases_or_water_reactive_material",
+        "wallet_chains"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly uses formal logic notation and misrepresents the TSA rules. It incorrectly states that fuel cells are forbidden in both carry-on and checked luggage, while the reference answer correctly states 'Allowed'.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "fuel_cell_1",
+          "type": "fuel_cells_used_to_power_portable_electronic_devices_and_spare_fuel_cell_cartridges_flammable_gases_or_water_reactive_material",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "football_helmets_d",
+          "type": "football_helmets",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "wallet_chains_d",
+          "type": "wallet_chains",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "binoculars_d",
+          "type": "binoculars",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "fuel_cell_1": "forbidden",
+        "football_helmets_d": "allowed",
+        "wallet_chains_d": "allowed",
+        "binoculars_d": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 4
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 4
+      }
+    }
+  },
+  {
+    "id": "q014",
+    "question": "I'm putting an air mattress with a built-in pump in my checked suitcase. Is that allowed?",
+    "reference_answer": "Allowed.",
+    "answer": "item(air_mattress_with_built_in_pump_1). item_in(air_mattress_with_built_in_pump_1,checked). item_type(air_mattress_with_built_in_pump_1,air_mattress_with_built_in_pump).\nallowed(air_mattress_with_built_in_pump_1,checked).",
+    "formal": {
+      "verdicts": {
+        "air_mattress_with_built_in_pump_1": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "air_mattress_with_built_in_pump"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer is a logical representation but does not address the question or provide a clear explanation about TSA baggage rules.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "air_mattress_with_built_in_pump_1",
+          "type": "air_mattress_with_built_in_pump",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "air_mattress_with_built_in_pump_1": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q015",
+    "question": "I'll have a hair dryer, bobby pins and a shoe horn in the checked suitcase and boxing gloves in my backpack. For the meets I own two starter pistols, one in my backpack and one in my checked suitcase, and I'll tell the airline about both at check-in. Is that a problem?",
+    "reference_answer": "Carry-on pistol not allowed. Checked pistol only allowed if unloaded and locked in a hard case",
+    "answer": "item(hair_dryers_d). item_in(hair_dryers_d,checked). item_type(hair_dryers_d,hair_dryers).\nitem(bobby_pins_d). item_in(bobby_pins_d,checked). item_type(bobby_pins_d,bobby_pins).\nitem(shoe_horn_d). item_in(shoe_horn_d,checked). item_type(shoe_horn_d,shoe_horn).\nitem(boxing_gloves_d). item_in(boxing_gloves_d,carry_on). item_type(boxing_gloves_d,boxing_gloves).\nitem(starter_pistols_1). item_in(starter_pistols_1,carry_on). item_type(starter_pistols_1,starter_pistols).\nitem(starter_pistols_2). item_in(starter_pistols_2,checked). item_type(starter_pistols_2,starter_pistols).\ngiven(starter_pistols_2,declared_to_airline,true).\n\nOutput:\nallowed(hair_dryers_d,checked).\nallowed(bobby_pins_d,checked).\nallowed(shoe_horn_d,checked).\nallowed(boxing_gloves_d,carry_on).\nforbidden(starter_pistols_1,carry_on).\nviolation(tsa_carry_on_forbid_starter_pistols,starter_pistols_1,carry_on).\nother_bag(starter_pistols_1,checked,allowed).\nforbidden(starter_pistols_2,checked).\nviolation(r0057,starter_pistols_2,checked).\nother_bag(starter_pistols_2,carry_on,forbidden).\nviolation(tsa_carry_on_forbid_starter_pistols,starter_pistols_2,carry_on).",
+    "formal": {
+      "verdicts": {
+        "hair_dryers_d": "allowed",
+        "bobby_pins_d": "allowed",
+        "shoe_horn_d": "allowed",
+        "boxing_gloves_d": "allowed",
+        "starter_pistols_1": "forbidden",
+        "starter_pistols_2": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "bobby_pins",
+        "boxing_gloves",
+        "hair_dryers",
+        "shoe_horn",
+        "starter_pistols"
+      ]
+    },
+    "error": null,
+    "score": 1.0,
+    "feedback": "The predicted answer correctly identifies that the starter pistol in the carry-on is forbidden, and the one in the checked suitcase is also forbidden unless it is unloaded and locked in a hard case, aligning with the reference answer.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "starter_pistols_1",
+          "type": "starter_pistols",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "starter_pistols_2",
+          "type": "starter_pistols",
+          "bag": "checked",
+          "verdict": "undetermined"
+        },
+        {
+          "item": "hair_dryers_d",
+          "type": "hair_dryers",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "bobby_pins_d",
+          "type": "bobby_pins",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "boxing_gloves_d",
+          "type": "boxing_gloves",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "shoe_horn_d",
+          "type": "shoe_horn",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "starter_pistols_1": "forbidden",
+        "starter_pistols_2": "forbidden",
+        "hair_dryers_d": "allowed",
+        "bobby_pins_d": "allowed",
+        "boxing_gloves_d": "allowed",
+        "shoe_horn_d": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 5,
+        "items_total": 6
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 5,
+        "items_total": 6
+      }
+    }
+  },
+  {
+    "id": "q016",
+    "question": "I am flying to New York next weekend to visit my brother. I have packed a BB gun in my carry-on as a birthday gift for him. Am I allowed to bring it?",
+    "reference_answer": "No. BB guns are not allowed in carry-on baggage.",
+    "answer": "forbidden(bb_guns_1,carry_on).\nviolation(tsa_carry_on_forbid_bb_guns,bb_guns_1,carry_on).\nother_bag(bb_guns_1,checked,undetermined). % No rules about BB guns in checked bags. Calling Human Representative: please wait",
+    "formal": {
+      "verdicts": {
+        "bb_guns_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "bb_guns"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The answer incorrectly uses Prolog-like syntax and fails to provide a clear, factual response. It does not address the question directly or explain why BB guns are not allowed in carry-on baggage.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "bb_guns_1",
+          "type": "bb_guns",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "bb_guns_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q017",
+    "question": "Can I pack one spare CO2 cartridge for an inflatable life vest in my checked bag without bringing the life vest?",
+    "reference_answer": "No. CO2 cartridges cannot be transported without the associated life vest.",
+    "answer": "```\nforbidden(co2_cartridge_for_life_vest_1,checked).\nviolation(r0029,co2_cartridge_for_life_vest_1,checked).\nother_bag(co2_cartridge_for_life_vest_1,carry_on,forbidden).\nviolation(r0029,co2_cartridge_for_life_vest_1,carry_on).\n```",
+    "formal": {
+      "verdicts": {
+        "co2_cartridge_for_life_vest_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "co2_cartridge_for_life_vest"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses Prolog-like syntax and does not address the question or provide a clear explanation. It fails to state the correct rule that CO2 cartridges cannot be transported without the associated life vest.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "co2_cartridge_for_life_vest_1",
+          "type": "co2_cartridge_for_life_vest",
+          "bag": "checked",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "co2_cartridge_for_life_vest_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q018",
+    "question": "I need to travel with a permeation device for calibrating air quality. It contains 2 ml of hazardous material and weighs 31 kg with its packaging. Can I bring it in my carry-on or checked baggage?",
+    "reference_answer": "No for both. Permeation devices are not allowed in carry-on baggage. The device and its packaging exceed the 30 kg limit for checked baggage.",
+    "answer": "Input:\nitem(permeation_devices_for_calibrating_air_quality_1). item_in(permeation_devices_for_calibrating_air_quality_1,carry_on). item_type(permeation_devices_for_calibrating_air_quality_1,permeation_devices_for_calibrating_air_quality).\ngiven(permeation_devices_for_calibrating_air_quality_1,net_volume,2000).\ngiven(permeation_devices_for_calibrating_air_quality_1,net_weight,31000).\nitem(permeation_devices_for_calibrating_air_quality_2). item_in(permeation_devices_for_calibrating_air_quality_2,checked). item_type(permeation_devices_for_calibrating_air_quality_2,permeation_devices_for_calibrating_air_quality).\ngiven(permeation_devices_for_calibrating_air_quality_2,net_volume,2000).\ngiven(permeation_devices_for_calibrating_air_quality_2,net_weight,31000).\n\nOutput:\nforbidden(permeation_devices_for_calibrating_air_quality_1,carry_on).\nviolation(tsa_carry_on_forbid_permeation_devices_for_calibrating_air_quality,permeation_devices_for_calibrating_air_quality_1,carry_on).\nother_bag(permeation_devices_for_calibrating_air_quality_1,checked,forbidden).\nviolation(r0072,permeation_devices_for_calibrating_air_quality_1,checked).\nforbidden(permeation_devices_for_calibrating_air_quality_2,checked).\nviolation(r0072,permeation_devices_for_calibrating_air_quality_2,checked).\nother_bag(permeation_devices_for_calibrating_air_quality_2,carry_on,forbidden).\nviolation(tsa_carry_on_forbid_permeation_devices_for_calibrating_air_quality,permeation_devices_for_calibrating_air_quality_2,carry_on).",
+    "formal": {
+      "verdicts": {
+        "permeation_devices_for_calibrating_air_quality_1": "forbidden",
+        "permeation_devices_for_calibrating_air_quality_2": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "permeation_devices_for_calibrating_air_quality"
+      ]
+    },
+    "error": null,
+    "score": 1.0,
+    "feedback": "The predicted answer correctly states that the permeation device is forbidden in both carry-on and checked baggage, aligning with the reference answer.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "permeation_devices_for_calibrating_air_quality_1",
+          "type": "permeation_devices_for_calibrating_air_quality",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "permeation_devices_for_calibrating_air_quality_2",
+          "type": "permeation_devices_for_calibrating_air_quality",
+          "bag": "checked",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "permeation_devices_for_calibrating_air_quality_1": "forbidden",
+        "permeation_devices_for_calibrating_air_quality_2": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 2,
+        "items_total": 2
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 2,
+        "items_total": 2
+      }
+    }
+  },
+  {
+    "id": "q019",
+    "question": "I am going to Arizona for a three-day vacation. My hotel room might be too warm, so I want to bring a small plug-in electric fan in my carry-on. It fits under the airplane seat. Is this allowed?",
+    "reference_answer": "Yes. Electric fans are allowed in carry-on baggage, provided they meet the airline's size requirements.",
+    "answer": "item(electric_fans_1). item_in(electric_fans_1,carry_on). item_type(electric_fans_1,electric_fans).\nallowed(electric_fans_1,carry_on).\nevidence(tsa_checked_permit_electric_fans,electric_fans_1,carry_on). % r0019: electric fans are allowed in carry-on",
+    "formal": {
+      "verdicts": {
+        "electric_fans_1": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "electric_fans"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses an incorrect format and does not provide a clear, factual explanation. It does not address the question about TSA rules or the specific allowance of electric fans in carry-on baggage.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "electric_fans_1",
+          "type": "electric_fans",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "electric_fans_1": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q020",
+    "question": "I am traveling with my baby and have packed a 6 oz jar of baby food, some medical masks, a pillow, and a solid candle in my checked suitcase. Are these items allowed?",
+    "reference_answer": "Yes. Baby food, medical masks, pillows, and solid candles are allowed in checked baggage.",
+    "answer": "allowed(baby_food_1,checked).\nallowed(medical_masks_d,checked).\nallowed(pillows_d,checked).\nallowed(solid_candles_d,checked).",
+    "formal": {
+      "verdicts": {
+        "baby_food_1": "allowed",
+        "medical_masks_d": "allowed",
+        "pillows_d": "allowed",
+        "solid_candles_d": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "baby_food",
+        "medical_masks",
+        "pillows",
+        "solid_candles"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer is a list of Prolog-style facts and does not address the question or provide a clear explanation of why the items are allowed.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "baby_food_1",
+          "type": "baby_food",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "medical_masks_d",
+          "type": "medical_masks",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "pillows_d",
+          "type": "pillows",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "solid_candles_d",
+          "type": "solid_candles",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "baby_food_1": "allowed",
+        "medical_masks_d": "allowed",
+        "pillows_d": "allowed",
+        "solid_candles_d": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 4,
+        "items_total": 4
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 4,
+        "items_total": 4
+      }
+    }
+  },
+  {
+    "id": "q021",
+    "question": "I have three spare 120 Wh lithium-ion batteries for my professional camera. I have received airline approval to transport the batteries. Can I bring all three batteries in my carry-on?",
+    "reference_answer": "No. Only two spare lithium-ion batteries between 101 and 160 Wh are permitted per passenger, even with airline approval.",
+    "answer": "item(lithium_batteries_with_more_than_100_watt_hours_1). item_in(lithium_batteries_with_more_than_100_watt_hours_1,carry_on). item_type(lithium_batteries_with_more_than_100_watt_hours_1,lithium_batteries_with_more_than_100_watt_hours).\ngiven(lithium_batteries_with_more_than_100_watt_hours_1,battery_chemistry,lithium_ion).\ngiven(lithium_batteries_with_more_than_100_watt_hours_1,airline_approval,true).\ngiven(lithium_batteries_with_more_than_100_watt_hours_1,watt_hours,120000).\ngiven(passenger,quart_bag_count,3).\n\nOutput:\nallowed(lithium_batteries_with_more_than_100_watt_hours_1,carry_on).",
+    "formal": {
+      "verdicts": {
+        "lithium_batteries_with_more_than_100_watt_hours_1": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "lithium_batteries_with_more_than_100_watt_hours"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly concludes that the batteries are allowed in carry-on, while the reference answer clearly states that only two spare lithium-ion batteries between 101 and 160 Wh are permitted per passenger, even with airline approval.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "lithium_batteries_with_more_than_100_watt_hours_1",
+          "type": "lithium_batteries_with_more_than_100_watt_hours",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "lithium_batteries_with_more_than_100_watt_hours_1": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 0,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 0,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q022",
+    "question": "Can I bring an electronic cigarette with a built-in 10 Wh lithium-ion battery in my carry-on? I have locked the power button to prevent it from turning on accidentally.",
+    "reference_answer": "Yes. Electronic cigarettes are allowed in carry-on baggage when protected against accidental activation. The 10 Wh battery is below the 100 Wh limit. Airline restrictions may also apply.",
+    "answer": "Input:\nitem(electronic_cigarettes_and_vaping_devices_1). item_in(electronic_cigarettes_and_vaping_devices_1,carry_on). item_type(electronic_cigarettes_and_vaping_devices_1,electronic_cigarettes_and_vaping_devices).\ngiven(electronic_cigarettes_and_vaping_devices_1,battery_chemistry,lithium_ion).\ngiven(electronic_cigarettes_and_vaping_devices_1,watt_hours,10000).\ngiven(electronic_cigarettes_and_vaping_devices_1,activation_protected,true).\n\nOutput:\nallowed(electronic_cigarettes_and_vaping_devices_1,carry_on). % r0034 does not apply because activation_protected is true",
+    "formal": {
+      "verdicts": {
+        "electronic_cigarettes_and_vaping_devices_1": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "electronic_cigarettes_and_vaping_devices"
+      ]
+    },
+    "error": null,
+    "score": 1.0,
+    "feedback": "The answer correctly states that the electronic cigarette is allowed in carry-on baggage because the battery is protected against accidental activation and the 10 Wh capacity is within the allowed limit.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "electronic_cigarettes_and_vaping_devices_1",
+          "type": "electronic_cigarettes_and_vaping_devices",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "electronic_cigarettes_and_vaping_devices_1": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q023",
+    "question": "I drained the gasoline from my leaf blower, but there are still traces of fuel inside the engine. Can I pack it in my checked suitcase?",
+    "reference_answer": "No. Engine-powered equipment with residual fuel is not allowed in checked baggage.",
+    "answer": "item(engine_powered_equipment_with_residual_fuel_1). item_in(engine_powered_equipment_with_residual_fuel_1,checked). item_type(engine_powered_equipment_with_residual_fuel_1,engine_powered_equipment_with_residual_fuel).\nforbidden(engine_powered_equipment_with_residual_fuel_1,checked).\nviolation(tsa_checked_forbid_engine_powered_equipment_with_residual_fuel,engine_powered_equipment_with_residual_fuel_1,checked).\nother_bag(engine_powered_equipment_with_residual_fuel_1,carry_on,forbidden).\nviolation(tsa_carry_on_forbid_engine_powered_equipment_with_residual_fuel,engine_powered_equipment_with_residual_fuel_1,carry_on).",
+    "formal": {
+      "verdicts": {
+        "engine_powered_equipment_with_residual_fuel_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "engine_powered_equipment_with_residual_fuel"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses a formal logic notation that does not address the question directly or provide a clear, factual answer. It fails to state that such items are prohibited in checked baggage, as per the reference answer.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "engine_powered_equipment_with_residual_fuel_1",
+          "type": "engine_powered_equipment_with_residual_fuel",
+          "bag": "checked",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "engine_powered_equipment_with_residual_fuel_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q024",
+    "question": "I removed a 15 Wh lithium-ion battery from my camera and covered its terminals to prevent a short circuit. Can I pack the spare battery in my carry-on or checked bag?",
+    "reference_answer": "Allowed in carry-on only. Spare lithium-ion batteries are not allowed in checked baggage.",
+    "answer": "Input:\nitem(lithium_batteries_with_100_watt_hours_or_less_in_a_device_1). item_in(lithium_batteries_with_100_watt_hours_or_less_in_a_device_1,carry_on). item_type(lithium_batteries_with_100_watt_hours_or_less_in_a_device_1,lithium_batteries_with_100_watt_hours_or_less_in_a_device).\ngiven(lithium_batteries_with_100_watt_hours_or_less_in_a_device_1,watt_hours,15).\ngiven(lithium_batteries_with_100_watt_hours_or_less_in_a_device_1,battery_installed,false).\n\nOutput:\nallowed(lithium_batteries_with_100_watt_hours_or_less_in_a_device_1,carry_on).",
+    "formal": {
+      "verdicts": {
+        "lithium_batteries_with_100_watt_hours_or_less_in_a_device_1": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "lithium_batteries_with_100_watt_hours_or_less_in_a_device"
+      ]
+    },
+    "error": null,
+    "score": 1.0,
+    "feedback": "The answer correctly states that spare lithium-ion batteries are allowed in carry-on only, and the explanation aligns with TSA rules.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "lithium_batteries_with_100_watt_hours_or_less_in_a_device_1",
+          "type": "lithium_batteries_with_100_watt_hours_or_less_in_a_device",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "lithium_batteries_with_100_watt_hours_or_less_in_a_device_2",
+          "type": "lithium_batteries_with_100_watt_hours_or_less_in_a_device",
+          "bag": "checked",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "lithium_batteries_with_100_watt_hours_or_less_in_a_device_1": "allowed",
+        "lithium_batteries_with_100_watt_hours_or_less_in_a_device_2": "undetermined"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 1,
+        "items_total": 2
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 1,
+        "items_total": 2
+      }
+    }
+  },
+  {
+    "id": "q025",
+    "question": "I have some used medical syringes in a soft plastic bag. I do not have a sharps disposal container or any other hard-sided container. Can I bring them in my carry-on?",
+    "reference_answer": "No. Used syringes must be transported in a sharps disposal container or a similar hard-sided container.",
+    "answer": "item(used_syringes_1). item_in(used_syringes_1,carry_on). item_type(used_syringes_1,used_syringes).\n\nforbidden(used_syringes_1,carry_on).\nviolation(r0069,used_syringes_1,carry_on).\nother_bag(used_syringes_1,checked,allowed). % tsa_checked_permit_used_syringes allows in checked bag",
+    "formal": {
+      "verdicts": {
+        "used_syringes_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "used_syringes"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses logic programming syntax and does not provide a clear factual answer to the question. It fails to address the TSA rule about transporting used syringes in carry-on luggage.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "used_syringes_1",
+          "type": "used_syringes",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "used_syringes_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q026",
+    "question": "I bought a new engine piston for my car. It has no gasoline or oil on it. My friend packed it for me, and I do not know whether it is in its original box. Can I bring it in my checked baggage?",
+    "reference_answer": "Undetermined. Engine parts must be free of gasoline and oil and packed in their original box. The original packaging needs to be confirmed.",
+    "answer": "item(car_parts_1). item_in(car_parts_1,checked). item_type(car_parts_1,car_parts).\n\nforbidden(car_parts_1,checked).\nviolation(r0023,car_parts_1,checked).\nother_bag(car_parts_1,carry_on,forbidden).\nviolation(r0022,car_parts_1,carry_on).",
+    "formal": {
+      "verdicts": {
+        "car_parts_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "car_parts"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses a formal logic notation that is irrelevant to the question and does not address the actual TSA rules regarding engine parts in checked baggage.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "car_parts_1",
+          "type": "car_parts",
+          "bag": "checked",
+          "verdict": "undetermined"
+        }
+      ],
+      "converted": {
+        "car_parts_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 0,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 0,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q027",
+    "question": "I bought a sealed 50 ml bottle of 151-proof rum containing 75.5% alcohol as a souvenir. It fits inside my quart-sized liquids bag. Can I bring it in my carry-on or checked baggage?",
+    "reference_answer": "No for both. Alcoholic beverages containing more than 70% alcohol are prohibited in carry-on and checked baggage.",
+    "answer": "Input:\nitem(alcoholic_beverages_over_140_proof_1). item_in(alcoholic_beverages_over_140_proof_1,carry_on). item_type(alcoholic_beverages_over_140_proof_1,alcoholic_beverages_over_140_proof).\ngiven(alcoholic_beverages_over_140_proof_1,abv,75500).\ngiven(alcoholic_beverages_over_140_proof_1,net_volume,50000).\ngiven(alcoholic_beverages_over_140_proof_1,retail_packaging,true).\n\nOutput:\nforbidden(alcoholic_beverages_over_140_proof_1,carry_on).\nviolation(tsa_carry_on_forbid_alcoholic_beverages_over_140_proof,alcoholic_beverages_over_140_proof_1,carry_on).\nother_bag(alcoholic_beverages_over_140_proof_1,checked,forbidden).\nviolation(tsa_checked_forbid_alcoholic_beverages_over_140_proof,alcoholic_beverages_over_140_proof_1,checked).",
+    "formal": {
+      "verdicts": {
+        "alcoholic_beverages_over_140_proof_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "alcoholic_beverages_over_140_proof"
+      ]
+    },
+    "error": null,
+    "score": 1.0,
+    "feedback": "The predicted answer correctly identifies that the 75.5% alcohol rum is prohibited in both carry-on and checked baggage, aligning with the reference answer.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "alcoholic_beverages_over_140_proof_1",
+          "type": "alcoholic_beverages_over_140_proof",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "alcoholic_beverages_over_140_proof_2",
+          "type": "alcoholic_beverages_over_140_proof",
+          "bag": "checked",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "alcoholic_beverages_over_140_proof_1": "forbidden",
+        "alcoholic_beverages_over_140_proof_2": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 2,
+        "items_total": 2
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 1,
+        "items_total": 2
+      }
+    }
+  },
+  {
+    "id": "q028",
+    "question": "I am traveling to Colorado for a camping trip with my friends. I want to bring a six-inch multi-tool that has pliers, a screwdriver, and a folding knife blade in my carry-on. Is this allowed?",
+    "reference_answer": "No. Multi-tools with knife blades of any length are prohibited in carry-on baggage.",
+    "answer": "forbidden(multi_tools_1,carry_on).\nviolation(r0020,multi_tools_1,carry_on).\nother_bag(multi_tools_1,checked,allowed). % tsa_checked_permit_multi_tools applies",
+    "formal": {
+      "verdicts": {
+        "multi_tools_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "multi_tools"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses incorrect formatting and does not provide a clear, factual explanation. It fails to address the question directly and does not correctly state the TSA rule regarding multi-tools in carry-on baggage.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "multi_tools_1",
+          "type": "multi_tools",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "multi_tools_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q029",
+    "question": "I am packing for a family trip. My checked suitcase contains a 150 ml bottle of breast milk, shoe inserts, disinfecting wipes, and a sleeping bag. Are all these items allowed in checked baggage?",
+    "reference_answer": "Yes. Breast milk, shoe inserts, disinfecting wipes, and sleeping bags are allowed in checked baggage.",
+    "answer": "allowed(breast_milk_1,checked).\nallowed(shoe_inserts_d,checked).\nallowed(disinfecting_wipes_d,checked).\nallowed(sleeping_bag_d,checked).",
+    "formal": {
+      "verdicts": {
+        "breast_milk_1": "allowed",
+        "shoe_inserts_d": "allowed",
+        "disinfecting_wipes_d": "allowed",
+        "sleeping_bag_d": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "breast_milk",
+        "disinfecting_wipes",
+        "shoe_inserts",
+        "sleeping_bag"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer is not in natural language and does not address the question. It appears to be a code or logic statement rather than an explanation of TSA rules.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "breast_milk_1",
+          "type": "breast_milk",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "shoe_inserts_d",
+          "type": "shoe_inserts",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "disinfecting_wipes_d",
+          "type": "disinfecting_wipes",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "sleeping_bag_d",
+          "type": "sleeping_bag",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "breast_milk_1": "allowed",
+        "shoe_inserts_d": "allowed",
+        "disinfecting_wipes_d": "allowed",
+        "sleeping_bag_d": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 4,
+        "items_total": 4
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 4,
+        "items_total": 4
+      }
+    }
+  },
+  {
+    "id": "q030",
+    "question": "I have two 59 ml containers of pepper spray. Both contain 1 percent tear gas by mass and have safety mechanisms to prevent accidental discharge. Can I bring both containers in my checked baggage?",
+    "reference_answer": "No. Only one qualifying pepper spray container is permitted in checked baggage per passenger.",
+    "answer": "item(pepper_spray_1). item_in(pepper_spray_1,checked). item_type(pepper_spray_1,pepper_spray).\ngiven(pepper_spray_1,container_volume,59000).\ngiven(pepper_spray_1,tear_gas_pct,1000).\ngiven(pepper_spray_1,activation_protected,true).\ngiven(pepper_spray_1,quantity,2).\n\nforbidden(pepper_spray_1,checked).\nviolation(r0067,pepper_spray_1,checked). % quantity over 1000\nother_bag(pepper_spray_1,carry_on,forbidden).\nviolation(tsa_carry_on_forbid_pepper_spray,pepper_spray_1,carry_on).\nforbidden(pepper_spray_1,checked).\nviolation(r0064,pepper_spray_1,checked). % container over 118000\nforbidden(pepper_spray_1,checked).\nviolation(r0066,pepper_spray_1,checked). % tear gas over 2000",
+    "formal": {
+      "verdicts": {
+        "pepper_spray_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "pepper_spray"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly uses logical notation and fails to address the actual TSA rules. The reference answer correctly states that only one qualifying pepper spray container is allowed in checked baggage, regardless of volume or tear gas content.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "pepper_spray_1",
+          "type": "pepper_spray",
+          "bag": "checked",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "pepper_spray_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q031",
+    "question": "Can I bring a blender in my carry-on if its blade is still attached?",
+    "reference_answer": "No. The blender blade must be removed.",
+    "answer": "```\nitem(q031_item1). item_in(q031_item1,carry_on). item_type(q031_item1,blender).\ngiven(q031_item1,blade_removed,false).\n\nforbidden(q031_item1,carry_on).\nviolation(r0017,q031_item1,carry_on).\nother_bag(q031_item1,checked,allowed).\n```",
+    "formal": {
+      "verdicts": {
+        "q031_item1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "blender"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses a logical format but does not address the question directly. It fails to state the actual rule and provides no explanation for why the blender blade cannot be in carry-on.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q031_item1",
+          "type": "blender",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "q031_item1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q032",
+    "question": "I have a 100 ml tube of toothpaste in my only quart-sized liquids bag. Can I take it in my carry-on?",
+    "reference_answer": "Yes. It is within the 100 ml limit and in one quart bag.",
+    "answer": "```\ngiven(passenger,quart_bag_count,1000).\nitem(q032_item1). item_in(q032_item1,carry_on). item_type(q032_item1,toothpaste).\ngiven(q032_item1,container_volume,100000).    % 100 ml\ngiven(q032_item1,in_quart_bag,true).\n\nallowed(q032_item1,carry_on).                 % under 3.4 oz / 100 ml and in the quart bag\n```",
+    "formal": {
+      "verdicts": {
+        "q032_item1": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "toothpaste"
+      ]
+    },
+    "error": null,
+    "score": 1.0,
+    "feedback": "The predicted answer correctly states that the toothpaste is allowed in carry-on as it is under the 100 ml limit and in a quart-sized bag, matching the reference answer.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q032_item1",
+          "type": "toothpaste",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q032_item1": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 1,
+        "items_total": 1
+      }
+    }
+  },
+  {
+    "id": "q033",
+    "question": "My carry-on contains a 120 ml jar of honey in my only quart bag and a loaf of bread. Which can I bring?",
+    "reference_answer": "Honey: no, exceeds 100 ml. Bread: yes.",
+    "answer": "```\nitem(q033_item1). item_in(q033_item1,carry_on). item_type(q033_item1,honey).\nitem(q033_item2). item_in(q033_item2,carry_on). item_type(q033_item2,bread).\ngiven(q033_item1,container_volume,120000).\ngiven(q033_item1,in_quart_bag,true).\ngiven(passenger,quart_bag_count,1000).\n\nallowed(q033_item2,carry_on).\nallowed(q033_item1,carry_on).\n```",
+    "formal": {
+      "verdicts": {
+        "q033_item2": "allowed",
+        "q033_item1": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "bread",
+        "honey"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly states that the 120 ml jar of honey is allowed, whereas the reference answer correctly states it is not allowed due to exceeding the 100 ml limit.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q033_item1",
+          "type": "honey",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q033_item2",
+          "type": "bread",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q033_item1": "allowed",
+        "q033_item2": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 1,
+        "items_total": 2
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 1,
+        "items_total": 2
+      }
+    }
+  },
+  {
+    "id": "q034",
+    "question": "I packed a cordless butane curling iron in my checked suitcase and a bar of soap in my carry-on. Are both allowed?",
+    "reference_answer": "Curling iron: no in checked baggage. Bar soap: yes.",
+    "answer": "forbidden(q034_item1,checked).\nviolation(tsa_checked_forbid_butane_curling_irons_cordless,q034_item1,checked).\nother_bag(q034_item1,carry_on,forbidden).\nviolation(r0034,q034_item1,carry_on).\nallowed(q034_item2,carry_on).\nallowed(q034_item2,checked).",
+    "formal": {
+      "verdicts": {
+        "q034_item1": "forbidden",
+        "q034_item2": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "butane_curling_irons_cordless",
+        "soap_bar"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses incorrect formatting and does not clearly state the correct verdict or explanation. It also incorrectly states that bar soap is allowed in checked baggage, which is not relevant to the question.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q034_item1",
+          "type": "butane_curling_irons_cordless",
+          "bag": "checked",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q034_item2",
+          "type": "soap_bar",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q034_item1": "forbidden",
+        "q034_item2": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 2,
+        "items_total": 2
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 2,
+        "items_total": 2
+      }
+    }
+  },
+  {
+    "id": "q035",
+    "question": "For a domestic flight from Texas to Colorado, my carry-on has an apple, a sandwich and a 150 ml jar of peanut butter in my only quart bag. Which are allowed?",
+    "reference_answer": "Apple and sandwich: yes. Peanut butter: no, exceeds 100 ml.",
+    "answer": "forbidden(q035_item1,carry_on).\nviolation(r0078,q035_item1,carry_on).\nother_bag(q035_item1,checked,undetermined).\nallowed(q035_item2,carry_on).\nallowed(q035_item3,carry_on).",
+    "formal": {
+      "verdicts": {
+        "q035_item1": "forbidden",
+        "q035_item2": "allowed",
+        "q035_item3": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "fresh_fruits_and_vegetables",
+        "peanut_butter",
+        "sandwiches"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses incorrect formatting and does not clearly state which items are allowed or prohibited, making it difficult to assess factual correctness.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q035_item1",
+          "type": "fresh_fruits_and_vegetables",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q035_item2",
+          "type": "sandwiches",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q035_item3",
+          "type": "peanut_butter",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "q035_item1": "forbidden",
+        "q035_item2": "allowed",
+        "q035_item3": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 1,
+        "items_total": 3
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 1,
+        "items_total": 3
+      }
+    }
+  },
+  {
+    "id": "q036",
+    "question": "I have a 7-inch assembled wrench, a 9-inch assembled pair of pliers and a book in my carry-on. Which can stay?",
+    "reference_answer": "7-inch wrench and book: yes. 9-inch pliers: no.",
+    "answer": "```\nitem(q036_item1). item_in(q036_item1,carry_on). item_type(q036_item1,wrenches_pliers).\nitem(q036_item2). item_in(q036_item2,carry_on). item_type(q036_item2,wrenches_pliers).\nitem(q036_item3). item_in(q036_item3,carry_on). item_type(q036_item3,books).\ngiven(q036_item1,length,7000).\ngiven(q036_item2,length,9000).\n\nforbidden(q036_item1,carry_on).\nviolation(r0019,q036_item1,carry_on).\nother_bag(q036_item1,checked,allowed).\nforbidden(q036_item2,carry_on).\nviolation(r0019,q036_item2,carry_on).\nother_bag(q036_item2,checked,allowed).\nallowed(q036_item3,carry_on).\n```",
+    "formal": {
+      "verdicts": {
+        "q036_item1": "forbidden",
+        "q036_item2": "forbidden",
+        "q036_item3": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "books",
+        "wrenches_pliers"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses a logic-based format that does not address the question directly. It fails to explain which items are allowed and which are not, and does not align with the reference answer.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q036_item1",
+          "type": "wrenches_pliers",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q036_item2",
+          "type": "wrenches_pliers",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q036_item3",
+          "type": "books",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q036_item1": "forbidden",
+        "q036_item2": "forbidden",
+        "q036_item3": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 2,
+        "items_total": 3
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 2,
+        "items_total": 3
+      }
+    }
+  },
+  {
+    "id": "q037",
+    "question": "My carry-on has a 90 ml bottle of shampoo in my only quart bag, a 90 ml bottle of conditioner outside that bag and a pair of headphones. Which are allowed as packed?",
+    "reference_answer": "Shampoo and headphones: yes. Conditioner: no as packed, outside quart bag.",
+    "answer": "```\ngiven(passenger,quart_bag_count,1000).\nitem(q037_item1). item_in(q037_item1,carry_on). item_type(q037_item1,shampoo).\ngiven(q037_item1,container_volume,90000).\ngiven(q037_item1,in_quart_bag,true).\nitem(q037_item2). item_in(q037_item2,carry_on). item_type(q037_item2,conditioner).\ngiven(q037_item2,container_volume,90000).\ngiven(q037_item2,in_quart_bag,false).\nitem(q037_item3). item_in(q037_item3,carry_on). item_type(q037_item3,headphones).\n\nallowed(q037_item1,carry_on).\nforbidden(q037_item2,carry_on).\nviolation(liquid_limit_violation,q037_item2,carry_on).\nother_bag(q037_item2,checked,allowed).\nallowed(q037_item3,carry_on).\n```",
+    "formal": {
+      "verdicts": {
+        "q037_item1": "allowed",
+        "q037_item2": "forbidden",
+        "q037_item3": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "conditioner",
+        "headphones",
+        "shampoo"
+      ]
+    },
+    "error": null,
+    "score": 1.0,
+    "feedback": "The predicted answer correctly identifies that shampoo and headphones are allowed, while conditioner is not allowed as packed outside the quart bag, aligning with the reference answer.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q037_item1",
+          "type": "shampoo",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q037_item2",
+          "type": "conditioner",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q037_item3",
+          "type": "headphones",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q037_item1": "allowed",
+        "q037_item2": "forbidden",
+        "q037_item3": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 3,
+        "items_total": 3
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 3,
+        "items_total": 3
+      }
+    }
+  },
+  {
+    "id": "q038",
+    "question": "I have unused syringes in my carry-on without injectable medication, plus nail clippers and tweezers. Which items are allowed?",
+    "reference_answer": "Unused syringes: no without injectable medication. Nail clippers and tweezers: yes.",
+    "answer": "item(q038_item1). item_in(q038_item1,carry_on). item_type(q038_item1,unused_syringes).\nitem(q038_item2). item_in(q038_item2,carry_on). item_type(q038_item2,nail_clippers).\nitem(q038_item3). item_in(q038_item3,carry_on). item_type(q038_item3,tweezers).\n\nOutput:\nforbidden(q038_item1,carry_on).\nviolation(r0068,q038_item1,carry_on).\nother_bag(q038_item1,checked,allowed).\nallowed(q038_item2,carry_on).\nallowed(q038_item3,carry_on).",
+    "formal": {
+      "verdicts": {
+        "q038_item1": "forbidden",
+        "q038_item2": "allowed",
+        "q038_item3": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "nail_clippers",
+        "tweezers",
+        "unused_syringes"
+      ]
+    },
+    "error": null,
+    "score": 1.0,
+    "feedback": "The predicted answer correctly identifies that unused syringes are forbidden in carry-on without injectable medication, while nail clippers and tweezers are allowed, matching the reference answer.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q038_item1",
+          "type": "unused_syringes",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q038_item2",
+          "type": "nail_clippers",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q038_item3",
+          "type": "tweezers",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q038_item1": "forbidden",
+        "q038_item2": "allowed",
+        "q038_item3": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 3,
+        "items_total": 3
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 3,
+        "items_total": 3
+      }
+    }
+  },
+  {
+    "id": "q039",
+    "question": "My carry-on has a 250 ml freezer pack that is frozen solid, a second 250 ml freezer pack that is slushy, a bag of cookies and an empty coffee thermos. Both packs are in my only quart bag. Which can I bring?",
+    "reference_answer": "Frozen-solid pack, cookies and empty thermos: yes. Slushy pack: no, exceeds 100 ml.",
+    "answer": "```\nallowed(q039_item3,carry_on).\nallowed(q039_item4,carry_on).\nforbidden(q039_item1,carry_on).\nviolation(r0003,q039_item1,carry_on).\nother_bag(q039_item1,checked,allowed).\nforbidden(q039_item2,carry_on).\nviolation(r0003,q039_item2,carry_on).\nother_bag(q039_item2,checked,allowed).\n```",
+    "formal": {
+      "verdicts": {
+        "q039_item3": "allowed",
+        "q039_item4": "allowed",
+        "q039_item1": "forbidden",
+        "q039_item2": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "coffee_thermos_empty",
+        "cookies",
+        "freezer_packs"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses Prolog-like syntax and does not address the question in a clear, factual manner. It fails to explain the TSA rules regarding liquid quantities and does not provide a straightforward answer to which items are allowed or not.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q039_item1",
+          "type": "freezer_packs",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q039_item2",
+          "type": "freezer_packs",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q039_item3",
+          "type": "cookies",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q039_item4",
+          "type": "coffee_thermos_empty",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q039_item1": "forbidden",
+        "q039_item2": "forbidden",
+        "q039_item3": "allowed",
+        "q039_item4": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 4
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 4
+      }
+    }
+  },
+  {
+    "id": "q040",
+    "question": "I am visiting a friend for a weekend. My carry-on has a laptop, a tablet, a 110 ml bottle of lotion in my only quart bag and a tennis racket. Which can I take?",
+    "reference_answer": "Laptop, tablet and tennis racket: yes. Lotion: no, exceeds 100 ml.",
+    "answer": "allowed(q040_item1,carry_on).\nallowed(q040_item2,carry_on).\nallowed(q040_item3,carry_on).                 % under 3.4 oz / 100 ml and in the quart bag\nallowed(q040_item4,carry_on).                       % no KB rule limits tennis rackets in checked bags",
+    "formal": {
+      "verdicts": {
+        "q040_item1": "allowed",
+        "q040_item2": "allowed",
+        "q040_item3": "allowed",
+        "q040_item4": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "laptops",
+        "lotion",
+        "tablets",
+        "tennis_rackets"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly states that the 110 ml bottle of lotion is allowed, which violates the 100 ml limit for liquids in carry-on baggage.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q040_item1",
+          "type": "laptops",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q040_item2",
+          "type": "tablets",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q040_item3",
+          "type": "lotion",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q040_item4",
+          "type": "tennis_rackets",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q040_item1": "allowed",
+        "q040_item2": "allowed",
+        "q040_item3": "allowed",
+        "q040_item4": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 4
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 4
+      }
+    }
+  },
+  {
+    "id": "q041",
+    "question": "My checked bag contains a cordless power drill with its battery installed and its trigger not protected against accidental activation, a securely wrapped pair of knitting needles, a bicycle chain and a helmet. Which are allowed?",
+    "reference_answer": "Power drill: no as packed, activation is not protected. Other three: yes.",
+    "answer": "item(q041_item1). item_in(q041_item1,checked). item_type(q041_item1,power_tools).\nitem(q041_item2). item_in(q041_item2,checked). item_type(q041_item2,knitting_needles).\nitem(q041_item3). item_in(q041_item3,checked). item_type(q041_item3,bicycle_chains).\nitem(q041_item4). item_in(q041_item4,checked). item_type(q041_item4,helmets).\ngiven(q041_item1,battery_installed,true).\ngiven(q041_item1,activation_protected,false).\n\nforbidden(q041_item1,checked).\nviolation(r0056,q041_item1,checked).\nother_bag(q041_item1,carry_on,forbidden).\nviolation(tsa_carry_on_forbid_power_tools,q041_item1,carry_on).\nallowed(q041_item2,checked).\nallowed(q041_item3,checked).\nallowed(q041_item4,checked).",
+    "formal": {
+      "verdicts": {
+        "q041_item1": "forbidden",
+        "q041_item2": "allowed",
+        "q041_item3": "allowed",
+        "q041_item4": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "bicycle_chains",
+        "helmets",
+        "knitting_needles",
+        "power_tools"
+      ]
+    },
+    "error": null,
+    "score": 1.0,
+    "feedback": "The predicted answer correctly identifies the power drill as forbidden due to the lack of protection against accidental activation, and correctly allows the knitting needles, bicycle chain, and helmet.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q041_item1",
+          "type": "power_tools",
+          "bag": "checked",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q041_item2",
+          "type": "knitting_needles",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q041_item3",
+          "type": "bicycle_chains",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q041_item4",
+          "type": "helmets",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q041_item1": "forbidden",
+        "q041_item2": "allowed",
+        "q041_item3": "allowed",
+        "q041_item4": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 4,
+        "items_total": 4
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 4,
+        "items_total": 4
+      }
+    }
+  },
+  {
+    "id": "q042",
+    "question": "I packed a blender with its blade removed, a 60 ml jar of jam in my only quart bag, a digital camera and a stuffed animal in my carry-on. Are these allowed?",
+    "reference_answer": "All four are allowed, subject to normal screening and size limits.",
+    "answer": "forbidden(q042_item1,carry_on).\nviolation(r0017,q042_item1,carry_on).\nother_bag(q042_item1,checked,allowed).\nallowed(q042_item2,carry_on).\nallowed(q042_item3,carry_on).\nallowed(q042_item4,carry_on).",
+    "formal": {
+      "verdicts": {
+        "q042_item1": "forbidden",
+        "q042_item2": "allowed",
+        "q042_item3": "allowed",
+        "q042_item4": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "blender",
+        "digital_cameras",
+        "jam_and_jelly",
+        "stuffed_animals"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses incorrect logical notation and does not address the actual question about TSA baggage rules. It fails to provide a factual explanation of which items are allowed and why.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q042_item1",
+          "type": "blender",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q042_item2",
+          "type": "jam_and_jelly",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q042_item3",
+          "type": "digital_cameras",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q042_item4",
+          "type": "stuffed_animals",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q042_item1": "forbidden",
+        "q042_item2": "allowed",
+        "q042_item3": "allowed",
+        "q042_item4": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 4
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 4
+      }
+    }
+  },
+  {
+    "id": "q043",
+    "question": "My carry-on contains a 50 ml bottle of liquid soap, a 75 ml jar of salsa, a 100 ml jar of yogurt, a bar of solid chocolate and a bag of dry tea. The three liquids are split between two quart-sized bags. Which are allowed as packed?",
+    "reference_answer": "Liquid soap, salsa and yogurt: no as packed, two quart bags exceed the passenger limit. Chocolate and dry tea: yes.",
+    "answer": "```\nallowed(q043_item4,carry_on).\nallowed(q043_item5,carry_on).\nallowed(q043_item1,carry_on).\nallowed(q043_item2,carry_on).\nallowed(q043_item3,carry_on).\n```",
+    "formal": {
+      "verdicts": {
+        "q043_item4": "allowed",
+        "q043_item5": "allowed",
+        "q043_item1": "allowed",
+        "q043_item2": "allowed",
+        "q043_item3": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "chocolate_solid",
+        "salsa_and_sauces",
+        "soap_liquid",
+        "tea_dry_tea_bags_or_loose_tea_leaves",
+        "yogurt"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly states all items are allowed, while the reference answer correctly identifies that the liquids exceed the limit and only the solid and dry items are allowed.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q043_item1",
+          "type": "soap_liquid",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q043_item2",
+          "type": "salsa_and_sauces",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q043_item3",
+          "type": "yogurt",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q043_item4",
+          "type": "chocolate_solid",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q043_item5",
+          "type": "tea_dry_tea_bags_or_loose_tea_leaves",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q043_item1": "allowed",
+        "q043_item2": "allowed",
+        "q043_item3": "allowed",
+        "q043_item4": "allowed",
+        "q043_item5": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 2,
+        "items_total": 5
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 2,
+        "items_total": 5
+      }
+    }
+  },
+  {
+    "id": "q044",
+    "question": "My carry-on has blunt-tipped hiking poles, a 90 ml jar of creamy cheese in my only quart bag, a block of solid cheese, a pair of snowshoes and a camera monopod. Which are allowed?",
+    "reference_answer": "All five are allowed, subject to normal screening and size limits.",
+    "answer": "allowed(q044_item5,carry_on).\nallowed(q044_item4,carry_on).\nallowed(q044_item2,carry_on).\nallowed(q044_item3,carry_on).\nforbidden(q044_item1,carry_on).\nviolation(r0018,q044_item1,carry_on).\nother_bag(q044_item1,checked,allowed).       % no KB rule forbids hiking poles in checked",
+    "formal": {
+      "verdicts": {
+        "q044_item5": "allowed",
+        "q044_item4": "allowed",
+        "q044_item2": "allowed",
+        "q044_item3": "allowed",
+        "q044_item1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "camera_monopod",
+        "cheese_creamy",
+        "cheese_solid",
+        "hiking_poles",
+        "snowshoes"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly labels the hiking poles as forbidden, while the reference answer states all items are allowed. The explanation is also not in plain language and does not address the actual TSA rules.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q044_item1",
+          "type": "hiking_poles",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q044_item2",
+          "type": "cheese_creamy",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q044_item3",
+          "type": "cheese_solid",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q044_item4",
+          "type": "snowshoes",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q044_item5",
+          "type": "camera_monopod",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q044_item1": "forbidden",
+        "q044_item2": "allowed",
+        "q044_item3": "allowed",
+        "q044_item4": "allowed",
+        "q044_item5": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 4,
+        "items_total": 5
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 4,
+        "items_total": 5
+      }
+    }
+  },
+  {
+    "id": "q045",
+    "question": "My carry-on has a blender, but I cannot remember whether its blade was removed. I also packed a flashlight, a book, a 130 ml bottle of liquid coffee in my only quart bag and a sandwich. Which can I bring?",
+    "reference_answer": "Blender: undetermined until blade removal is confirmed. Coffee: no, exceeds 100 ml. Flashlight, book and sandwich: yes.",
+    "answer": "forbidden(q045_item1,carry_on).\nviolation(r0017,q045_item1,carry_on).\nother_bag(q045_item1,checked,allowed).\nallowed(q045_item2,carry_on).\nallowed(q045_item3,carry_on).\nallowed(q045_item4,carry_on).\nallowed(q045_item5,carry_on).",
+    "formal": {
+      "verdicts": {
+        "q045_item1": "forbidden",
+        "q045_item2": "allowed",
+        "q045_item3": "allowed",
+        "q045_item4": "allowed",
+        "q045_item5": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "blender",
+        "books",
+        "coffee_liquid",
+        "flashlights",
+        "sandwiches"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses incorrect formatting and does not provide a clear, factual explanation of which items are allowed or not. It fails to address the specific TSA rules regarding liquids, blenders, and carry-on restrictions.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q045_item1",
+          "type": "blender",
+          "bag": "carry_on",
+          "verdict": "undetermined"
+        },
+        {
+          "item": "q045_item2",
+          "type": "flashlights",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q045_item3",
+          "type": "books",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q045_item4",
+          "type": "coffee_liquid",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q045_item5",
+          "type": "sandwiches",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q045_item1": "forbidden",
+        "q045_item2": "allowed",
+        "q045_item3": "allowed",
+        "q045_item4": "allowed",
+        "q045_item5": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 5
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 5
+      }
+    }
+  },
+  {
+    "id": "q046",
+    "question": "I am flying to a craft workshop. My carry-on contains crochet hooks, a 7-inch assembled screwdriver, a 9-inch assembled screwdriver, a 50 ml bottle of conditioner in my only quart bag and a comic book. Which are allowed?",
+    "reference_answer": "9-inch screwdriver: no. Other four: yes.",
+    "answer": "```\nitem(q046_item1). item_in(q046_item1,carry_on). item_type(q046_item1,crochet_hooks).\nitem(q046_item2). item_in(q046_item2,carry_on). item_type(q046_item2,screwdrivers_shorter_than_7_inches).\nitem(q046_item3). item_in(q046_item3,carry_on). item_type(q046_item3,screwdriver_longer_than_7_inches).\nitem(q046_item4). item_in(q046_item4,carry_on). item_type(q046_item4,conditioner).\ngiven(q046_item4,container_volume,50000).    % 50 ml\ngiven(q046_item4,in_quart_bag,true).\ngiven(passenger,quart_bag_count,1000).\nitem(q046_item5). item_in(q046_item5,carry_on). item_type(q046_item5,comic_books).\n\nallowed(q046_item1,carry_on).\nallowed(q046_item2,carry_on).\nforbidden(q046_item3,carry_on).\nviolation(tsa_carry_on_forbid_screwdriver_longer_than_7_inches,q046_item3,carry_on).\nother_bag(q046_item3,checked,allowed).\nallowed(q046_item4,carry_on).\nallowed(q046_item5,carry_on).\n```",
+    "formal": {
+      "verdicts": {
+        "q046_item1": "allowed",
+        "q046_item2": "allowed",
+        "q046_item3": "forbidden",
+        "q046_item4": "allowed",
+        "q046_item5": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "comic_books",
+        "conditioner",
+        "crochet_hooks",
+        "screwdriver_longer_than_7_inches",
+        "screwdrivers_shorter_than_7_inches"
+      ]
+    },
+    "error": null,
+    "score": 1.0,
+    "feedback": "The predicted answer correctly identifies the 9-inch screwdriver as forbidden and allows the other items, aligning with the reference answer.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q046_item1",
+          "type": "crochet_hooks",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q046_item2",
+          "type": "screwdrivers_shorter_than_7_inches",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q046_item3",
+          "type": "screwdriver_longer_than_7_inches",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q046_item4",
+          "type": "conditioner",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q046_item5",
+          "type": "comic_books",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q046_item1": "allowed",
+        "q046_item2": "allowed",
+        "q046_item3": "forbidden",
+        "q046_item4": "allowed",
+        "q046_item5": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 5,
+        "items_total": 5
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 5,
+        "items_total": 5
+      }
+    }
+  },
+  {
+    "id": "q047",
+    "question": "My carry-on has a 90 ml bottle of shampoo, a 100 ml tube of toothpaste and a 101 ml jar of honey, all in my only quart bag. My checked suitcase has a tennis racket, a bread machine and a bar of soap. Which are allowed?",
+    "reference_answer": "Honey: no, exceeds 100 ml. Other five: yes.",
+    "answer": "```\ngiven(passenger,quart_bag_count,1000).\nitem(q047_item1). item_in(q047_item1,carry_on). item_type(q047_item1,shampoo).\ngiven(q047_item1,container_volume,90000).\ngiven(q047_item1,in_quart_bag,true).\nitem(q047_item2). item_in(q047_item2,carry_on). item_type(q047_item2,toothpaste).\ngiven(q047_item2,container_volume,100000).\ngiven(q047_item2,in_quart_bag,true).\nitem(q047_item3). item_in(q047_item3,carry_on). item_type(q047_item3,honey).\ngiven(q047_item3,container_volume,101000).\ngiven(q047_item3,in_quart_bag,true).\nitem(q047_item4). item_in(q047_item4,checked). item_type(q047_item4,tennis_rackets).\nitem(q047_item5). item_in(q047_item5,checked). item_type(q047_item5,bread_machine).\nitem(q047_item6). item_in(q047_item6,checked). item_type(q047_item6,soap_bar).\n\nallowed(q047_item1,carry_on).\nallowed(q047_item2,carry_on).\nallowed(q047_item3,carry_on).\nallowed(q047_item4,checked).\nallowed(q047_item5,checked).\nallowed(q047_item6,checked).\n```",
+    "formal": {
+      "verdicts": {
+        "q047_item1": "allowed",
+        "q047_item2": "allowed",
+        "q047_item3": "allowed",
+        "q047_item4": "allowed",
+        "q047_item5": "allowed",
+        "q047_item6": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "bread_machine",
+        "honey",
+        "shampoo",
+        "soap_bar",
+        "tennis_rackets",
+        "toothpaste"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly states that the 101 ml jar of honey is allowed in the carry-on bag, which violates the 100 ml liquid limit. The reference answer correctly identifies this as not allowed.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q047_item1",
+          "type": "shampoo",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q047_item2",
+          "type": "toothpaste",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q047_item3",
+          "type": "honey",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q047_item4",
+          "type": "tennis_rackets",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q047_item5",
+          "type": "bread_machine",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q047_item6",
+          "type": "soap_bar",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q047_item1": "allowed",
+        "q047_item2": "allowed",
+        "q047_item3": "allowed",
+        "q047_item4": "allowed",
+        "q047_item5": "allowed",
+        "q047_item6": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 5,
+        "items_total": 6
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 5,
+        "items_total": 6
+      }
+    }
+  },
+  {
+    "id": "q048",
+    "question": "I am packing for a camping trip. My carry-on contains tent spikes, a pair of blunt-tipped hiking poles and a 150 ml jar of jam in my only quart bag. My checked bag contains securely wrapped crochet hooks, a helmet and a bicycle chain. Which are allowed?",
+    "reference_answer": "Tent spikes and jam: no in carry-on. Other four: yes.",
+    "answer": "```\nforbidden(q048_item1,carry_on).\nviolation(tsa_carry_on_forbid_tent_spikes,q048_item1,carry_on).\nother_bag(q048_item1,checked,permit).\nallowed(q048_item2,carry_on).\nallowed(q048_item3,carry_on).\nallowed(q048_item4,checked).\nallowed(q048_item5,checked).\nallowed(q048_item6,checked).\n```",
+    "formal": {
+      "verdicts": {
+        "q048_item1": "forbidden",
+        "q048_item2": "allowed",
+        "q048_item3": "allowed",
+        "q048_item4": "allowed",
+        "q048_item5": "allowed",
+        "q048_item6": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "bicycle_chains",
+        "crochet_hooks",
+        "helmets",
+        "hiking_poles",
+        "jam_and_jelly",
+        "tent_spikes"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses incorrect formatting and does not clearly state which items are allowed or prohibited, making it hard to assess factual correctness.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q048_item1",
+          "type": "tent_spikes",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q048_item2",
+          "type": "hiking_poles",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q048_item3",
+          "type": "jam_and_jelly",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q048_item4",
+          "type": "crochet_hooks",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q048_item5",
+          "type": "helmets",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q048_item6",
+          "type": "bicycle_chains",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q048_item1": "forbidden",
+        "q048_item2": "allowed",
+        "q048_item3": "allowed",
+        "q048_item4": "allowed",
+        "q048_item5": "allowed",
+        "q048_item6": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 5,
+        "items_total": 6
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 5,
+        "items_total": 6
+      }
+    }
+  },
+  {
+    "id": "q049",
+    "question": "My carry-on contains a 90 ml jar of peanut butter in my only quart bag, an empty coffee thermos, a pair of headphones and a freezer pack that is slushy. I do not know its container capacity, but it is in the same quart bag. My checked bag contains a sewing machine and a tennis racket. Which are allowed?",
+    "reference_answer": "Slushy freezer pack: undetermined until capacity is known. Other five: yes.",
+    "answer": "```\nallowed(q049_item1,carry_on).                 % under 3.4 oz / 100 ml and in the quart bag\nallowed(q049_item2,carry_on).\nallowed(q049_item3,carry_on).\nforbidden(q049_item4,carry_on).\nviolation(r0003,q049_item4,carry_on).           % freezer packs: not frozen solid\nother_bag(q049_item4,checked,allowed).\nallowed(q049_item5,checked).\nallowed(q049_item6,checked).\n```",
+    "formal": {
+      "verdicts": {
+        "q049_item1": "allowed",
+        "q049_item2": "allowed",
+        "q049_item3": "allowed",
+        "q049_item4": "forbidden",
+        "q049_item5": "allowed",
+        "q049_item6": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "coffee_thermos_empty",
+        "freezer_packs",
+        "headphones",
+        "peanut_butter",
+        "sewing_machine",
+        "tennis_rackets"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly categorizes the slushy freezer pack as forbidden and incorrectly labels the quart bag items as allowed without addressing the 100 ml limit for liquids. It also misrepresents the rules for freezer packs and the quart bag.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q049_item1",
+          "type": "peanut_butter",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q049_item2",
+          "type": "coffee_thermos_empty",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q049_item3",
+          "type": "headphones",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q049_item4",
+          "type": "freezer_packs",
+          "bag": "carry_on",
+          "verdict": "undetermined"
+        },
+        {
+          "item": "q049_item5",
+          "type": "sewing_machine",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q049_item6",
+          "type": "tennis_rackets",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q049_item1": "allowed",
+        "q049_item2": "allowed",
+        "q049_item3": "allowed",
+        "q049_item4": "forbidden",
+        "q049_item5": "allowed",
+        "q049_item6": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 5,
+        "items_total": 6
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 5,
+        "items_total": 6
+      }
+    }
+  },
+  {
+    "id": "q050",
+    "question": "My carry-on contains a blender with its blade removed, a 7-inch assembled wrench, a 100 ml jar of salsa in my only quart bag and unused syringes. I cannot remember whether I packed injectable medication with the syringes. My checked bag contains a cordless butane curling iron and a bag of coffee beans. Which are allowed?",
+    "reference_answer": "Syringes: undetermined until medication is confirmed. Curling iron: no in checked baggage. Other four: yes.",
+    "answer": "forbidden(q050_item1,carry_on).\nviolation(r0017,q050_item1,carry_on).\nother_bag(q050_item1,checked,allowed).\nforbidden(q050_item2,carry_on).\nviolation(r0019,q050_item2,carry_on).\nother_bag(q050_item2,checked,allowed).\nallowed(q050_item3,carry_on).\nallowed(q050_item4,carry_on).\nforbidden(q050_item5,checked).\nviolation(tsa_checked_forbid_butane_curling_irons_cordless,q050_item5,checked).\nother_bag(q050_item5,carry_on,forbidden).\nallowed(q050_item6,checked).",
+    "formal": {
+      "verdicts": {
+        "q050_item1": "forbidden",
+        "q050_item2": "forbidden",
+        "q050_item3": "allowed",
+        "q050_item4": "allowed",
+        "q050_item5": "forbidden",
+        "q050_item6": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "blender",
+        "butane_curling_irons_cordless",
+        "coffee_beans_or_ground",
+        "salsa_and_sauces",
+        "unused_syringes",
+        "wrenches_pliers"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses a non-standard format and does not clearly address the question. It fails to provide a clear verdict and explanation about which items are allowed or prohibited, making it irrelevant to the question.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "q050_item1",
+          "type": "blender",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q050_item2",
+          "type": "wrenches_pliers",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q050_item3",
+          "type": "salsa_and_sauces",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "q050_item4",
+          "type": "unused_syringes",
+          "bag": "carry_on",
+          "verdict": "undetermined"
+        },
+        {
+          "item": "q050_item5",
+          "type": "butane_curling_irons_cordless",
+          "bag": "checked",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "q050_item6",
+          "type": "coffee_beans_or_ground",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "q050_item1": "forbidden",
+        "q050_item2": "forbidden",
+        "q050_item3": "allowed",
+        "q050_item4": "allowed",
+        "q050_item5": "forbidden",
+        "q050_item6": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 6
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 6
+      }
+    }
+  },
+  {
+    "id": "q051",
+    "question": "Quick question before my flight. In my checked suitcase I have a pair of scissors with 6-inch blades, a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag and my phone. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+    "reference_answer": "Scissors and phone: yes. Rum: no, over 70% alcohol, not allowed in either bag.",
+    "answer": "forbidden(scissors_1,checked).\nviolation(r0020,scissors_1,checked).\nother_bag(scissors_1,carry_on,undetermined).\nforbidden(rum_1,checked).\nviolation(r0005,rum_1,checked).\nother_bag(rum_1,carry_on,forbidden).\nviolation(r0005,rum_1,carry_on).\nallowed(phone_1,checked).\nallowed(phone_1,carry_on).",
+    "formal": {
+      "verdicts": {
+        "scissors_1": "forbidden",
+        "rum_1": "forbidden",
+        "phone_1": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "alcoholic_beverages",
+        "cell_phones",
+        "scissors"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses incorrect formatting and does not clearly state the correct verdict. It fails to address the question directly and incorrectly labels the scissors and rum as forbidden without proper explanation.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "scissors_1",
+          "type": "scissors",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "rum_1",
+          "type": "alcoholic_beverages",
+          "bag": "checked",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "phone_1",
+          "type": "cell_phones",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "scissors_1": "forbidden",
+        "rum_1": "forbidden",
+        "phone_1": "allowed"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 2,
+        "items_total": 3
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 2,
+        "items_total": 3
+      }
+    }
+  },
+  {
+    "id": "q052",
+    "question": "I'm checking my bags for a flight next week. In my carry-on I have my laptop. In my checked suitcase I have a torch lighter and a power bank. Can I bring all of this?",
+    "reference_answer": "Laptop: yes. Torch lighter: no, not allowed in checked baggage. Power bank: no, not allowed in checked baggage.",
+    "answer": "allowed(laptop_1,carry_on).\nforbidden(torch_lighter_1,checked).\nviolation(tsa_checked_forbid_lighters_torch,torch_lighter_1,checked).\nother_bag(torch_lighter_1,carry_on,forbidden).\nviolation(tsa_carry_on_forbid_lighters_torch,torch_lighter_1,carry_on).\nforbidden(power_bank_1,checked).\nviolation(tsa_checked_forbid_power_banks,power_bank_1,checked).\nother_bag(power_bank_1,carry_on,allowed).",
+    "formal": {
+      "verdicts": {
+        "laptop_1": "allowed",
+        "torch_lighter_1": "forbidden",
+        "power_bank_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "laptops",
+        "lighters_torch",
+        "power_banks"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses incorrect logical notation and fails to provide a clear, factual answer to the question. It also incorrectly states that lighters are forbidden in carry-on, which is not the case.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "torch_lighter_1",
+          "type": "lighters_torch",
+          "bag": "checked",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "power_bank_1",
+          "type": "power_banks",
+          "bag": "checked",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "laptop_1",
+          "type": "laptops",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "torch_lighter_1": "forbidden",
+        "power_bank_1": "forbidden",
+        "laptop_1": "allowed"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 3,
+        "items_total": 3
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 3,
+        "items_total": 3
+      }
+    }
+  },
+  {
+    "id": "q053",
+    "question": "I'm flying out tomorrow. In my carry-on I have a pack of sparklers and a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag. In my checked suitcase I have a pair of scissors with 4.5-inch blades. I'm only bringing one quart-sized liquids bag. Which of these can I take?",
+    "reference_answer": "Scissors: yes. Sparklers: no, not allowed in carry-on. Rum: no, over 70% alcohol, not allowed in either bag.",
+    "answer": "forbidden(sparklers_1,carry_on).\nviolation(tsa_carry_on_forbid_sparklers,sparklers_1,carry_on).\nother_bag(sparklers_1,checked,forbidden).\nviolation(tsa_checked_forbid_sparklers,sparklers_1,checked).\nforbidden(rum_1,carry_on).\nviolation(r0001,rum_1,carry_on).\nother_bag(rum_1,checked,forbidden).\nviolation(r0005,rum_1,checked).\nforbidden(rum_1,checked).\nviolation(r0006,rum_1,checked).\nallowed(scissors_1,checked).\nviolation(tsa_checked_permit_scissors,scissors_1,checked).",
+    "formal": {
+      "verdicts": {
+        "sparklers_1": "forbidden",
+        "rum_1": "forbidden",
+        "scissors_1": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "alcoholic_beverages",
+        "scissors",
+        "sparklers"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer is a list of violations and forbidden items in a format that does not address the question or provide a clear verdict. It fails to answer which items can be taken and incorrectly states that all items are forbidden.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "sparklers_1",
+          "type": "sparklers",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "scissors_1",
+          "type": "scissors",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "rum_1",
+          "type": "alcoholic_beverages",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "sparklers_1": "forbidden",
+        "scissors_1": "allowed",
+        "rum_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 3,
+        "items_total": 3
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 3,
+        "items_total": 3
+      }
+    }
+  },
+  {
+    "id": "q055",
+    "question": "I'm packing for a domestic trip. In my carry-on I have a power bank and a 150 ml bottle of shampoo, in my quart-sized liquids bag. In my checked suitcase I have a 6 oz tube of toothpaste, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?",
+    "reference_answer": "Power bank and toothpaste: yes. Shampoo: no, exceeds 100 ml.",
+    "answer": "forbidden(power_bank_1,carry_on).\nviolation(tsa_checked_forbid_power_banks,power_bank_1,carry_on).\nother_bag(power_bank_1,checked,forbidden).\nviolation(tsa_checked_forbid_power_banks,power_bank_1,checked).\nallowed(toothpaste_1,checked).\nforbidden(shampoo_1,carry_on).\nviolation(liquid_limit_violation,shampoo_1,carry_on).\nother_bag(shampoo_1,checked,allowed).\nforbidden(toothpaste_1,checked).\nviolation(liquid_limit_violation,toothpaste_1,checked).\nother_bag(toothpaste_1,carry_on,allowed).",
+    "formal": {
+      "verdicts": {
+        "power_bank_1": "forbidden",
+        "toothpaste_1": "allowed",
+        "shampoo_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "power_banks",
+        "shampoo",
+        "toothpaste"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer is a series of logical rules and violations, but it does not provide a clear, factual answer to the question. It also contains incorrect information (e.g., power banks are allowed in carry-on, not forbidden).",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "power_bank_1",
+          "type": "power_banks",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "toothpaste_1",
+          "type": "toothpaste",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "shampoo_1",
+          "type": "shampoo",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "power_bank_1": "forbidden",
+        "toothpaste_1": "forbidden",
+        "shampoo_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 1,
+        "items_total": 3
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 2,
+        "items_total": 3
+      }
+    }
+  },
+  {
+    "id": "q056",
+    "question": "Quick question before my flight. In my carry-on I have a pack of sparklers. In my checked suitcase I have a 6 oz tube of toothpaste, not in a quart-sized bag, a 1000 ml bottle of 151-proof rum (75.5% alcohol), still sealed in its retail packaging, not in a quart-sized bag and a kitchen knife. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+    "reference_answer": "Toothpaste and knife: yes. Sparklers: no, not allowed in carry-on. Rum: no, over 70% alcohol, not allowed in either bag.",
+    "answer": "forbidden(sparklers_1,carry_on).\nviolation(tsa_carry_on_forbid_sparklers,sparklers_1,carry_on).\nother_bag(sparklers_1,checked,forbidden).\nviolation(tsa_checked_forbid_sparklers,sparklers_1,checked).\nforbidden(toothpaste_1,checked).\nviolation(r0001,toothpaste_1,checked).\nother_bag(toothpaste_1,carry_on,allowed).\nforbidden(rum_1,checked).\nviolation(r0005,rum_1,checked).\nother_bag(rum_1,carry_on,forbidden).\nviolation(r0005,rum_1,carry_on).\nforbidden(knife_1,checked).\nviolation(r0018,knife_1,checked).\nother_bag(knife_1,carry_on,forbidden).\nviolation(r0018,knife_1,carry_on).",
+    "formal": {
+      "verdicts": {
+        "sparklers_1": "forbidden",
+        "toothpaste_1": "forbidden",
+        "rum_1": "forbidden",
+        "knife_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "alcoholic_beverages",
+        "knives",
+        "sparklers",
+        "toothpaste"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer is a list of violations and forbidden items in a format that is not relevant to the question. It does not provide a clear, factual answer about what is allowed or not allowed, and it does not explain the TSA rules properly.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "toothpaste_1",
+          "type": "toothpaste",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "sparklers_1",
+          "type": "sparklers",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "rum_1",
+          "type": "alcoholic_beverages",
+          "bag": "checked",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "knife_1",
+          "type": "knives",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "toothpaste_1": "forbidden",
+        "sparklers_1": "forbidden",
+        "rum_1": "forbidden",
+        "knife_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 2,
+        "items_total": 4
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 2,
+        "items_total": 4
+      }
+    }
+  },
+  {
+    "id": "q057",
+    "question": "I'm packing for a domestic trip. In my carry-on I have a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag and a pair of scissors with 6-inch blades. In my checked suitcase I have a 6 oz tube of toothpaste, not in a quart-sized bag and a kitchen knife. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+    "reference_answer": "Toothpaste and knife: yes. Wine: no, exceeds 100 ml and not in the quart bag. Scissors: no, blades 4 inches or longer.",
+    "answer": "forbidden(wine_1,carry_on).\nviolation(r0001,wine_1,carry_on).            % 3-1-1 rule: container over 100 ml\nother_bag(wine_1,checked,allowed).\nforbidden(wine_1,checked).\nviolation(r0005,wine_1,checked).             % over 70% alcohol: banned in both bags\nforbidden(scissors_1,carry_on).\nviolation(r0020,scissors_1,carry_on).           % 4 inches or longer in carry_on\nother_bag(scissors_1,checked,allowed).\nallowed(toothpaste_1,checked).\nallowed(knife_1,checked).",
+    "formal": {
+      "verdicts": {
+        "wine_1": "forbidden",
+        "scissors_1": "forbidden",
+        "toothpaste_1": "allowed",
+        "knife_1": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "alcoholic_beverages",
+        "knives",
+        "scissors",
+        "toothpaste"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer incorrectly states that wine is banned in checked baggage due to alcohol content, which is not a TSA rule. It also incorrectly labels the scissors as allowed in checked baggage, which is not the case.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "toothpaste_1",
+          "type": "toothpaste",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "knife_1",
+          "type": "knives",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "wine_1",
+          "type": "alcoholic_beverages",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "scissors_1",
+          "type": "scissors",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "toothpaste_1": "allowed",
+        "knife_1": "allowed",
+        "wine_1": "forbidden",
+        "scissors_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": true,
+        "items_matched": 4,
+        "items_total": 4
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": true,
+        "items_matched": 4,
+        "items_total": 4
+      }
+    }
+  },
+  {
+    "id": "q060",
+    "question": "Quick question before my flight. In my carry-on I have a torch lighter, a pack of sparklers and a power bank. In my checked suitcase I have a 150 ml bottle of shampoo, in my quart-sized liquids bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?",
+    "reference_answer": "Shampoo and power bank: yes. Torch lighter: no, not allowed in carry-on. Sparklers: no, not allowed in carry-on.",
+    "answer": "forbidden(torch_lighter_1,carry_on).\nviolation(tsa_carry_on_forbid_lighters_torch,torch_lighter_1,carry_on).\nother_bag(torch_lighter_1,checked,forbidden).\nviolation(tsa_checked_forbid_lighters_torch,torch_lighter_1,checked).\nforbidden(sparklers_1,carry_on).\nviolation(tsa_carry_on_forbid_sparklers,sparklers_1,carry_on).\nother_bag(sparklers_1,checked,forbidden).\nviolation(tsa_checked_forbid_sparklers,sparklers_1,checked).\nforbidden(power_bank_1,carry_on).\nviolation(tsa_checked_forbid_power_banks,power_bank_1,carry_on).\nother_bag(power_bank_1,checked,allowed).\nallowed(shampoo_1,checked).",
+    "formal": {
+      "verdicts": {
+        "torch_lighter_1": "forbidden",
+        "sparklers_1": "forbidden",
+        "power_bank_1": "forbidden",
+        "shampoo_1": "allowed"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "lighters_torch",
+        "power_banks",
+        "shampoo",
+        "sparklers"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses incorrect logical formatting and incorrectly states that power banks are forbidden in checked baggage, which is not the case. It also fails to address the question directly.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "torch_lighter_1",
+          "type": "lighters_torch",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "sparklers_1",
+          "type": "sparklers",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "shampoo_1",
+          "type": "shampoo",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "power_bank_1",
+          "type": "power_banks",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "torch_lighter_1": "forbidden",
+        "sparklers_1": "forbidden",
+        "shampoo_1": "allowed",
+        "power_bank_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 4
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 4
+      }
+    }
+  },
+  {
+    "id": "q061",
+    "question": "Quick question before my flight. In my carry-on I have a pair of scissors with 6-inch blades, a 6 oz tube of toothpaste, in my quart-sized liquids bag and a torch lighter. In my checked suitcase I have a 8 oz bottle of shampoo, in my quart-sized liquids bag and a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Is all of that allowed?",
+    "reference_answer": "Shampoo and wine: yes. Scissors: no, blades 4 inches or longer. Toothpaste: no, exceeds 100 ml. Torch lighter: no, not allowed in carry-on.",
+    "answer": "forbidden(scissors_1,carry_on).\nviolation(r0020,scissors_1,carry_on).\nother_bag(scissors_1,checked,allowed).\nallowed(toothpaste_1,carry_on).\nforbidden(torch_lighter_1,carry_on).\nviolation(tsa_carry_on_forbid_lighters_torch,torch_lighter_1,carry_on).\nother_bag(torch_lighter_1,checked,forbidden).\nviolation(tsa_checked_forbid_lighters_torch,torch_lighter_1,checked).\nallowed(shampoo_1,checked).\nforbidden(wine_1,checked).\nviolation(r0005,wine_1,checked).\nother_bag(wine_1,carry_on,forbidden).\nviolation(r0005,wine_1,carry_on).",
+    "formal": {
+      "verdicts": {
+        "scissors_1": "forbidden",
+        "toothpaste_1": "allowed",
+        "torch_lighter_1": "forbidden",
+        "shampoo_1": "allowed",
+        "wine_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "alcoholic_beverages",
+        "lighters_torch",
+        "scissors",
+        "shampoo",
+        "toothpaste"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses a non-standard format and incorrectly labels items as allowed or forbidden without clear explanation. It fails to address the question directly and does not align with the reference answer's factual correctness.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "shampoo_1",
+          "type": "shampoo",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "wine_1",
+          "type": "alcoholic_beverages",
+          "bag": "checked",
+          "verdict": "allowed"
+        },
+        {
+          "item": "scissors_1",
+          "type": "scissors",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "toothpaste_1",
+          "type": "toothpaste",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "torch_lighter_1",
+          "type": "lighters_torch",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "shampoo_1": "allowed",
+        "wine_1": "forbidden",
+        "scissors_1": "forbidden",
+        "toothpaste_1": "allowed",
+        "torch_lighter_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 5
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 3,
+        "items_total": 5
+      }
+    }
+  },
+  {
+    "id": "q063",
+    "question": "Quick question before my flight. In my carry-on I have my phone, a 50 ml bottle of shampoo, not in a quart-sized bag and a pack of sparklers. In my checked suitcase I have a torch lighter and a 750 ml bottle of wine (13% alcohol), still sealed in its retail packaging, not in a quart-sized bag. I'm only bringing one quart-sized liquids bag. Can I bring all of this?",
+    "reference_answer": "Phone and wine: yes. Shampoo: no, not in the quart bag. Sparklers: no, not allowed in carry-on. Torch lighter: no, not allowed in checked baggage.",
+    "answer": "```\nallowed(phone_1,carry_on).\nforbidden(shampoo_1,carry_on).\nviolation(r0001,shampoo_1,carry_on).\nother_bag(shampoo_1,checked,allowed).\nforbidden(sparklers_1,carry_on).\nviolation(tsa_carry_on_forbid_sparklers,sparklers_1,carry_on).\nother_bag(sparklers_1,checked,forbidden).\nviolation(tsa_checked_forbid_sparklers,sparklers_1,checked).\nforbidden(torch_lighter_1,checked).\nviolation(tsa_checked_forbid_lighters_torch,torch_lighter_1,checked).\nother_bag(torch_lighter_1,carry_on,forbidden).\nviolation(tsa_carry_on_forbid_lighters_torch,torch_lighter_1,carry_on).\nforbidden(wine_1,checked).\nviolation(r0005,wine_1,checked).\nother_bag(wine_1,carry_on,forbidden).\nviolation(r0005,wine_1,carry_on).\n```",
+    "formal": {
+      "verdicts": {
+        "phone_1": "allowed",
+        "shampoo_1": "forbidden",
+        "sparklers_1": "forbidden",
+        "torch_lighter_1": "forbidden",
+        "wine_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "alcoholic_beverages",
+        "cell_phones",
+        "lighters_torch",
+        "shampoo",
+        "sparklers"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer uses a format that is not relevant to the question and does not clearly state whether the items are allowed or not. It also incorrectly states that wine is forbidden in checked baggage, which is not the case.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "phone_1",
+          "type": "cell_phones",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "shampoo_1",
+          "type": "shampoo",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "sparklers_1",
+          "type": "sparklers",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "torch_lighter_1",
+          "type": "lighters_torch",
+          "bag": "checked",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "wine_1",
+          "type": "alcoholic_beverages",
+          "bag": "checked",
+          "verdict": "allowed"
+        }
+      ],
+      "converted": {
+        "phone_1": "allowed",
+        "shampoo_1": "forbidden",
+        "sparklers_1": "forbidden",
+        "torch_lighter_1": "forbidden",
+        "wine_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 4,
+        "items_total": 5
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 4,
+        "items_total": 5
+      }
+    }
+  },
+  {
+    "id": "q065",
+    "question": "I'm flying out tomorrow. In my carry-on I have my laptop, a power bank and a 6 oz tube of toothpaste, in my quart-sized liquids bag. In my checked suitcase I have a torch lighter and a pack of sparklers. I'm only bringing one quart-sized liquids bag. Which of these can I take?",
+    "reference_answer": "Laptop and power bank: yes. Torch lighter: no, not allowed in checked baggage. Toothpaste: no, exceeds 100 ml. Sparklers: no, not allowed in checked baggage.",
+    "answer": "given(passenger,quart_bag_count,1000).\nitem(laptop_1). item_in(laptop_1,carry_on). item_type(laptop_1,laptops).\nitem(power_bank_1). item_in(power_bank_1,carry_on). item_type(power_bank_1,power_banks).\nitem(toothpaste_1). item_in(toothpaste_1,carry_on). item_type(toothpaste_1,toothpaste).\ngiven(toothpaste_1,container_volume,177441).    % 6 oz = 177.441 ml\ngiven(toothpaste_1,in_quart_bag,true).\nitem(torch_lighter_1). item_in(torch_lighter_1,checked). item_type(torch_lighter_1,lighters_torch).\nitem(sparklers_1). item_in(sparklers_1,checked). item_type(sparklers_1,sparklers).\n\nallowed(laptop_1,carry_on).\nallowed(power_bank_1,carry_on).\nallowed(toothpaste_1,carry_on).\nforbidden(torch_lighter_1,checked).\nviolation(tsa_checked_forbid_lighters_torch,torch_lighter_1,checked).\nother_bag(torch_lighter_1,carry_on,forbidden).\nviolation(tsa_carry_on_forbid_lighters_torch,torch_lighter_1,carry_on).\nforbidden(sparklers_1,checked).\nviolation(tsa_checked_forbid_sparklers,sparklers_1,checked).\nother_bag(sparklers_1,carry_on,forbidden).\nviolation(tsa_carry_on_forbid_sparklers,sparklers_1,carry_on).",
+    "formal": {
+      "verdicts": {
+        "laptop_1": "allowed",
+        "power_bank_1": "allowed",
+        "toothpaste_1": "allowed",
+        "torch_lighter_1": "forbidden",
+        "sparklers_1": "forbidden"
+      }
+    },
+    "meta": {
+      "kb_types": [
+        "laptops",
+        "lighters_torch",
+        "power_banks",
+        "sparklers",
+        "toothpaste"
+      ]
+    },
+    "error": null,
+    "score": 0.0,
+    "feedback": "The predicted answer is a logical representation of the rules but does not directly answer the question in a clear, human-readable format. It also incorrectly states that the toothpaste is allowed, when it actually exceeds the 100 ml limit.",
+    "verdicts": {
+      "gold": [
+        {
+          "item": "laptop_1",
+          "type": "laptops",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "torch_lighter_1",
+          "type": "lighters_torch",
+          "bag": "checked",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "power_bank_1",
+          "type": "power_banks",
+          "bag": "carry_on",
+          "verdict": "allowed"
+        },
+        {
+          "item": "toothpaste_1",
+          "type": "toothpaste",
+          "bag": "carry_on",
+          "verdict": "forbidden"
+        },
+        {
+          "item": "sparklers_1",
+          "type": "sparklers",
+          "bag": "checked",
+          "verdict": "forbidden"
+        }
+      ],
+      "converted": {
+        "laptop_1": "allowed",
+        "torch_lighter_1": "forbidden",
+        "power_bank_1": "allowed",
+        "toothpaste_1": "allowed",
+        "sparklers_1": "forbidden"
+      },
+      "converted_score": {
+        "question_correct": false,
+        "items_matched": 4,
+        "items_total": 5
+      },
+      "conversion_error": null,
+      "formal_score": {
+        "question_correct": false,
+        "items_matched": 4,
+        "items_total": 5
+      }
+    }
+  }
+]
