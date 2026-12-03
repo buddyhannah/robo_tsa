@@ -21,24 +21,23 @@ if __name__ == "__main__":
 import argparse
 import json
 import os
-import re
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
-
-from pydantic import BaseModel, Field
 
 from robo_tsa.baselines.llm import LLMBaseline
 from robo_tsa.baselines.llm_kb import LLMKBBaseline
 from robo_tsa.baselines.rag import RAGBaseline
 from robo_tsa.baselines.rag_split import VARIANTS as RAG_SPLIT, RAGSplitBaseline
 from robo_tsa.eval import verdicts as V
-from robo_tsa.utils.config import LLM_SPEC, LLM_TEMPERATURE, build_chat_model
+from robo_tsa.eval.judge import DEFAULT_JUDGE_MODEL, judge_answer, make_judge_step
+from robo_tsa.eval.summary import summarize
+from robo_tsa.utils.config import LLM_SPEC, build_chat_model
 from robo_tsa.llm_config.config import LLM_SEED
 from robo_tsa.llm_config.config import _build_one
-from robo_tsa.utils.models import model_help
-from robo_tsa.extract_asp.extract_common import Step, StepFailure
+from robo_tsa.utils.models import model_help, model_spec
+from robo_tsa.extract_asp.extract_common import Step
 
 DEFAULT_CONTEXT_TOKEN_LIMIT = 4000
 
@@ -163,101 +162,6 @@ def formal_score(baseline_name: str, gold: list[dict], result: dict) -> dict | N
     return None
 
 
-def accuracy(scores: list[dict]) -> dict:
-    """Question accuracy and item accuracy over a list of verdict scores."""
-    if not scores:
-        return {}
-    return {
-        "question_accuracy": sum(s["question_correct"] for s in scores) / len(scores),
-        "item_accuracy": sum(s["items_matched"] for s in scores)
-                         / max(1, sum(s["items_total"] for s in scores)),
-    }
-
-
-# ═══════════════════════════════════════════════════════════════════════
-# JUDGE (only built when --judge-model is given)
-# ═══════════════════════════════════════════════════════════════════════
-class Judgment(BaseModel):
-    score: float = Field(ge=0, le=1)
-    feedback: str
-
-
-JUDGE_SYSTEM = """You evaluate an answer to a TSA baggage-rule question.
-
-Scoring:
-- 1: The overall verdict is correct, and the explanation correctly pinpoints the issue
-- 0.5: The verdict is correct, but the explanation is missing or misstating important details
-- 0: Incorrect, irrelevant, or does not answer the question
-
-Do not require identical wording. Judge factual correctness.
-Return ONLY a JSON object: {"score": 0.0, "feedback": "brief explanation"}
-""".replace("{", "{{").replace("}", "}}")
-
-JUDGE_HUMAN = """## QUESTION
-{question}
-
-## REFERENCE ANSWER
-{reference}
-
-## PREDICTED ANSWER
-{predicted}"""
-
-
-def make_judge_step(spec: str) -> Step:
-    """Judge Step on its own model, independent of --model.
-
-    Builds a single model for `spec` (no fallback chain), the same way
-    build_chat_model builds each entry of LLM_SPECS.
-
-    The model spec is part of the step name, so each judge model gets its own
-    cache file and a cached verdict is never reused across judge models.
-    """
-    name = "judge_" + re.sub(r"[^A-Za-z0-9]+", "_", spec).strip("_")
-    return Step(name, JUDGE_SYSTEM, JUDGE_HUMAN, _build_one(spec, LLM_TEMPERATURE), Judgment)
-
-
-def judge_answer(
-    judge_step: Step,
-    question: str,
-    reference_answer: str,
-    predicted_answer: str,
-) -> dict:
-    """Judge only the final natural-language answer."""
-    try:
-        j = judge_step.run([{"question": question,
-                             "reference": reference_answer,
-                             "predicted": predicted_answer}])[0]
-        return {"score": j.score, "feedback": j.feedback}
-    except StepFailure as e:
-        print(f"\n[JUDGE ERROR] {e}")
-        return {"score": 0.0, "feedback": f"Judge error: {e}"}
-
-
-def summarize(rows: list[dict], judged: bool) -> dict:
-    summary = {
-        "count": len(rows),
-        "answered": sum(bool(r["answer"]) for r in rows),
-        "errors": sum(bool(r["error"]) for r in rows),
-    }
-    if judged:
-        scores = [r["score"] for r in rows]
-        summary["average_score"] = sum(scores) / len(scores) if scores else 0.0
-        summary["full_marks"] = sum(s == 1.0 for s in scores)
-    recall = [r["meta"]["retrieval_recall"] for r in rows if "retrieval_recall" in (r.get("meta") or {})]
-    if recall:
-        summary["retrieval_recall"] = sum(recall) / len(recall)   # gold item types retrieved (RAG)
-    rule_recall = [r["meta"]["rule_recall"] for r in rows if (r.get("meta") or {}).get("rule_recall") is not None]
-    if rule_recall:
-        summary["rule_recall"] = sum(rule_recall) / len(rule_recall)  # gold-item rules retrieved (design 2)
-    verdict_rows = [r["verdicts"] for r in rows if r.get("verdicts")]
-    if verdict_rows:
-        # verdicts transcribed from the plain-English answer
-        summary["converted"] = accuracy([v["converted_score"] for v in verdict_rows])
-        # the baseline's own verdicts (llm_kb atoms, nesy clingo verdicts)
-        summary["formal"] = accuracy([v["formal_score"] for v in verdict_rows if v["formal_score"]])
-    return summary
-
-
 def run_eval(items: list[dict], baselines: list[str], args, judge_step: Step | None):
     judged = judge_step is not None
 
@@ -292,20 +196,11 @@ def run_eval(items: list[dict], baselines: list[str], args, judge_step: Step | N
 
             predicted_answer = result.get("answer") or ""
 
-            if not judged:
-                judgment = {"score": None, "feedback": None}
-            elif not predicted_answer:
-                judgment = {
-                    "score": 0.0,
-                    "feedback": f"No answer produced: {result.get('error')}",
-                }
+            if judged:   # robo_tsa.eval.judge; or judge saved answers later with judge_results.py
+                judgment = judge_answer(judge_step, question, reference_answer,
+                                        predicted_answer, result.get("error"))
             else:
-                judgment = judge_answer(
-                    judge_step,
-                    question,
-                    reference_answer,
-                    predicted_answer,
-                )
+                judgment = {"score": None, "feedback": None}
 
             verdict_row = None
             if index in gold:
@@ -456,9 +351,9 @@ def main():
     )
     parser.add_argument(
         "--judge-model",
-        default="vllm/Qwen/Qwen3-8B",
-        help="Judge model (default: vllm/Qwen/Qwen3-8B). Pass 'none' to skip judging; "
-             "then no scores are produced.",
+        default=DEFAULT_JUDGE_MODEL,
+        help=f"Judge model (default: {DEFAULT_JUDGE_MODEL}). Pass 'none' to skip judging "
+             "here and judge the saved answers later with scripts/judge_results.py.",
     )
     parser.add_argument(
         "--context-token-limit",
@@ -538,8 +433,7 @@ def main():
     if args.limit:
         items = items[: args.limit]
 
-    if args.judge_model.lower() == "none":
-        args.judge_model = None
+    args.judge_model = None if args.judge_model.lower() == "none" else model_spec(args.judge_model)
     judge_step = make_judge_step(args.judge_model) if args.judge_model else None
 
     print(f"{len(items)} questions")
