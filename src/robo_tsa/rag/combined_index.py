@@ -7,12 +7,13 @@ that item:
     notes, disclaimer), from tsa_all.json
   - logic: the compiled ASP rules that mention the item (rules.lp blocks, plus
     the definitions they reference)
-and is embedded as one vector with all-MiniLM-L6-v2 (normalized, cosine).
+and is embedded as one vector with gte-base-en-v1.5 (8192-token input,
+normalized, cosine).
 Rule ids are the rules.json ids (step4 keeps them), so `rule_ids` in the
 metadata links a document to rules.json and rules.lp.
 
 Build / inspect:
-  python -m robo_tsa.rag.combined_index --rebuild           # build artifacts/rag/combined
+  python -m robo_tsa.rag.combined_index --rebuild           # build artifacts/rag/combined_gte
   python -m robo_tsa.rag.combined_index --eval              # retrieval recall on the test set
 """
 from __future__ import annotations
@@ -31,8 +32,8 @@ from robo_tsa.extract_asp.step4_compile_asp import _slug_from_entry, load_tsa
 from robo_tsa.utils.config import GOLDEN_RULES, PROJECT_ROOT, TSA_ITEMS_FILE
 from robo_tsa.utils.ids import asp_const as const
 
-EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"   # as in multi-agent-qbaf-llm
-INDEX_DIR = PROJECT_ROOT / "artifacts" / "rag" / "combined"
+EMBED_MODEL = "Alibaba-NLP/gte-base-en-v1.5"   # 8192 tokens; all-MiniLM-L6-v2 cut 59% of docs at 256
+INDEX_DIR = PROJECT_ROOT / "artifacts" / "rag" / "combined_gte"   # MiniLM index stays in rag/combined
 COLLECTION = "tsa_combined"
 CHARS_PER_TOKEN = 4          # rough token estimate for the context budget
 
@@ -43,9 +44,11 @@ def approx_tokens(text: str) -> int:
 
 @lru_cache(maxsize=1)
 def embeddings():
+    import torch
     from langchain_huggingface import HuggingFaceEmbeddings
     return HuggingFaceEmbeddings(model_name=EMBED_MODEL,
-                                 model_kwargs={"device": "cpu"},
+                                 model_kwargs={"device": "cuda" if torch.cuda.is_available() else "cpu",
+                                               "trust_remote_code": True},
                                  encode_kwargs={"normalize_embeddings": True})
 
 

@@ -17,6 +17,7 @@ MODEL_ALIASES = {
 # Aliases that map to a full "<provider>/<model>" spec (not served by vLLM)
 API_ALIASES = {
     "gpt-4o-mini": "openai/gpt-4o-mini",
+    "gpt-4o":      "openai/gpt-4o",
 }
 
 PROVIDERS = ("ollama", "mistral", "openai", "openrouter", "omnirouter", "vllm")

@@ -456,8 +456,9 @@ def main():
     )
     parser.add_argument(
         "--judge-model",
-        default=None,
-        help="Judge model. If omitted, answers are not judged and no scores are produced.",
+        default="vllm/Qwen/Qwen3-8B",
+        help="Judge model (default: vllm/Qwen/Qwen3-8B). Pass 'none' to skip judging; "
+             "then no scores are produced.",
     )
     parser.add_argument(
         "--context-token-limit",
@@ -537,6 +538,8 @@ def main():
     if args.limit:
         items = items[: args.limit]
 
+    if args.judge_model.lower() == "none":
+        args.judge_model = None
     judge_step = make_judge_step(args.judge_model) if args.judge_model else None
 
     print(f"{len(items)} questions")

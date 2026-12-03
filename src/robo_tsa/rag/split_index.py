@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """RAG index, design 2: natural language and logic indexed separately, linked by id.
 
-Two ChromaDB collections in one folder (artifacts/rag/split):
+Two ChromaDB collections in one folder (artifacts/rag/split_gte):
   tsa_nl     one chunk per TSA item: the scraped TSA text only (name, verdicts,
              notes, disclaimer). metadata.rule_ids links it to its logic chunks.
   tsa_logic  one chunk per compiled rule (836, rules.json ids). The embedded text
@@ -34,7 +34,7 @@ from robo_tsa.rag.combined_index import EMBED_MODEL, approx_tokens, embeddings, 
 from robo_tsa.utils.config import GOLDEN_RULES, PROJECT_ROOT, TSA_ITEMS_FILE
 from robo_tsa.utils.ids import asp_const as const
 
-INDEX_DIR = PROJECT_ROOT / "artifacts" / "rag" / "split"
+INDEX_DIR = PROJECT_ROOT / "artifacts" / "rag" / "split_gte"   # MiniLM index stays in rag/split
 NL_COLLECTION, LOGIC_COLLECTION = "tsa_nl", "tsa_logic"
 BAG_NAME = {"carry_on": "carry-on", "checked": "checked", "both": "carry-on and checked"}
 OPS = {"=": "=", "==": "=", "!=": "≠", ">": ">", ">=": "≥", "<": "<", "<=": "≤"}
