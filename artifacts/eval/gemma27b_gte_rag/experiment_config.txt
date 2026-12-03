@@ -1,0 +1,13 @@
+Experiment: GTE RAG evaluation
+Embedding model: Alibaba-NLP/gte-base-en-v1.5
+Embedding dimensions: 768
+Indexed documents: 496
+Answerer: ollama/gemma3:27b
+Judge: ollama/qwen3:8b
+Converter: ollama/gemma3:27b
+Temperature: 0.2
+Retrieval context budget: 4000 (default)
+Questions: 60
+Repetitions: 3
+Seeds: 1, 2, 3
+Baseline: chunk_retrieval
