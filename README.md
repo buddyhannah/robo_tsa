@@ -88,5 +88,19 @@ OmniRouter runs locally on port 20128 and proxies multiple providers, including 
 From the project root, run:
 
 ```bash
-uv run scripts/run_extraction_pipeline.py
+uv run scripts/run_extraction_pipeline.py --ext my_rules
+```
+
+### Run the Gold vs. Candidiate Rules Test
+After generating the LLM-derived rules in `artifacts/my_experiment/`, run:
+```bash
+uv run src/robo_tsa/extract_asp/compare_rules.py\
+ --gold input/golden_rules/asp/rules.lp\
+ --cand draft=artifacts/my_rules/rules_draft.json+artifacts/my_rules/rules_unconditional.json\
+ --cand validated=artifacts/my_rules/rules_validated.json
+```
+
+### Call NeSy in Interactive Mode
+```bash
+uv run src/robo_tsa/answer_questions/run_ask_nesy.py 
 ```
