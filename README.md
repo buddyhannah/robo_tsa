@@ -94,8 +94,6 @@ uv run scripts/run_extraction_pipeline.py
 
 ### Run QA Evaluation Locally with Gemma 3 27B
 
-### Run QA Evaluation Locally with Gemma 3 27B
-
 The Gemma 3 27B experiments were conducted locally on an Ubuntu
 Linux workstation equipped with an NVIDIA RTX PRO 6000 Blackwell
 GPU with 96 GB of VRAM.
