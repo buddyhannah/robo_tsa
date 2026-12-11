@@ -61,6 +61,7 @@ You only need to configure the settings required by your chosen provider.
 
    ```bash
    ollama pull qwen3:8b
+   # For local Gemma QA evaluation:
    ollama pull gemma3:27b
    ```
 
@@ -89,16 +90,31 @@ OmniRouter runs locally on port 20128 and proxies multiple providers, including 
 From the project root, run:
 
 ```bash
-uv run scripts/run_extraction_pipeline.py
+uv run scripts/run_extraction_pipeline.py --ext my_rules
 ```
 
-### Run QA Evaluation Locally with Gemma 3 27B
+### Run the Gold vs. Candidiate Rules Test
+After generating the LLM-derived rules in `artifacts/my_experiment/`, run:
+```bash
+uv run src/robo_tsa/extract_asp/compare_rules.py\
+ --gold input/golden_rules/asp/rules.lp\
+ --cand draft=artifacts/my_rules/rules_draft.json+artifacts/my_rules/rules_unconditional.json\
+ --cand validated=artifacts/my_rules/rules_validated.json
+```
+
+### Call NeSy in Interactive Mode
+```bash
+uv run src/robo_tsa/answer_questions/run_ask_nesy.py 
+```
 
 ### Run QA Evaluation Locally with Gemma 3 27B
 
 The Gemma 3 27B experiments were conducted locally on an Ubuntu
 Linux workstation equipped with an NVIDIA RTX PRO 6000 Blackwell
 GPU with 96 GB of VRAM.
+
+Run the following commands from the repository root in Bash on Linux.
+Use `uv sync --locked` to install the locked dependencies.
 
 #### Configure the Local Models
 
@@ -148,7 +164,8 @@ uv run --locked python -m robo_tsa.rag.combined_index --rebuild
 
 The evaluation dataset contains 60 questions and 183 items.
 The following command is intended to rerun all four approaches
-using the updated evaluation framework.
+using the updated evaluation framework. This combined command has not
+been execution-tested as a single run on the final code.
 
 ```bash
 uv run --locked python scripts/run_qa_eval.py \
@@ -165,7 +182,8 @@ uv run --locked python scripts/run_qa_eval.py \
 ```
 
 The evaluation measures the LLM judge score, question accuracy,
-and item accuracy across three runs.
+and item accuracy across three runs. The expected aggregate output is
+`artifacts/eval/gemma27b_rerun/summary_runs.json`.
 
 #### Final GTE RAG Experiment
 
@@ -199,7 +217,8 @@ Individual results are stored in the `seed1`, `seed2`, and
 
 The LLM Alone, LLM+KB, and NeSy results reported in the paper
 were obtained from earlier experiments following the parser
-improvements. Rerunning all four approaches using the updated
+improvements. The final GTE RAG experiment was conducted separately
+using three seeded runs. Rerunning all four approaches using the updated
 evaluation framework may produce different results.
 
 Since the Gemma 3 27B experiments were conducted locally,
