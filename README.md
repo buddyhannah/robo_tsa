@@ -100,6 +100,9 @@ GPU with 96 GB of VRAM.
 
 #### Configure the Local Models
 
+All commands below should be executed from the root directory
+of the `robo_tsa` repository using a Bash terminal on Linux.
+
 Make sure Ollama is running and both required models are available:
 
 ```bash
@@ -165,6 +168,9 @@ uv run --locked python scripts/run_qa_eval.py \
 The evaluation measures the LLM judge score, question accuracy,
 and item accuracy across three runs.
 
+The aggregated results are saved in
+`artifacts/eval/gemma27b_rerun/summary_runs.json`.
+
 #### Final GTE RAG Experiment
 
 The final Gemma 3 27B RAG results reported in the paper were
@@ -197,8 +203,10 @@ Individual results are stored in the `seed1`, `seed2`, and
 
 The LLM Alone, LLM+KB, and NeSy results reported in the paper
 were obtained from earlier experiments following the parser
-improvements. Rerunning all four approaches using the updated
-evaluation framework may produce different results.
+improvements. The final GTE RAG experiment was conducted
+separately using three seeded runs. Rerunning all four
+approaches using the updated evaluation framework may
+produce different results.
 
 Since the Gemma 3 27B experiments were conducted locally,
 no paid LLM API costs were incurred.
